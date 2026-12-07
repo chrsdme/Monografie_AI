@@ -2,7 +2,7 @@
   "schema_version": 1,
   "source": "Monografie_AI_De_la_Chat_la_Sisteme_Agentice.md",
   "original_sha256": "1e12008817bd34dcf161b4aa4f59cae94689fba04dd68c632ba2b5ae253b70ed",
-  "last_generated_sha256": "c9eb8be08379e0e17290370c687a933ebfece5f05cb201b2598ab434f9a9d975",
+  "last_generated_sha256": "10e52af1bbcbea0ba802dcb6c7bd54fce04a2dee80041b3ae4ae6ee6673029ff",
   "fragments": [
     {
       "id": "BOOK-0001",
@@ -1536,6 +1536,13 @@
       "heading_level": 3,
       "title_at_migration": "21.10. Studiu de caz G: un tichet de suport pornit de un eveniment",
       "baseline_sha256": "a309a9888562d280029a3f9eb50cf996cd767db22b335783b20582157440835d"
+    },
+    {
+      "id": "BOOK-0271",
+      "path": "fragments/BOOK-0271-21-11-studiu-de-caz-h-asistent-docs.md",
+      "heading_level": 3,
+      "title_at_migration": "21.11. Studiu de caz H: un asistent pentru documentatia software, in patru etape",
+      "baseline_sha256": "cf0f2f6cfa4e22f812cedf5cab23e66e99a0372c77dd36ab2ad78393e60c6902"
     },
     {
       "id": "BOOK-0198",

@@ -10,3 +10,5 @@ Un workflow robust are trei stari distincte: `confirmed`, `failed` si `unknown`.
 
 **De retinut:** siguranta unei reincercari depinde de semantica operatiei si de mecanismul care previne duplicatele, nu de numarul de retry-uri.
 
+Un client SDK poate avea retry-uri automate. Daca il infasuram intr-un alt mecanism de retry, numarul de cereri poate creste multiplicativ. Exemplu: trei incercari la nivelul SDK, repetate de patru ori la nivelul aplicatiei, inseamna pana la 12 incercari, nu sapte. Definim un buget comun de incercari si timp total, o limita de concurenta, backoff cu jitter si o politica pentru Retry-After atunci cand este furnizat. HTTP 429 semnaleaza limitarea ratei, dar nici el, nici un timeout nu autorizeaza automat repetarea unei operatii cu efect extern. Dupa ce un raspuns streaming a inceput sa fie afisat, o noua generare poate duplica textul deja transmis; folosim o stare de raspuns partial si o politica explicita de reluare. [S84, S85, S89].
+

@@ -1,6 +1,6 @@
 # Audit editorial Hysen Labs si migratie EN/RO - lucru in curs
 
-Data: 2026-12-07. Baza: editia publicata 1.2.10. Propunere de editie: 1.3.0 (neaplicata). NU SE PUBLICA si NU SE FACE MERGE in starea curenta.
+Data: 2026-12-07. Baza: editia publicata 1.2.10. Propunere de editie: 1.3.0 (neaplicata). Audit in lucru; acest document nu atesta finalizarea sau publicarea editiei bilingve.
 
 ## Stadiu demonstrabil
 
@@ -49,36 +49,36 @@ Data: 2026-12-07. Baza: editia publicata 1.2.10. Propunere de editie: 1.3.0 (nea
 | [02-prompting/04-json-output](https://hysenlabs.com/course/02-prompting/04-json-output) | Pagina deschisa, structura vizibila | 6,15,17 |
 | [02-prompting/05-prompt-testing](https://hysenlabs.com/course/02-prompting/05-prompt-testing) | Pagina deschisa, structura vizibila | 6,15,17 |
 | [03-llm-apps](https://hysenlabs.com/course/03-llm-apps) | Prezentare consultata | 3,4,7,19,21 |
-| [03-llm-apps/01-conversation](https://hysenlabs.com/course/03-llm-apps/01-conversation) | Inventariat, necitit individual | 3,4,7,19,21 |
-| [03-llm-apps/02-streaming](https://hysenlabs.com/course/03-llm-apps/02-streaming) | Pagina deschisa, structura vizibila | 3,4,7,19,21 |
-| [03-llm-apps/03-tool-calling](https://hysenlabs.com/course/03-llm-apps/03-tool-calling) | Inventariat, necitit individual | 3,4,7,19,21 |
-| [03-llm-apps/04-errors-and-cost](https://hysenlabs.com/course/03-llm-apps/04-errors-and-cost) | Inventariat, necitit individual | 3,4,7,19,21 |
-| [03-llm-apps/05-project-repobot-v1](https://hysenlabs.com/course/03-llm-apps/05-project-repobot-v1) | Inventariat, necitit individual | 3,4,7,19,21 |
+| [03-llm-apps/01-conversation](https://hysenlabs.com/course/03-llm-apps/01-conversation) | Extrase consultate, runda 2; vezi raportul dedicat | 3,4,7,19,21 |
+| [03-llm-apps/02-streaming](https://hysenlabs.com/course/03-llm-apps/02-streaming) | Extrase consultate, runda 2; vezi raportul dedicat | 3,4,7,19,21 |
+| [03-llm-apps/03-tool-calling](https://hysenlabs.com/course/03-llm-apps/03-tool-calling) | Extrase consultate, runda 2; vezi raportul dedicat | 3,4,7,19,21 |
+| [03-llm-apps/04-errors-and-cost](https://hysenlabs.com/course/03-llm-apps/04-errors-and-cost) | Extrase consultate, runda 2; vezi raportul dedicat | 3,4,7,19,21 |
+| [03-llm-apps/05-project-repobot-v1](https://hysenlabs.com/course/03-llm-apps/05-project-repobot-v1) | Extrase consultate, runda 2; vezi raportul dedicat | 3,4,7,19,21 |
 | [04-rag](https://hysenlabs.com/course/04-rag) | Prezentare consultata | 8,17,21 |
-| [04-rag/01-why-rag](https://hysenlabs.com/course/04-rag/01-why-rag) | Inventariat, necitit individual | 8,17,21 |
-| [04-rag/02-chunking](https://hysenlabs.com/course/04-rag/02-chunking) | Pagina deschisa, structura vizibila | 8,17,21 |
-| [04-rag/03-vector-search](https://hysenlabs.com/course/04-rag/03-vector-search) | Inventariat, necitit individual | 8,17,21 |
-| [04-rag/04-hybrid-rerank](https://hysenlabs.com/course/04-rag/04-hybrid-rerank) | Inventariat, necitit individual | 8,17,21 |
-| [04-rag/05-citations](https://hysenlabs.com/course/04-rag/05-citations) | Pagina deschisa, structura vizibila | 8,17,21 |
-| [04-rag/06-rag-eval](https://hysenlabs.com/course/04-rag/06-rag-eval) | Inventariat, necitit individual | 8,17,21 |
-| [04-rag/07-project-repobot-v2](https://hysenlabs.com/course/04-rag/07-project-repobot-v2) | Inventariat, necitit individual | 8,17,21 |
+| [04-rag/01-why-rag](https://hysenlabs.com/course/04-rag/01-why-rag) | Extrase consultate, runda 2; vezi raportul dedicat | 8,17,21 |
+| [04-rag/02-chunking](https://hysenlabs.com/course/04-rag/02-chunking) | Extrase consultate, runda 2; vezi raportul dedicat | 8,17,21 |
+| [04-rag/03-vector-search](https://hysenlabs.com/course/04-rag/03-vector-search) | Extrase consultate, runda 2; vezi raportul dedicat | 8,17,21 |
+| [04-rag/04-hybrid-rerank](https://hysenlabs.com/course/04-rag/04-hybrid-rerank) | Extrase consultate, runda 2; vezi raportul dedicat | 8,17,21 |
+| [04-rag/05-citations](https://hysenlabs.com/course/04-rag/05-citations) | Extrase consultate, runda 2; vezi raportul dedicat | 8,17,21 |
+| [04-rag/06-rag-eval](https://hysenlabs.com/course/04-rag/06-rag-eval) | Extrase consultate, runda 2; vezi raportul dedicat | 8,17,21 |
+| [04-rag/07-project-repobot-v2](https://hysenlabs.com/course/04-rag/07-project-repobot-v2) | Extrase consultate, runda 2; vezi raportul dedicat | 8,17,21 |
 | [05-agents](https://hysenlabs.com/course/05-agents) | Prezentare consultata | 7,9–14,18,21 |
-| [05-agents/01-agent-or-workflow](https://hysenlabs.com/course/05-agents/01-agent-or-workflow) | Inventariat, necitit individual | 7,9–14,18,21 |
-| [05-agents/02-agent-loop](https://hysenlabs.com/course/05-agents/02-agent-loop) | Inventariat, necitit individual | 7,9–14,18,21 |
-| [05-agents/03-tool-design](https://hysenlabs.com/course/05-agents/03-tool-design) | Pagina deschisa, structura vizibila | 7,9–14,18,21 |
-| [05-agents/04-planning-reflection](https://hysenlabs.com/course/05-agents/04-planning-reflection) | Inventariat, necitit individual | 7,9–14,18,21 |
-| [05-agents/05-memory](https://hysenlabs.com/course/05-agents/05-memory) | Inventariat, necitit individual | 7,9–14,18,21 |
-| [05-agents/06-multi-agent](https://hysenlabs.com/course/05-agents/06-multi-agent) | Inventariat, necitit individual | 7,9–14,18,21 |
-| [05-agents/07-mcp](https://hysenlabs.com/course/05-agents/07-mcp) | Inventariat, necitit individual | 7,9–14,18,21 |
-| [05-agents/08-agent-security](https://hysenlabs.com/course/05-agents/08-agent-security) | Extras consultat | 7,9–14,18,21 |
-| [05-agents/09-project-repobot-v3](https://hysenlabs.com/course/05-agents/09-project-repobot-v3) | Inventariat, necitit individual | 7,9–14,18,21 |
+| [05-agents/01-agent-or-workflow](https://hysenlabs.com/course/05-agents/01-agent-or-workflow) | Extrase consultate, runda 2; vezi raportul dedicat | 7,9–14,18,21 |
+| [05-agents/02-agent-loop](https://hysenlabs.com/course/05-agents/02-agent-loop) | Extrase consultate, runda 2; vezi raportul dedicat | 7,9–14,18,21 |
+| [05-agents/03-tool-design](https://hysenlabs.com/course/05-agents/03-tool-design) | Extrase consultate, runda 2; vezi raportul dedicat | 7,9–14,18,21 |
+| [05-agents/04-planning-reflection](https://hysenlabs.com/course/05-agents/04-planning-reflection) | Extrase consultate, runda 2; vezi raportul dedicat | 7,9–14,18,21 |
+| [05-agents/05-memory](https://hysenlabs.com/course/05-agents/05-memory) | Extrase consultate, runda 2; vezi raportul dedicat | 7,9–14,18,21 |
+| [05-agents/06-multi-agent](https://hysenlabs.com/course/05-agents/06-multi-agent) | Extrase consultate, runda 2; vezi raportul dedicat | 7,9–14,18,21 |
+| [05-agents/07-mcp](https://hysenlabs.com/course/05-agents/07-mcp) | Extrase consultate, runda 2; vezi raportul dedicat | 7,9–14,18,21 |
+| [05-agents/08-agent-security](https://hysenlabs.com/course/05-agents/08-agent-security) | Extrase consultate, runda 2; vezi raportul dedicat | 7,9–14,18,21 |
+| [05-agents/09-project-repobot-v3](https://hysenlabs.com/course/05-agents/09-project-repobot-v3) | Extrase consultate, runda 2; vezi raportul dedicat | 7,9–14,18,21 |
 | [06-production](https://hysenlabs.com/course/06-production) | Prezentare consultata | 16–21 |
-| [06-production/01-eval-set](https://hysenlabs.com/course/06-production/01-eval-set) | Inventariat, necitit individual | 16–21 |
-| [06-production/02-llm-judge](https://hysenlabs.com/course/06-production/02-llm-judge) | Pagina deschisa, structura vizibila | 16–21 |
-| [06-production/03-observability](https://hysenlabs.com/course/06-production/03-observability) | Inventariat, necitit individual | 16–21 |
-| [06-production/04-cost-latency](https://hysenlabs.com/course/06-production/04-cost-latency) | Inventariat, necitit individual | 16–21 |
-| [06-production/05-guardrails](https://hysenlabs.com/course/06-production/05-guardrails) | Inventariat, necitit individual | 16–21 |
-| [06-production/06-project-repobot-v4](https://hysenlabs.com/course/06-production/06-project-repobot-v4) | Inventariat, necitit individual | 16–21 |
+| [06-production/01-eval-set](https://hysenlabs.com/course/06-production/01-eval-set) | Extrase consultate, runda 2; vezi raportul dedicat | 16–21 |
+| [06-production/02-llm-judge](https://hysenlabs.com/course/06-production/02-llm-judge) | Extrase consultate, runda 2; vezi raportul dedicat | 16–21 |
+| [06-production/03-observability](https://hysenlabs.com/course/06-production/03-observability) | Extrase consultate, runda 2; vezi raportul dedicat | 16–21 |
+| [06-production/04-cost-latency](https://hysenlabs.com/course/06-production/04-cost-latency) | Extrase consultate, runda 2; vezi raportul dedicat | 16–21 |
+| [06-production/05-guardrails](https://hysenlabs.com/course/06-production/05-guardrails) | Extrase consultate, runda 2; vezi raportul dedicat | 16–21 |
+| [06-production/06-project-repobot-v4](https://hysenlabs.com/course/06-production/06-project-repobot-v4) | Extrase consultate, runda 2; vezi raportul dedicat | 16–21 |
 | [07-ai-coding](https://hysenlabs.com/course/07-ai-coding) | Prezentare consultata | 3,15,21,22 |
 | [07-ai-coding/01-tool-forms](https://hysenlabs.com/course/07-ai-coding/01-tool-forms) | Inventariat, necitit individual | 3,15,21,22 |
 | [07-ai-coding/02-context-rules](https://hysenlabs.com/course/07-ai-coding/02-context-rules) | Inventariat, necitit individual | 3,15,21,22 |
@@ -203,3 +203,7 @@ Data: 2026-12-07. Baza: editia publicata 1.2.10. Propunere de editie: 1.3.0 (nea
 - PDF-uri distincte RO si EN, download curent si arhiva istorica distincta, generate din aceeasi revizie. Pastreaza URL-ul vechi al PDF-ului RO. Actualizeaza README, pagina principala, changelog, metadate, manifest, automatizarea arhivei si regulile de validare Studio; niciun generator nu are voie sa suprascrie traducerea.
 - Inainte de deschiderea PR-ului final: inventar 100% reconciliat, surse confirmate pentru afirmatii, glosar deduplicat si sortat, referinte rezolvabile, paritate RO/EN per capitol, linkuri interne, build strict in ambele limbi, PDF-uri inspectate, teste de regresie, verificari mobile/desktop, navigare prin selector pe pagini profunde, compatibilitate cu URL-urile vechi, simulare release/arhivare, raport de dovezi. Nu porni Actions manual pentru a masca lipsa testelor locale.
 
+
+## Runda 2 - 7 decembrie 2026
+
+PR #42 a fost integrat; publicarea a esuat din cauza divergentei Studio. Reconcilierea este pregatita separat in PR #43. Pe ramura editoriala derivata din reconciliere, au fost consultate extrase din toate cele 27 de lectii din modulele 03–06, inclusiv pasaje din corpul lectiilor, nu doar titlurile. Nu sunt declarate citite integral si nu au fost reproduse experimentele. Pentru decizia pe fiecare sursa, consultarile primare si limite, vezi [raportul rundei 2](hysenlabs-1.3-round2.md). Integrarea: 12 extensii in sectiuni existente, studiul de caz 21.11, 8 definitii, S75–S92; traducerea EN de lucru este in `hysenlabs-1.3-round2-en.md`. Statistica de la inceputul documentului descrie runda initiala, nu totalul curent. Mai raman verificarea individuala a restului materialelor, traducerea integrala, site-ul bilingv si build-urile.

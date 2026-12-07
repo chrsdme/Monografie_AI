@@ -160,4 +160,40 @@
 
 **[S74] Hysen Labs (2026).** *Agent security.* https://hysenlabs.com/course/05-agents/08-agent-security . Experiment educational raportat de autor cu actiuni simulate si confirmare simulata; nereprodus independent.
 
+**[S75] Hysen Labs (2026).** *Hybrid search and reranking.* https://hysenlabs.com/course/04-rag/04-hybrid-rerank . Experiment educational pe un set restrans; comparatie BM25, vectori, reformulare, RRF si reranking. Consultat la 7 decembrie 2026.
+
+**[S76] Hysen Labs (2026).** *Project: teaching the assistant the project docs.* https://hysenlabs.com/course/04-rag/07-project-repobot-v2 . Reformularea intrebarilor de continuare si actualizarea indexului; exemplu RepoBot v2. Consultat la 7 decembrie 2026.
+
+**[S77] Hysen Labs (2026).** *How to design tools.* https://hysenlabs.com/course/05-agents/03-tool-design . Contracte si descrieri de unelte, parametri, rezultate si erori. Consultat la 7 decembrie 2026.
+
+**[S78] Hysen Labs (2026).** *Writing an agent loop by hand.* https://hysenlabs.com/course/05-agents/02-agent-loop . Testare cu model simulat, conditii de oprire si erori controlate. Consultat la 7 decembrie 2026.
+
+**[S79] Hysen Labs (2026).** *Planning and self-checking.* https://hysenlabs.com/course/05-agents/04-planning-reflection . Studiu ilustrativ privind costurile planificarii si regresiile la revizuire. Consultat la 7 decembrie 2026.
+
+**[S80] Hysen Labs (2026).** *Project: a Q&A assistant that reads the source.* https://hysenlabs.com/course/05-agents/09-project-repobot-v3 . Acces la codul sursa si problema concurentei locale; rezultatele apartin configuratiei autorului. Consultat la 7 decembrie 2026.
+
+**[S81] Hysen Labs (2026).** *Using a model as the judge.* https://hysenlabs.com/course/06-production/02-llm-judge . Raport de evaluare cu 36 de cazuri si etichete ale autorului; nu validare independenta. Consultat la 7 decembrie 2026.
+
+**[S82] Hysen Labs (2026).** *Guardrails: keeping out what shouldn't get in or out.* https://hysenlabs.com/course/06-production/05-guardrails . Filtre de intrare/iesire si tratarea fragmentelor streaming; nu garantie de securitate. Consultat la 7 decembrie 2026.
+
+**[S83] Hysen Labs (2026).** *Project: deploying the Q&A assistant.* https://hysenlabs.com/course/06-production/06-project-repobot-v4 . Demo FastAPI testat local; autorul precizeaza ca Docker nu a fost testat. Consultat la 7 decembrie 2026.
+
+**[S84] Fielding, R., Nottingham, M. si Reschke, J. (2022).** *RFC 9110: HTTP Semantics.* https://www.rfc-editor.org/rfc/rfc9110.html . Semantica metodelor, idempotenta si Retry-After. Consultat la 7 decembrie 2026.
+
+**[S85] Nottingham, M. si Fielding, R. (2012).** *RFC 6585: Additional HTTP Status Codes.* https://www.rfc-editor.org/rfc/rfc6585 . Definirea raspunsului 429 Too Many Requests. Consultat la 7 decembrie 2026.
+
+**[S86] Sentence Transformers (f.d.).** *Cross-Encoders.* https://sbert.net/examples/cross_encoder/applications/README.html . Distinctia bi-encoder/cross-encoder si aplicatii de reranking. Consultat la 7 decembrie 2026.
+
+**[S87] Hysen Labs (2026).** *Vector search from scratch.* https://hysenlabs.com/course/04-rag/03-vector-search . Evaluare a recuperarii cu hit rate si MRR. Consultat la 7 decembrie 2026.
+
+**[S88] Hysen Labs (2026).** *Multi-turn chat: the model remembers nothing.* https://hysenlabs.com/course/03-llm-apps/01-conversation . Istoric, trunchiere si sumarizare in exemplul API. Consultat la 7 decembrie 2026.
+
+**[S89] Hysen Labs (2026).** *Errors, retries, rate limits and cost.* https://hysenlabs.com/course/03-llm-apps/04-errors-and-cost . Comportament al SDK si bugete de retry; specific versiunii testate. Consultat la 7 decembrie 2026.
+
+**[S90] OpenTelemetry (f.d.).** *Traces.* https://opentelemetry.io/docs/concepts/signals/traces/ . Structura trace, span si relatii intre operatii. Consultat la 7 decembrie 2026.
+
+**[S91] Hysen Labs (2026).** *Cutting cost and latency.* https://hysenlabs.com/course/06-production/04-cost-latency . Experimente de caching si concurenta; cifrele nu sunt generalizate. Consultat la 7 decembrie 2026.
+
+**[S92] Hysen Labs (2026).** *Project: the first version of the Q&A assistant.* https://hysenlabs.com/course/03-llm-apps/05-project-repobot-v1 . Punctul de plecare al studiului RepoBot, cu sase intrebari si limitari. Consultat la 7 decembrie 2026.
+
 

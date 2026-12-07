@@ -266,6 +266,8 @@ Trei strategii sunt des folosite: selectezi informatiile relevante, rezumi istor
 
 Un rezumat operational bun contine starea curenta, deciziile aprobate, sursele, lucrurile nerezolvate si urmatorii pasi. Nu transforma o presupunere in fapt doar pentru ca a fost repetata de mai multe ori. Ghidul Anthropic descrie aceeasi tinta: sa gasesti "the smallest set of high-signal tokens that maximize the likelihood of your desired outcome" [S03]. De aici a ajuns **context engineering** o preocupare centrala in construirea agentilor.
 
+Un rezumat poate pastra o concluzie, dar poate pierde dovada sau dependentele ei. Inainte de a compacta istoricul, pastram separat mesajele de control, identificatorii de operatii in curs si rezultatele instrumentelor care trebuie asociate apelurilor lor. Nu stergem arbitrar cate un mesaj dintr-un schimb de apel si rezultat. Daca refacem contextul dintr-un rezumat, marcam ce este confirmat, ce este inferenta si ce trebuie recitit din sursa. Politica depinde de interfata API, iar aplicatia poate pastra starea in afara modelului. [S88].
+
 ### 4.6. Exemplu: un agent care prelucreaza facturi
 
 Agentul primeste cererea "Identifica facturile neachitate". Nu are nevoie de toate emailurile persoanei din ultimii cinci ani. Are nevoie de perioada, sursa facturilor, registrul platilor, regulile pentru dubluri si permisiunea de a citi documentele. Daca trebuie sa pregateasca o plata, dar nu sa o execute, limita asta trebuie sa fie parte din configuratia uneltelor, nu o simpla promisiune scrisa in text.
@@ -465,6 +467,8 @@ Cautarea documentelor nu e acelasi lucru cu stergerea lor. Citirea unei facturi 
 
 Exemplu: `draft_email(recipient, body)` poate salva o ciorna fara sa o trimita. `send_email(recipient, body)` produce un efect in lumea reala. Chiar daca ambele apeleaza acelasi model pentru text, riscul operational nu e acelasi.
 
+Un contract de unealta trebuie sa fie inteligibil si pentru model, si pentru programul care il verifica. Numele indica operatia concreta; descrierea explica in ce situatii se foloseste si cand nu; parametrii au tipuri, valori permise si limite. De exemplu, o unealta read_invoice(invoice_id) returneaza datele strict necesare si un identificator de sursa, nu intreaga baza de date. Un raspuns de eroare controlat poate contine un cod precum NOT_FOUND sau INVALID_ARGUMENT si indicatii sigure de remediere. Nu expunem exceptii brute, secrete ori cai interne. Restrictiile declarate in schema nu inlocuiesc validarea si autorizarea pe server. Masuram separat selectarea uneltei, validitatea argumentelor si rezultatul operatiunii. [S10, S77].
+
 ### 7.6. Tool choice: cine hotaraste daca se foloseste unealta?
 
 In modul `auto`, modelul poate decide singur daca cere unealta, in functie de API si de instructiuni. Daca unealta e obligatorie pentru sarcina, aplicatia trebuie sa o impuna sau sa verifice in cod ca apelul necesar a avut loc. Un prompt ca "nu inventa vremea" ajuta, dar nu ajunge ca garantie daca runtime-ul accepta raspunsuri fara apelul la sursa.
@@ -598,6 +602,8 @@ Exemplu ilustrativ: pregatim zece intrebari, fiecare cu un document de referinta
 
 Pentru o prima evaluare: salvam intrebarile, raspunsurile de referinta, documentele asteptate, versiunea colectiei si configuratia cautarii. Dupa fiecare schimbare de chunking, embedding, cautare lexicala sau reranking, repetam aceleasi teste si apoi verificam cateva cazuri noi. Astfel vedem daca schimbarea a imbunatatit recuperarea sau a mutat erorile in alta parte.
 
+Cand cautam o singura dovada pentru fiecare intrebare, hit rate@k este proportia intrebarilor cu cel putin o dovada relevanta in primele k pozitii. Daca exista mai multe dovezi relevante, Recall@k masoara proportia lor recuperata, deci cele doua metrici nu sunt in general echivalente. MRR (Mean Reciprocal Rank) masoara cat de sus apare primul rezultat relevant: calculam media valorilor 1/rang, cu zero cand nu gasim niciun rezultat relevant in intervalul evaluat. Exemplu propriu: pentru patru intrebari, primul rezultat relevant este pe pozitia 1, 2, 5 si absent din top 5. Hit rate@5 = 75%, iar MRR@5 = (1 + 1/2 + 1/5 + 0)/4 = 0,425. MRR nu masoara calitatea tuturor dovezilor recuperate. [S75, S87].
+
 ### 8.13. Patru modalitati diferite de a imbunatati un raspuns
 
 Cand rezultatul este slab, nu avem automat nevoie de antrenarea unui model. Intai stabilim ce lipseste:
@@ -616,6 +622,12 @@ Finetuning-ul schimba parametri ai modelului. RAG schimba informatia adusa la mo
 Un chunk este un fragment indexabil. Dimensiunea fixa simplifica implementarea, dar poate rupe un tabel sau o explicatie. Segmentarea dupa structura conserva mai bine relatiile locale, dar capitolele lungi necesita limite suplimentare. Un parser Markdown trebuie sa deosebeasca titlurile reale de textul din blocurile de cod. Nu exista o dimensiune universala optima: comparam strategii pe aceeasi colectie si aceleasi intrebari. [S60].
 
 Pentru raspunsuri cu dovezi, asociem fiecarui fragment un identificator, o versiune si o locatie in sursa. O citare valida sintactic inseamna doar ca identificatorul exista; trebuie verificat separat daca fragmentul sustine afirmatia. Daca documentele nu contin informatia, sistemul trebuie sa poata declara lipsa dovezii in loc sa inventeze o referinta. Testele de recuperare si testele de raspuns sunt separate: Recall@k masoara proportia documentelor relevante recuperate in primele k rezultate, iar corectitudinea si fidelitatea raspunsului verifica utilizarea informatiei recuperate. [S27, S60].
+
+O intrebare de continuare precum "dar varianta asincrona?" nu contine suficienta informatie pentru o cautare autonoma. Aplicatia poate construi o interogare explicita din istoricul autorizat: de exemplu, "configurarea timeout-ului pentru clientul HTTP asincron". Pastram intrebarea originala si versiunea reformulata, pentru a putea identifica schimbarile nedorite de intentie. Intr-o colectie in engleza, o intrebare in romana poate fi cautata prin embeddinguri multilingve, termeni tehnici tradusi sau ambele; trebuie comparate pe intrebari reale in ambele limbi. Codurile si numele de functii se pastreaza exact.
+
+Un bi-encoder poate calcula in avans vectorii documentelor, apoi ii compara cu vectorul interogarii. Un cross-encoder evalueaza perechea interogare-document impreuna si poate fi folosit pentru reordonarea unei liste restranse. Este de obicei mai costisitor per candidat, iar modelul si numarul de candidati se aleg prin evaluare. Hysen Labs raporteaza pe un set de 20 de intrebari ca reunirea clasamentelor lexicale si vectoriale nu a imbunatatit mereu pozitia primului rezultat relevant. Este un rezultat dependent de colectie, nu o regula impotriva cautarii hibride. [S75, S76, S86].
+
+Indexul trebuie reconstruit sau actualizat cand se schimba documentele, regulile de segmentare, modelul de embedding sau reprezentarea vectorilor. Un vector calculat cu alt model ori alta configuratie nu se reutilizeaza automat.
 
 
 ## 9. Automatizare, workflow si agent: de ce diferenta conteaza
@@ -760,6 +772,8 @@ Bucla nu are voie sa mearga la nesfarsit. Ai nevoie de un numar maxim de pasi, d
 
 Anthropic subliniaza si un alt detaliu: agentii trebuie sa primeasca "ground truth" din mediu la fiecare pas, de exemplu rezultatele uneltelor sau ale executiei de cod [S10]. Cu alte cuvinte, bucla se sprijina pe ce s-a intamplat cu adevarat, nu pe ce spune modelul ca s-a intamplat.
 
+Bucla poate fi verificata inainte de a consuma tokeni. Un model simulat intoarce o secventa de raspunsuri prestabilite: apel corect, apel cu argumente invalide, unealta inexistenta, rezultat incomplet si raspuns final. Testam daca programul aplica limitele, pastreaza identificatorii apelurilor, nu executa operatii nepermise si ajunge in starea corecta. Adaugam un caz in care modelul cere mereu aceeasi actiune; testul trece numai daca harness-ul opreste executia la limita prevazuta. Modelul simulat verifica logica aplicatiei, nu capacitatea modelului real de a rezolva sarcina. Evaluarea cu modele reale ramane o etapa distincta. [S78].
+
 ### 10.5. Cum recunoastem un harness bun
 
 Un harness bun face sistemul **inteligibil**. Cand o sarcina esueaza, poti afla ce a primit modelul, ce unelte avea, ce a cerut, ce s-a executat si de ce s-a oprit. Daca rezultatele bune apar doar in demonstratii si nu se pot reproduce, vina poate fi a mediului, nu doar a modelului.
@@ -893,6 +907,8 @@ Un agent nu trebuie sa mearga pana "se simte gata". Conditiile de oprire pot fi:
 
 Un agent poate compara raspunsul cu o schema, isi poate verifica rezumatul si poate cere teste. Sunt operatii utile. Dar **autoevaluarea narativa**, de tipul "cred ca rezultatul e corect", nu este o verificare independenta. Preferam dovezi observabile: comenzi rulate, rezultate de test, comparatii cu surse si controale programatice.
 
+Planificarea si revizuirea au si costuri, si efecte secundare. O revizuire poate corecta o referinta, dar poate introduce o formulare mai categorica decat dovezile initiale. Comparatia din Hysen Labs observa tocmai o asemenea situatie intr-un experiment cu o sarcina de documentare. Nu generalizam costurile acelui experiment la alte modele sau proiecte. Evaluam raspunsul revizuit dupa aceleasi criterii ca raspunsul initial si verificam ca nu s-au pierdut limitarile, citatiile sau faptele deja confirmate. [S79].
+
 ### 12.6. Cand nu avem nevoie de un agent
 
 Daca ai de convertit un CSV in JSON dupa o schema fixa, o biblioteca existenta e de obicei mai previzibila. Daca trebuie programat un raport zilnic fara interpretarea unor date nestructurate, un scheduler si un script pot fi suficiente. Modelul se adauga acolo unde judecata flexibila aduce valoare, nu in fiecare pas, ca sa poti spune ca sistemul e "agentic".
@@ -1004,6 +1020,8 @@ Ia un singur model Qwen accesibil prin API. Instanta `Research-R1` intreaba ce c
 **Concurenta** inseamna gestionarea mai multor sarcini aflate in progres. **Paralelismul** inseamna executie simultana reala. Un singur serviciu poate gestiona zece sesiuni concurente si totusi sa genereze raspunsurile pe rand, daca resursele nu permit altfel. Numarul instantelor active nu e acelasi cu numarul de procese, de modele incarcate sau de GPU-uri.
 
 Cand doi dezvoltatori AI modifica aceleasi fisiere, apar conflicte. De aceea folosim spatii de lucru separate, ramuri de versiune, reguli de integrare si teste pe rezultatul combinat. Daca sase instante scriu fiecare cod corect in izolare, rezultatul integrat poate totusi sa nu mearga. Evaluarea sistemului trebuie sa includa si pasul acesta.
+
+Concurenta trebuie limitata la fiecare resursa, nu doar la numarul de agenti. Un worker poate folosi la randul sau mai multe fire de executie in biblioteca de calcul, iar mai multe procese pot multiplica numarul lor. Daca toate cererile de embedding sau reranking concureaza pentru acelasi CPU, creste riscul de suprasolicitare si cozi lungi. Masuram utilizarea, latenta si debitul inainte de a alege limite de fire, semafoare, batching sau un serviciu de inferenta separat. Un lock care serializeaza accesul intr-o implementare poate rezolva o problema locala, dar nu este o solutie universala pentru orice masina. [S80].
 
 ### 14.8. De ce 20 de agenti pot fi mai slabi decat trei clase bine gandite
 
@@ -1140,6 +1158,8 @@ Daca logezi integral fiecare intrare, ajungi la volume mari si la riscuri de con
 
 Logurile trebuie sa si poata fi corelate. Daca o cerere trece prin trei servicii si cinci agenti, fiecare eveniment poarta identificatori care permit reconstituirea traseului. Standardizarea sensului evenimentelor ajuta cand schimbi framework-ul, de aceea conventiile OpenTelemetry sunt relevante, cu rezerva ca au statutul "Development" si pot evolua [S12]. Printre atributele definite se numara si cele pentru consumul de tokeni de intrare si de iesire, utile pentru analiza costurilor.
 
+O urma distribuita are un identificator comun (trace_id), iar fiecare operatie observabila are un span_id; operatiile copil pot indica span-ul parinte. In executia paralela, duratele span-urilor se pot suprapune: suma lor nu este durata observata de utilizator. Pentru investigatii salvam starea finala, tipul erorii, versiunea modelului si a configuratiei, consumul raportat si indicatori de timp. Nu inregistram automat toate argumentele si rezultatele in clar. Telemetria trebuie filtrata inainte de export, cu reguli de acces si pastrare. [S12, S90].
+
 ### 16.5. Efectiv versus declarat
 
 Una dintre cele mai folositoare reguli este sa separi **actiunile observate** de **actiunile declarate**. Daca agentul spune ca a rulat un test, cauti dovada in jurnalul executiei. Daca spune ca a verificat o sursa, cauti referinta sau rezultatul apelului. Daca spune ca a livrat un fisier, verifici ca fisierul exista si ce contine. Disciplina asta elimina o categorie surprinzator de mare de neintelegeri.
@@ -1246,6 +1266,8 @@ Un LLM-as-a-judge poate compara raspunsuri cu o rubrica, dar produce si el erori
 
 Exemplu ilustrativ: daca evaluatorul si omul sunt de acord la 90 din 100 de cazuri, acordul brut este 90%, nu precizia universala a evaluatorului. Daca doar doua exemple reprezinta erori grave si ambele sunt ratate, acordul brut ascunde esecul critic. Raportam rezultatele pe categorii si pastram verificari deterministe pentru cerinte verificabile in cod.
 
+Un exemplu educational arata de ce trebuie citit si numitorul: in experimentul raportat de Hysen Labs, evaluatorul a fost de acord cu etichetele autorului in 36 din 36 de cazuri, dar numai doua raspunsuri erau gresite. Rezultatul descrie acest set si aceste etichete, nu demonstreaza o capacitate generala de 100% de a identifica erori. Pregatim separat exemple gresite intentionat, exemple partial corecte si variante corecte care nu coincid textual cu raspunsul de referinta. Masuram erorile de acceptare si de respingere pe categorii. [S81].
+
 
 ## 18. Securitate: de ce permisiunile trebuie sa existe in cod, nu doar in prompt
 
@@ -1280,6 +1302,10 @@ Credentialele se stocheaza si se ofera prin mecanisme dedicate, cu durata si per
 **Guardrails** sunt controale care valideaza si restrictioneaza intrarile, iesirile sau actiunile. Pot fi filtre de continut, validarea schemelor, limite de buget, aprobari, liste de unelte si reguli deterministe. Nu sunt neaparat "un al doilea model care spune da sau nu". Un guardrail bun pentru stergerea unui fisier poate fi pur si simplu o regula imposibil de ocolit in API-ul sistemului de fisiere.
 
 Unele guardrails doar avertizeaza, altele blocheaza executia. Trebuie sa stii exact ce efect au. Daca o regula spune "cere aprobare", verifica ca unealta sa nu ruleze pana cand aprobarea nu e inregistrata in sistem.
+
+Filtrele de iesire sunt mai dificile in streaming. Daca o valoare sensibila este impartita intre doua fragmente, verificarea fiecarui fragment separat o poate rata. Putem valida iesirea inainte de publicare sau retine portiuni suficient de mari pentru regulile de detectie, cu o limita de memorie si timeout. Nici filtrarea pe randuri, nici expresiile regulate nu garanteaza identificarea tuturor secretelor; nu folosim date sensibile in context daca nu sunt necesare si autorizate. [S82].
+
+Intr-un serviciu web, browserul nu trebuie sa poata decide ce mesaje au rol de sistem ori ce rezultate de unealta sunt autentice. Aplicatia serverului reconstruieste mesajele privilegiate si valideaza rolurile, lungimile si identitatea sesiunii. Clasificatorul de intentie poate respinge cereri in afara domeniului, dar autorizarea actiunilor ramane separata. Un demo local cu un filtru de intrare si unul de iesire nu este automat pregatit pentru internet: sunt necesare autentificare, limite de consum, izolare si verificari de securitate. [S83, S09].
 
 ### 18.6. Autonomie proportionala cu riscul
 
@@ -1352,6 +1378,8 @@ Un workflow robust are trei stari distincte: `confirmed`, `failed` si `unknown`.
 
 **De retinut:** siguranta unei reincercari depinde de semantica operatiei si de mecanismul care previne duplicatele, nu de numarul de retry-uri.
 
+Un client SDK poate avea retry-uri automate. Daca il infasuram intr-un alt mecanism de retry, numarul de cereri poate creste multiplicativ. Exemplu: trei incercari la nivelul SDK, repetate de patru ori la nivelul aplicatiei, inseamna pana la 12 incercari, nu sapte. Definim un buget comun de incercari si timp total, o limita de concurenta, backoff cu jitter si o politica pentru Retry-After atunci cand este furnizat. HTTP 429 semnaleaza limitarea ratei, dar nici el, nici un timeout nu autorizeaza automat repetarea unei operatii cu efect extern. Dupa ce un raspuns streaming a inceput sa fie afisat, o noua generare poate duplica textul deja transmis; folosim o stare de raspuns partial si o politica explicita de reluare. [S84, S85, S89].
+
 ## 20. Cost, viteza, calitate si alegerea unei complexitati justificate
 
 ### 20.1. Costul real depaseste factura de tokeni
@@ -1389,6 +1417,8 @@ Matricea nu e lege. E un antidot impotriva supraingineriei. Alegi cea mai simpla
 Cand promptul tau are o parte lunga si stabila (instructiuni, documentatie, exemple), poti folosi *prompt caching*, un mecanism prin care furnizorul reutilizeaza partea deja procesata. Documentatia Anthropic spune ca asta "significantly reduces processing time and costs for repetitive tasks or prompts with consistent elements" si indica, pentru cache-ul de 5 minute, o scriere la 1,25 ori pretul de baza al tokenilor de intrare si o citire la 0,1 ori acel pret [S39]. Sunt cifre ale unui furnizor, valabile la data consultarii, cu exceptii pe model. Verifica tarifele curente si masoara pe traficul tau.
 
 A doua parghie este rutarea: sarcinile simple merg pe un model mai ieftin, cele grele pe unul mai capabil, cu masurarea erorilor de rutare (sectiunea 14.3). Ambele functioneaza doar daca ai o evaluare care iti spune ca se pastreaza calitatea.
+
+Un cache de raspunsuri finale este diferit de prompt caching si KV cache. Daca reutilizam raspunsuri, cheia de cache trebuie sa delimiteze identitatea si permisiunile solicitantului, datele si versiunea lor, configuratia modelului si tipul de sarcina. O potrivire textuala a intrebarii nu este suficienta: "care este soldul?" poate avea raspunsuri diferite pentru doi clienti. Pentru informatii schimbatoare folosim expirare sau invalidare; nu refolosim automat rezultate ale actiunilor cu efect extern. Orice optimizare de cost se verifica prin aceleasi teste de calitate si securitate. [S91].
 
 ### 20.6. Cum calculam valoarea unui pilot, nu doar costul API-ului
 
@@ -1751,6 +1781,21 @@ Modelul interpreteaza textul. Codul verifica identitatea, aplica permisiunile, c
 **Cazuri de test:** mesaj obisnuit, text ambiguu, categoria lipsa, raspuns JSON invalid, eveniment duplicat, intrerupere dupa clasificare, document apartinand altei firme, imposibilitatea consultarii bazei de suport. Pentru fiecare, definim un rezultat verificabil: tichet rutat corect, caz pus in revizuire sau eroare comunicata fara efecte suplimentare.
 
 Nu avem aici o implementare reala sau un rezultat de productivitate masurat. Este o **arhitectura didactica** pentru a arata unde se termina rolul modelului si unde incep responsabilitatile aplicatiei.
+
+### 21.11. Studiu de caz H: un asistent pentru documentatia software, in patru etape
+
+Un curs public Hysen Labs prezinta un asistent numit RepoBot, construit incremental pentru intrebari despre biblioteca HTTPX. Il folosim ca exemplu educational, nu ca produs recomandat sau benchmark independent. Autorul raporteaza teste efectuate in septembrie 2026, cu un numar limitat de intrebari si configuratii de model. [S76, S80, S83, S92].
+
+| Etapa | Ce adaugam | Ce verificam inainte de a continua |
+|---|---|---|
+| 1. Conversatie | Interfata CLI, istoric, streaming, retry si contorizare | Raspunsuri cunoscute, inclusiv intrebari fara raspuns sigur |
+| 2. Recuperare | Documentatie versionata, index, cautare si citatii | Recuperarea si fidelitatea, masurate separat |
+| 3. Agent | Acces de citire la codul sursa si selectie de unelte | Provenienta, limita de pasi, comportamentul cand lipsesc dovezile |
+| 4. Serviciu | API web, validare, telemetrie, filtre de intrare si iesire | Teste de regresie, securitate, izolare, autentificare si buget |
+
+O intrebare despre o functie poate avea un raspuns in documentatie, in codul sursa sau doar intr-un test executat pe versiunea concreta. Documentatia si codul trebuie sa corespunda aceleiasi versiuni. Daca raspunsul este dedus din implementare, indicam fisierul, revizia si, unde este cazul, liniile; nu tratam o inferenta despre comportament drept test executat.
+
+Exercitiu: pregateste un set de intrebari despre un proiect mic pe care il cunosti. Include intrebari de documentatie, comportamente care trebuie verificate in cod, informatii inexistente si solicitari care depasesc permisiunile. Pastreaza acelasi set de regresie intre etape, dar rezerva si cazuri noi. Pentru fiecare etapa raporteaza corectitudinea, sursele, costul, latenta si esecurile. Nu adauga autonomie numai fiindca framework-ul o permite.
 
 ## 22. Cum incepi propriul sistem, fara sa sari etapele
 
@@ -2130,6 +2175,22 @@ Glosarul este in ordine alfabetica, nu in ordinea aparitiei. Explicatiile comple
 **TTFT (time to first token).** Timpul pana la primirea primului token generat.
 
 **VRAM.** Memorie disponibila acceleratorului grafic pentru ponderi, cache, activari si alte date.
+
+**Bi-encoder.** Arhitectura care transforma separat interogarea si documentul in vectori comparabili.
+
+**Cache de raspuns (response cache).** Stocarea unui rezultat reutilizabil in conditii explicite de identitate, versiune si valabilitate.
+
+**Cross-encoder.** Model care evalueaza impreuna o interogare si un candidat, de exemplu pentru reranking.
+
+**Hit rate@k.** Proportia intrebarilor pentru care cel putin un rezultat relevant apare in primele k pozitii.
+
+**MRR (Mean Reciprocal Rank).** Media inversului pozitiei primului rezultat relevant; zero daca niciun rezultat relevant nu apare in intervalul evaluat.
+
+**Query rewriting.** Reformularea unei interogari de cautare, pastrand intentia, entitatile si restrictiile originale.
+
+**Retry budget.** Limita cumulata de incercari si resurse pentru repetarea controlata a unei operatii.
+
+**Span.** Operatie individuala dintr-un trace, cu identificator, durata si relatie optionala cu operatia parinte.
 
 
 # Anexa B. Sabloane neutre: cum documentam sarcina, agentul si verificarile
@@ -2700,6 +2761,42 @@ Aceasta sectiune descrie modificarile introduse dupa editia 1.1. E.2 pastreaza s
 **[S73] Zheng, L. et al. (2023).** *Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena.* https://arxiv.org/abs/2306.05685 . Biasuri ale evaluatorilor LLM si compararea cu oameni.
 
 **[S74] Hysen Labs (2026).** *Agent security.* https://hysenlabs.com/course/05-agents/08-agent-security . Experiment educational raportat de autor cu actiuni simulate si confirmare simulata; nereprodus independent.
+
+**[S75] Hysen Labs (2026).** *Hybrid search and reranking.* https://hysenlabs.com/course/04-rag/04-hybrid-rerank . Experiment educational pe un set restrans; comparatie BM25, vectori, reformulare, RRF si reranking. Consultat la 7 decembrie 2026.
+
+**[S76] Hysen Labs (2026).** *Project: teaching the assistant the project docs.* https://hysenlabs.com/course/04-rag/07-project-repobot-v2 . Reformularea intrebarilor de continuare si actualizarea indexului; exemplu RepoBot v2. Consultat la 7 decembrie 2026.
+
+**[S77] Hysen Labs (2026).** *How to design tools.* https://hysenlabs.com/course/05-agents/03-tool-design . Contracte si descrieri de unelte, parametri, rezultate si erori. Consultat la 7 decembrie 2026.
+
+**[S78] Hysen Labs (2026).** *Writing an agent loop by hand.* https://hysenlabs.com/course/05-agents/02-agent-loop . Testare cu model simulat, conditii de oprire si erori controlate. Consultat la 7 decembrie 2026.
+
+**[S79] Hysen Labs (2026).** *Planning and self-checking.* https://hysenlabs.com/course/05-agents/04-planning-reflection . Studiu ilustrativ privind costurile planificarii si regresiile la revizuire. Consultat la 7 decembrie 2026.
+
+**[S80] Hysen Labs (2026).** *Project: a Q&A assistant that reads the source.* https://hysenlabs.com/course/05-agents/09-project-repobot-v3 . Acces la codul sursa si problema concurentei locale; rezultatele apartin configuratiei autorului. Consultat la 7 decembrie 2026.
+
+**[S81] Hysen Labs (2026).** *Using a model as the judge.* https://hysenlabs.com/course/06-production/02-llm-judge . Raport de evaluare cu 36 de cazuri si etichete ale autorului; nu validare independenta. Consultat la 7 decembrie 2026.
+
+**[S82] Hysen Labs (2026).** *Guardrails: keeping out what shouldn't get in or out.* https://hysenlabs.com/course/06-production/05-guardrails . Filtre de intrare/iesire si tratarea fragmentelor streaming; nu garantie de securitate. Consultat la 7 decembrie 2026.
+
+**[S83] Hysen Labs (2026).** *Project: deploying the Q&A assistant.* https://hysenlabs.com/course/06-production/06-project-repobot-v4 . Demo FastAPI testat local; autorul precizeaza ca Docker nu a fost testat. Consultat la 7 decembrie 2026.
+
+**[S84] Fielding, R., Nottingham, M. si Reschke, J. (2022).** *RFC 9110: HTTP Semantics.* https://www.rfc-editor.org/rfc/rfc9110.html . Semantica metodelor, idempotenta si Retry-After. Consultat la 7 decembrie 2026.
+
+**[S85] Nottingham, M. si Fielding, R. (2012).** *RFC 6585: Additional HTTP Status Codes.* https://www.rfc-editor.org/rfc/rfc6585 . Definirea raspunsului 429 Too Many Requests. Consultat la 7 decembrie 2026.
+
+**[S86] Sentence Transformers (f.d.).** *Cross-Encoders.* https://sbert.net/examples/cross_encoder/applications/README.html . Distinctia bi-encoder/cross-encoder si aplicatii de reranking. Consultat la 7 decembrie 2026.
+
+**[S87] Hysen Labs (2026).** *Vector search from scratch.* https://hysenlabs.com/course/04-rag/03-vector-search . Evaluare a recuperarii cu hit rate si MRR. Consultat la 7 decembrie 2026.
+
+**[S88] Hysen Labs (2026).** *Multi-turn chat: the model remembers nothing.* https://hysenlabs.com/course/03-llm-apps/01-conversation . Istoric, trunchiere si sumarizare in exemplul API. Consultat la 7 decembrie 2026.
+
+**[S89] Hysen Labs (2026).** *Errors, retries, rate limits and cost.* https://hysenlabs.com/course/03-llm-apps/04-errors-and-cost . Comportament al SDK si bugete de retry; specific versiunii testate. Consultat la 7 decembrie 2026.
+
+**[S90] OpenTelemetry (f.d.).** *Traces.* https://opentelemetry.io/docs/concepts/signals/traces/ . Structura trace, span si relatii intre operatii. Consultat la 7 decembrie 2026.
+
+**[S91] Hysen Labs (2026).** *Cutting cost and latency.* https://hysenlabs.com/course/06-production/04-cost-latency . Experimente de caching si concurenta; cifrele nu sunt generalizate. Consultat la 7 decembrie 2026.
+
+**[S92] Hysen Labs (2026).** *Project: the first version of the Q&A assistant.* https://hysenlabs.com/course/03-llm-apps/05-project-repobot-v1 . Punctul de plecare al studiului RepoBot, cu sase intrebari si limitari. Consultat la 7 decembrie 2026.
 
 
 ## Nota privind materialele folosite

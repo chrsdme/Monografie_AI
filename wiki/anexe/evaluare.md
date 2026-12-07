@@ -93,4 +93,4 @@ Decizie: doar ciorne si clasificare, fara trimitere automata
 Reevaluare: dupa remedierea esecurilor si pe un set nou
 ```
 
-Raportul nu demonstreaza ca rata de eroare din productie va fi identica. Il poti folosi totusi pentru o decizie informata: agentul ramane asistiv pana cand erorile considerate inacceptabile sunt remediate. Observa si formularea "0 observate in setul testat", nu "0 in general". Dupa regula celor trei din sectiunea 17.5, zero esecuri in 200 de cazuri inseamna o limita superioara de circa 1,5%, nu risc zero.
+Raportul nu demonstreaza ca rata de eroare din productie va fi identica. Il poti folosi totusi pentru o decizie informata: agentul ramane asistiv pana cand erorile considerate inacceptabile sunt remediate. Observa si formularea "0 observate in setul testat", nu "0 in general". Dupa regula celor trei din sectiunea 17.5, zero esecuri in 200 de incercari independente, cu probabilitate constanta de esec, inseamna o limita superioara de circa 1,5% la un nivel de incredere de 95%, nu risc zero. Daca testele sunt corelate, aceasta estimare nu este automat valabila.

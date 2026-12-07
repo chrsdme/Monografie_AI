@@ -54,7 +54,7 @@
 
 **[S26] Edge, D. et al. (2024).** *From Local to Global: A Graph RAG Approach to Query-Focused Summarization.* arXiv:2404.16130. https://arxiv.org/abs/2404.16130 . Abordarea GraphRAG pentru intrebari care acopera colectii mari de documente.
 
-**[S27] Es, S., James, J., Espinosa Anke, L. si Schockaert, S. (2024).** *RAGAs: Automated Evaluation of Retrieval Augmented Generation.* EACL 2024, System Demonstrations, pp. 150-158. https://aclanthology.org/2024.eacl-demo.16/ . Preprint din 2023 (arXiv:2309.15217). Documentatia bibliotecii, cu numele actuale ale metricilor: https://docs.ragas.io/en/stable/ .
+**[S27] Es, S., James, J., Espinosa Anke, L. si Schockaert, S. (2024).** *RAGAs: Automated Evaluation of Retrieval Augmented Generation.* EACL 2024, System Demonstrations, pp. 150-158. https://aclanthology.org/2024.eacl-demo.16/ . Preprint din 2023 (arXiv:2309.15217). Documentatia bibliotecii, cu numele actuale ale metricilor: https://docs.ragas.io/en/stable/ . Cerintele Context Recall: https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/context_recall/ .
 
 **[S28] Anthropic (2024).** *Introducing computer use, a new Claude 3.5 Sonnet, and Claude 3.5 Haiku.* 22 octombrie. https://www.anthropic.com/news/3-5-models-and-computer-use . Prezentarea capacitatii computer use, descrisa initial ca experimentala.
 
@@ -68,7 +68,7 @@
 
 **[S33] Anthropic (2026).** *Demystifying evals for AI agents.* 9 ianuarie. https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents . Tipuri de evaluatori, evaluari de capabilitate si de regresie, pass@k si pass^k.
 
-**[S34] ServiceNow (2026).** *Raleigh, North Carolina, reduces IT service desk costs by 66% with ServiceNow AI agents.* Comunicat de presa, 8 octombrie. https://newsroom.servicenow.com/press-releases/details/2026/Raleigh-North-Carolina-reduces-IT-service-desk-costs-by-66-with-ServiceNow-AI-agents/default.aspx . Comunicat al unui furnizor, in colaborare cu orasul. Cifrele sunt raportate de ei, fara metodologie publicata.
+**[S34] ServiceNow (2026).** *Raleigh, North Carolina, reduces IT service desk costs by 66% with ServiceNow AI agents.* Comunicat de presa, 8 octombrie. https://newsroom.servicenow.com/press-releases/details/2026/Raleigh-North-Carolina-reduces-IT-service-desk-costs-by-66-with-ServiceNow-AI-agents/default.aspx . Versiunea Newsroom nu indica procentul la verificarea din 7 decembrie 2026; versiunea Investor Relations il pastreaza: https://investor.servicenow.com/news/news-details/2026/Raleigh-North-Carolina-reduces-IT-service-desk-costs-by-66-with-ServiceNow-AI-agents/default.aspx . Comunicat al furnizorului, fara metodologie publicata sau validare independenta.
 
 **[S35] OWASP GenAI Security Project (2025).** *OWASP Top 10 for Agentic Applications for 2026.* 9 decembrie. https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/ . Lista dedicata riscurilor sistemelor cu agenti.
 
@@ -110,7 +110,7 @@
 
 **[S49] Bechberger, D. (2026).** *From Goldfish to Elephant: Using Graphs for Long-Term Memory.* Prezentare GraphCon. <https://www.youtube.com/watch?v=GLVjk7musWw> . Sursa complementara despre memorie episodica, semantica, procedurala, relatii si temporalitate; nu descrie metoda EGM.
 
-**[S50] Boticiu, O. (f.d.).** *Lexiconul agentilor AI - dictionar explicat in romana (EN-RO), editia a doua.* https://ovidiuboticiu.github.io/lexicon-ai/ . Dictionar educational complementar, 409 intrari, cinci trasee si 21 de scenarii la consultarea din 2 noiembrie 2026; nu este standard oficial de terminologie.
+**[S50] Boticiu, O. (f.d.).** *Lexiconul agentilor AI - dictionar explicat in romana (EN-RO), editia a doua.* https://ovidiuboticiu.github.io/lexicon-ai/ . Dictionar educational complementar, 409 intrari, cinci trasee si 21 de scenarii la consultarea din 2 noiembrie 2026; nu este standard oficial de terminologie. Numarul intrarilor, traseelor si scenariilor reconfirmat in README la 7 decembrie 2026: https://github.com/ovidiuboticiu/lexicon-ai .
 
 **[S51] Elastic (f.d.).** *Reciprocal rank fusion.* https://www.elastic.co/docs/reference/elasticsearch/rest-apis/reciprocal-rank-fusion . Combinarea clasamentelor rezultate din cautari diferite; exemple de BM25, cautare vectoriala si RRF. Documentatie de produs, nu dovada ca metoda este superioara in orice colectie.
 
@@ -120,7 +120,7 @@
 
 **[S54] Stripe (f.d.).** *Receive Stripe events in your webhook endpoint.* https://docs.stripe.com/webhooks . Evenimente, semnaturi si tratarea livrarii lor; exemplu de furnizor, nu standard universal pentru toate webhook-urile.
 
-**[S55] Pydantic (f.d.).** *Fields - Field constraints.* https://docs.pydantic.dev/latest/concepts/fields/ . Validarea tipurilor si a constrangerilor declarate ale campurilor.
+**[S55] Pydantic (f.d.).** *Fields - Field constraints.* https://docs.pydantic.dev/latest/concepts/fields/ . Validarea tipurilor si a constrangerilor declarate ale campurilor. Conversii implicite si mod strict: https://docs.pydantic.dev/latest/concepts/strict_mode/ .
 
 **[S56] NIST (2024).** Autio, C. et al., *Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile (NIST AI 600-1).* https://doi.org/10.6028/NIST.AI.600-1 . Profil de riscuri pentru AI generativa, complementar cadrului NIST AI RMF citat deja la [S15].
 

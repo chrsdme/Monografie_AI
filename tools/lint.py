@@ -14,6 +14,27 @@ DEFAULT_MD = "Monografie_AI_De_la_Chat_la_Sisteme_Agentice.md"
 ROMAN = {"I": 1, "II": 2, "III": 3, "IV": 4, "V": 5}
 
 
+def check_citations(text, body_lines, bib_start, err):
+    """Validate complete source IDs, with a minimum width of two digits."""
+    bib_ids = re.findall(r"^\*\*\[(S[0-9]+)\]", text, re.M)
+    expected = [f"S{i:02d}" for i in range(1, len(bib_ids) + 1)]
+    if bib_ids != expected:
+        err(f"Bibliografia nu este continua: {bib_ids}")
+    cited = set()
+    for n, ln in body_lines:
+        if n >= bib_start:
+            continue
+        for grp in re.findall(r"\[(S[0-9]+(?:, S[0-9]+)*)\]", ln):
+            for sid in grp.split(", "):
+                cited.add(sid)
+                if sid not in bib_ids:
+                    err(f"citare {sid} fara intrare in bibliografie (linia {n})")
+    uncited = [s for s in bib_ids if s not in cited]
+    if uncited:
+        err(f"surse din bibliografie necitate in text: {uncited}")
+    return bib_ids, cited
+
+
 def main(argv):
     md_path = pathlib.Path(DEFAULT_MD)
     json_out = None
@@ -215,23 +236,8 @@ def main(argv):
         warn(f"numar de figuri: {len(figs)} (asteptat 8)")
 
     # ---- citari
-    bib_ids = re.findall(r"^\*\*\[(S\d\d)\]", text, re.M)
-    expected = [f"S{i:02d}" for i in range(1, len(bib_ids) + 1)]
-    if bib_ids != expected:
-        err(f"Bibliografia nu este continua: {bib_ids}")
     bib_start = next((n for lv, t, n in headings if lv == 1 and t.startswith("Bibliografie")), len(lines))
-    cited = set()
-    for n, ln in body_lines:
-        if n >= bib_start:
-            continue
-        for grp in re.findall(r"\[(S\d\d(?:, S\d\d)*)\]", ln):
-            for sid in re.findall(r"S\d\d", grp):
-                cited.add(sid)
-                if sid not in bib_ids:
-                    err(f"citare {sid} fara intrare in bibliografie (linia {n})")
-    uncited = [s for s in bib_ids if s not in cited]
-    if uncited:
-        err(f"surse din bibliografie necitate in text: {uncited}")
+    bib_ids, cited = check_citations(text, body_lines, bib_start, err)
     info["surse"] = len(bib_ids)
     info["surse_citate"] = len(cited)
 

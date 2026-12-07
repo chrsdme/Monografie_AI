@@ -1,5 +1,5 @@
 # Exemplu de intrare propusa, NU registru canonic nou pana la migrare.
-id: S45
+id: S100
 status: proposed        # proposed | verified | rejected
 author: ""
 year: null
@@ -13,4 +13,4 @@ verified_claims: []
 related_book_ids: []
 notes: ""
 # Aloca ID-ul numai dupa ce verifici ca nu exista in bibliografia curenta;
-# nu renumerota niciodata sursele istorice S01-S44.
+# nu renumerota niciodata sursele existente; S01-S99, apoi S100, S101 etc.

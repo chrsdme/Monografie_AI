@@ -2,9 +2,9 @@
 title: "De la conversatia cu AI la sisteme agentice verificabile"
 subtitle: "O introducere graduala in modele, context, instrumente, memorie, harness, agenti, orchestrare si evaluare"
 author: "chrsdme"
-edition: "1.2.13"
-previous_edition: "1.2.12"
-changelog_anchor: "e17-modificari-de-la-editia-1212-la-1213"
+edition: "1.2.14"
+previous_edition: "1.2.13"
+changelog_anchor: "e18-modificari-de-la-editia-1213-la-1214"
 date: "7 decembrie 2026"
 lang: ro
 license: "MIT"
@@ -16,7 +16,7 @@ source: "https://github.com/chrsdme/Monografie_AI"
 
 **O introducere graduala in modele, context, instrumente, memorie, harness, agenti, orchestrare si evaluare**
 
-*Editia 1.2.13 | 7 decembrie 2026 | Autor: chrsdme | Licenta: MIT*
+*Editia 1.2.14 | 7 decembrie 2026 | Autor: chrsdme | Licenta: MIT*
 
 *Versiunea web: https://chrsdme.github.io/Monografie_AI/ | Sursa: https://github.com/chrsdme/Monografie_AI*
 
@@ -40,7 +40,7 @@ Poti sari la un capitol, dar ordinea e gandita pentru invatare. Nu are rost sa t
 
 **Conventii.** Cand spunem *model*, ne referim la componenta care produce predictii sau genereaza continut. *Aplicatia* este produsul care il pune la dispozitie. *Agentul* este o configuratie executabila care urmareste un obiectiv prin actiuni si feedback. Un *sistem agentic* include si infrastructura din jurul agentului. Figurile sunt numerotate in ordinea in care apar (Figura 1 pana la Figura 8), iar fiecare are o legenda sub ea.
 
-**Ce este nou fata de editia 1.2.12.** Modificarile sunt descrise in Anexa E.17; vezi istoricul E.17 pentru provenienta commitului si domeniile afectate.
+**Ce este nou fata de editia 1.2.13.** Modificarile sunt descrise in Anexa E.18; vezi istoricul E.18 pentru provenienta commitului si domeniile afectate.
 
 
 ## Cuprins
@@ -2579,11 +2579,11 @@ O varianta aplicata la securitate porneste de la un buletin oficial, trece print
 
 - **Titlu:** De la conversatia cu AI la sisteme agentice verificabile.
 - **Autor:** chrsdme.
-- **Editia curenta:** 1.2.13, 7 decembrie 2026 (editia precedenta: 1.2.12).
+- **Editia curenta:** 1.2.14, 7 decembrie 2026 (editia precedenta: 1.2.13).
 - **Licenta:** MIT. Reutilizarea trebuie sa respecte conditiile licentei din depozit.
 - **Versiunea web:** https://chrsdme.github.io/Monografie_AI/
 - **Sursa editabila:** https://github.com/chrsdme/Monografie_AI
-- **Citare recomandata:** chrsdme (2026), *De la conversatia cu AI la sisteme agentice verificabile*, editia 1.2.13, 7 decembrie 2026, https://chrsdme.github.io/Monografie_AI/.
+- **Citare recomandata:** chrsdme (2026), *De la conversatia cu AI la sisteme agentice verificabile*, editia 1.2.14, 7 decembrie 2026, https://chrsdme.github.io/Monografie_AI/.
 
 Fisierul Markdown este sursa unica. Pagina web si PDF-ul se genereaza din aceeasi revizie, ca sa afiseze aceeasi editie si aceeasi data.
 
@@ -2740,6 +2740,14 @@ Aceasta sectiune descrie modificarile introduse dupa editia 1.1. E.2 pastreaza s
 
 - **Origine:** commitul `efa5d7a70048`; mesaj: fix(bibliography): support source IDs S100 and beyond.
 - Publicare si verificari: modificari ale instrumentelor si pipeline-ului.
+- **Nota:** aceasta lista este generata din fisierele modificate; detaliile editoriale se verifica in diff-ul commitului indicat.
+
+
+## E.18. Modificari de la editia 1.2.13 la 1.2.14
+
+- **Origine:** commitul `8fe396f0dd17`; mesaj: docs: extend Lexicon coverage and organise the glossary.
+- Continutul monografiei: modificari ale sursei Markdown canonice.
+- Materiale suplimentare: actualizari in directorul docs.
 - **Nota:** aceasta lista este generata din fisierele modificate; detaliile editoriale se verifica in diff-ul commitului indicat.
 
 # Bibliografie si resurse de aprofundare
@@ -2987,4 +2995,4 @@ Pe langa materialele documentate si citate mai sus, in aceasta lucrare intra si 
 
 ---
 
-*Sfarsitul editiei 1.2.13. Acest fisier Markdown este sursa editabila a lucrarii; versiunea web si PDF-ul se regenereaza din aceeasi revizie.*
+*Sfarsitul editiei 1.2.14. Acest fisier Markdown este sursa editabila a lucrarii; versiunea web si PDF-ul se regenereaza din aceeasi revizie.*

@@ -408,6 +408,58 @@
 
 **[S99] AGENTS.md (f.d.).** *AGENTS.md.* <https://agents.md/> . Format de instructiuni pentru agenti de coding. Consultat la 7 decembrie 2026.
 
+<a id="s100"></a>
+
+**[S100] Open Source Initiative (f.d.).** *The Open Source Definition.* <https://opensource.org/osd> . Drepturile necesare pentru licentele open source software. Consultat la 7 decembrie 2026.
+
+<a id="s101"></a>
+
+**[S101] Apache Software Foundation (2004).** *Apache License, Version 2.0.* <https://www.apache.org/licenses/LICENSE-2.0> . Textul licentei, sectiunile 3, 4 si 6. Consultat la 7 decembrie 2026.
+
+<a id="s102"></a>
+
+**[S102] Free Software Foundation (2007).** *GNU Affero General Public License version 3.* <https://opensource.org/license/agpl-3.0> . Textul licentei reprodus de OSI, inclusiv sectiunea 13. Consultat la 7 decembrie 2026.
+
+<a id="s103"></a>
+
+**[S103] Hinton, G., Vinyals, O. si Dean, J. (2015).** *Distilling the Knowledge in a Neural Network.* <https://arxiv.org/abs/1503.02531> . Lucrare fundamentala despre distilare. Consultat la 7 decembrie 2026.
+
+<a id="s104"></a>
+
+**[S104] Ho, J., Jain, A. si Abbeel, P. (2020).** *Denoising Diffusion Probabilistic Models.* <https://arxiv.org/abs/2006.11239> . Modelare generativa prin difuzie si denoising. Consultat la 7 decembrie 2026.
+
+<a id="s105"></a>
+
+**[S105] ONNX (f.d.).** *Introduction to ONNX.* <https://onnx.ai/onnx/intro/> . Format de reprezentare si interoperabilitate. Consultat la 7 decembrie 2026.
+
+<a id="s106"></a>
+
+**[S106] Hugging Face (f.d.).** *Evaluation metrics for ASR.* <https://huggingface.co/learn/audio-course/chapter5/evaluation> . WER si evaluarea transcrierii. Consultat la 7 decembrie 2026.
+
+<a id="s107"></a>
+
+**[S107] Hugging Face (f.d.).** *Unit 6: From text to speech.* <https://huggingface.co/learn/audio-course/chapter6/introduction> . Sinteza vorbirii, utilizari si consimtamant. Consultat la 7 decembrie 2026.
+
+<a id="s108"></a>
+
+**[S108] pgvector (f.d.).** *pgvector: Vector similarity search for Postgres.* <https://github.com/pgvector/pgvector> . Cautare exacta si aproximativa; documentatie de produs. Consultat la 7 decembrie 2026.
+
+<a id="s109"></a>
+
+**[S109] Hysen Labs (2026).** *What is a Permissive license?* <https://hysenlabs.com/learn/permissive-license> . Material secundar; interpretat cu textul licentei. Consultat la 7 decembrie 2026.
+
+<a id="s110"></a>
+
+**[S110] Hysen Labs (2026).** *What is a Copyleft license?* <https://hysenlabs.com/learn/copyleft> . Material secundar; afirmatiile despre AGPL sunt delimitate prin textul licentei. Consultat la 7 decembrie 2026.
+
+<a id="s111"></a>
+
+**[S111] Hysen Labs (2026).** *What is a Source-available license?* <https://hysenlabs.com/learn/source-available-license> . Material secundar; criteriile open source verificate separat. Consultat la 7 decembrie 2026.
+
+<a id="s112"></a>
+
+**[S112] Hysen Labs (2026).** *What is Self-hosting?* <https://hysenlabs.com/learn/self-hosting> . Responsabilitatile operationale; self-hosting nu presupune detinerea fizica a serverului. Consultat la 7 decembrie 2026.
+
 
 ## Nota privind materialele folosite
 
@@ -415,4 +467,4 @@ Pe langa materialele documentate si citate mai sus, in aceasta lucrare intra si 
 
 ---
 
-*Sfarsitul editiei 1.2.13. Acest fisier Markdown este sursa editabila a lucrarii; versiunea web si PDF-ul se regenereaza din aceeasi revizie.*
+*Sfarsitul editiei 1.2.14. Acest fisier Markdown este sursa editabila a lucrarii; versiunea web si PDF-ul se regenereaza din aceeasi revizie.*

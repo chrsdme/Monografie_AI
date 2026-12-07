@@ -34,3 +34,7 @@ The archive PR #51 was merged after the draft branch was created; its additional
 ## Part III completion
 
 Chapters 10-15 are translated in full as drafts. 56 fragments added in two batches; the registry now contains 142 fragments across Parts I-III. Source SHA-256, heading levels and numbering, citation IDs, original Markdown link destinations, paragraph blocks, code fences, table rows, images and list counts checked per fragment. Inline code strings also compared for chapters 13-15. Figure captions and alt text for figures 2-7 are translated; the SVG text remains to be localised. Internal links remain unchanged pending the bilingual route map. The YAML example keeps field names and identifiers; human-readable example values and text diagrams are translated. No independent semantic review, full build or publication claimed. Source baseline remains the pre-archive 274-fragment snapshot; edition 1.2.14 on main has 275 fragments after the archive changelog addition.
+
+## Part IV completion
+
+Chapters 16-20 translated as drafts. Citation, heading, link, block and inline-code parity checked per fragment (Romanian thousands notation 11.520 localised as 11,520). Figure 8 text still requires localisation. Existing legal and technical claims translated as written, not independently reverified in this round.

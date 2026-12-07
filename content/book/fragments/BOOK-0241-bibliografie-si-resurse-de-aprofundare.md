@@ -130,7 +130,7 @@
 
 **[S59] Anthropic (f.d.).** *Stop reasons and fallback.* https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons . Deosebirea intre finalizare, apel de unealta, trunchiere, suspendare si refuz. Detaliile sunt specifice API-ului descris.
 
-**[S60] Hysen Labs (2026).** *AI Course.* https://hysenlabs.com/course/00-start . Material educational secundar; modulele 01–08 si 10–11 consultate la nivel de prezentare, lectii selectate din 09 si din alte module consultate partial. Nu au fost reproduse experimentele.
+**[S60] Hysen Labs (2026).** *AI Course.* https://hysenlabs.com/course/00-start . Material educational secundar; modulele 01-08 si 10-11 consultate la nivel de prezentare, lectii selectate din 09 si din alte module consultate partial. Nu au fost reproduse experimentele.
 
 **[S61] PyTorch (f.d.).** *The Fundamentals of Autograd.* https://docs.pytorch.org/tutorials/beginner/introyt/autogradyt_tutorial.html . Documentatie despre calculul gradientilor.
 

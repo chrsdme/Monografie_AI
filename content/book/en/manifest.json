@@ -3,7 +3,7 @@
   "language": "en",
   "source_language": "ro",
   "source_manifest": "content/book/manifest.json",
-  "source_snapshot": "8fe396f0dd17562ba24a7714a18af405e37c8ec7",
+  "source_snapshot": "d8af46f9de70d62bff63065a4893a2808ee75161",
   "translations": {
     "BOOK-0006": {
       "source_sha256": "519a49e20b5d39bd4d2667d753410a4bbedcbf379a67404df75d21d457352724",

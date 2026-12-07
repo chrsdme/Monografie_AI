@@ -1,0 +1,7 @@
+### 17.12. Modelul ca evaluator: cum verificam verificatorul
+
+Un LLM-as-a-judge poate compara raspunsuri cu o rubrica, dar produce si el erori. Evaluatorul poate favoriza raspunsuri mai lungi, anumite pozitii intr-o comparatie sau stiluri apropiate de propriile rezultate. Calibrarea cere exemple etichetate independent de oameni, separarea setului de reglare de cel de test, inversarea ordinii in comparatii si raportarea dezacordurilor. [S73].
+
+Exemplu ilustrativ: daca evaluatorul si omul sunt de acord la 90 din 100 de cazuri, acordul brut este 90%, nu precizia universala a evaluatorului. Daca doar doua exemple reprezinta erori grave si ambele sunt ratate, acordul brut ascunde esecul critic. Raportam rezultatele pe categorii si pastram verificari deterministe pentru cerinte verificabile in cod.
+
+

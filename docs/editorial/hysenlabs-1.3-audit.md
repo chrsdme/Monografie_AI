@@ -5,7 +5,7 @@ Data: 2026-12-07. Baza: editia publicata 1.2.10. Propunere de editie: 1.3.0 (nea
 ## Stadiu demonstrabil
 
 - 75 URL-uri de curs (12 module si 63 lectii) si 89 intrari de lexicon, dintre care 82 unice. Total 164 intrari furnizate, 157 unice dupa deduplicare.
-- 11 pagini de prezentare cu text disponibil; modulul 09 fara continut accesibil prin browser. 4 lectii cu extrase substantiale consultate, 11 lectii deschise cu structura disponibila; 4 pagini de lexicon deschise cu text introductiv, agent-harness inaccesibil. Restul sunt inventariate, NU verificate.
+- 11 pagini de prezentare cu text disponibil; modulul 09 fara continut accesibil prin browser. 4 lectii cu extrase substantiale consultate, 24 lectii deschise cu structura disponibila; 4 pagini de lexicon deschise cu text introductiv, agent-harness inaccesibil. Restul sunt inventariate, NU verificate.
 - Manuscrisul RO din aceasta ramura include 11 subsectiuni noi (2.6–2.9, 3.6–3.7, 4.7, 8.14, 17.12, 18.9, 20.7), 18 definitii si S60–S74. Prima integrare, nu audit editorial complet. Nu s-a rulat generatorul, nici testele.
 - Nu s-au reprodus experimentele Hysen Labs. Nu se copieaza cursul si nu se aplica licenta MIT a monografiei materialelor tertilor. Exemplele noi sunt proprii, marcate ilustrativ.
 - Verificari primare: Transformer (S01 existent), BPE (S62), PyTorch/autograd (S61), LoRA (S65), QLoRA (S66), MoE (S67), OSI (S68), GGUF (S69), PagedAttention (S70), FlashAttention (S71), speculative decoding (S72), evaluator LLM (S73). Inainte de release, verificati acoperirea afirmatiilor individuale si ancorele.
@@ -31,22 +31,22 @@ Data: 2026-12-07. Baza: editia publicata 1.2.10. Propunere de editie: 1.3.0 (nea
 | URL | Evidenta curenta | Capitol propus |
 |---|---|---|
 | [00-start](https://hysenlabs.com/course/00-start) | Prezentare consultata | 1–4 |
-| [00-start/01-how-to-learn](https://hysenlabs.com/course/00-start/01-how-to-learn) | Inventariat, necitit individual | 1–4 |
-| [00-start/02-setup](https://hysenlabs.com/course/00-start/02-setup) | Inventariat, necitit individual | 1–4 |
-| [00-start/03-first-call](https://hysenlabs.com/course/00-start/03-first-call) | Inventariat, necitit individual | 1–4 |
+| [00-start/01-how-to-learn](https://hysenlabs.com/course/00-start/01-how-to-learn) | Pagina deschisa, structura vizibila | 1–4 |
+| [00-start/02-setup](https://hysenlabs.com/course/00-start/02-setup) | Pagina deschisa, structura vizibila | 1–4 |
+| [00-start/03-first-call](https://hysenlabs.com/course/00-start/03-first-call) | Pagina deschisa, structura vizibila | 1–4 |
 | [01-llm-basics](https://hysenlabs.com/course/01-llm-basics) | Prezentare consultata | 2–4,20 |
-| [01-llm-basics/01-tokens](https://hysenlabs.com/course/01-llm-basics/01-tokens) | Inventariat, necitit individual | 2–4,20 |
-| [01-llm-basics/02-next-token](https://hysenlabs.com/course/01-llm-basics/02-next-token) | Inventariat, necitit individual | 2–4,20 |
+| [01-llm-basics/01-tokens](https://hysenlabs.com/course/01-llm-basics/01-tokens) | Pagina deschisa, structura vizibila | 2–4,20 |
+| [01-llm-basics/02-next-token](https://hysenlabs.com/course/01-llm-basics/02-next-token) | Pagina deschisa, structura vizibila | 2–4,20 |
 | [01-llm-basics/03-sampling](https://hysenlabs.com/course/01-llm-basics/03-sampling) | Extras consultat | 2–4,20 |
-| [01-llm-basics/04-context-and-cost](https://hysenlabs.com/course/01-llm-basics/04-context-and-cost) | Inventariat, necitit individual | 2–4,20 |
-| [01-llm-basics/05-embeddings](https://hysenlabs.com/course/01-llm-basics/05-embeddings) | Inventariat, necitit individual | 2–4,20 |
-| [01-llm-basics/06-choosing-models](https://hysenlabs.com/course/01-llm-basics/06-choosing-models) | Inventariat, necitit individual | 2–4,20 |
+| [01-llm-basics/04-context-and-cost](https://hysenlabs.com/course/01-llm-basics/04-context-and-cost) | Pagina deschisa, structura vizibila | 2–4,20 |
+| [01-llm-basics/05-embeddings](https://hysenlabs.com/course/01-llm-basics/05-embeddings) | Pagina deschisa, structura vizibila | 2–4,20 |
+| [01-llm-basics/06-choosing-models](https://hysenlabs.com/course/01-llm-basics/06-choosing-models) | Pagina deschisa, structura vizibila | 2–4,20 |
 | [02-prompting](https://hysenlabs.com/course/02-prompting) | Prezentare consultata | 6,15,17 |
-| [02-prompting/01-prompt-structure](https://hysenlabs.com/course/02-prompting/01-prompt-structure) | Inventariat, necitit individual | 6,15,17 |
-| [02-prompting/02-few-shot](https://hysenlabs.com/course/02-prompting/02-few-shot) | Inventariat, necitit individual | 6,15,17 |
-| [02-prompting/03-reasoning](https://hysenlabs.com/course/02-prompting/03-reasoning) | Inventariat, necitit individual | 6,15,17 |
-| [02-prompting/04-json-output](https://hysenlabs.com/course/02-prompting/04-json-output) | Inventariat, necitit individual | 6,15,17 |
-| [02-prompting/05-prompt-testing](https://hysenlabs.com/course/02-prompting/05-prompt-testing) | Inventariat, necitit individual | 6,15,17 |
+| [02-prompting/01-prompt-structure](https://hysenlabs.com/course/02-prompting/01-prompt-structure) | Pagina deschisa, structura vizibila | 6,15,17 |
+| [02-prompting/02-few-shot](https://hysenlabs.com/course/02-prompting/02-few-shot) | Pagina deschisa, structura vizibila | 6,15,17 |
+| [02-prompting/03-reasoning](https://hysenlabs.com/course/02-prompting/03-reasoning) | Pagina deschisa, structura vizibila | 6,15,17 |
+| [02-prompting/04-json-output](https://hysenlabs.com/course/02-prompting/04-json-output) | Pagina deschisa, structura vizibila | 6,15,17 |
+| [02-prompting/05-prompt-testing](https://hysenlabs.com/course/02-prompting/05-prompt-testing) | Pagina deschisa, structura vizibila | 6,15,17 |
 | [03-llm-apps](https://hysenlabs.com/course/03-llm-apps) | Prezentare consultata | 3,4,7,19,21 |
 | [03-llm-apps/01-conversation](https://hysenlabs.com/course/03-llm-apps/01-conversation) | Inventariat, necitit individual | 3,4,7,19,21 |
 | [03-llm-apps/02-streaming](https://hysenlabs.com/course/03-llm-apps/02-streaming) | Pagina deschisa, structura vizibila | 3,4,7,19,21 |

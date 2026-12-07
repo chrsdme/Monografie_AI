@@ -57,6 +57,8 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Test PDF outline matching
         run: python -m unittest discover -s tests -p 'test_pdf_outline.py' -v
+      - name: Test immutable English archive
+        run: python -m unittest discover -s tests -p 'test_archive_en.py' -v
       - name: Build isolated bilingual website and PDF previews
         run: python tools/bilingual_site.py --repo . --publish
       - name: Upload bilingual preview
@@ -66,7 +68,9 @@ jobs:
           name: bilingual-site-draft
           retention-days: 7
           if-no-files-found: error
-          path: .studio-local/bilingual-preview/site/
+          path: |
+            .studio-local/bilingual-preview/site/
+            .studio-local/bilingual-preview/screenshots/
       - name: Upload rendered diagnostic files if preview fails
         if: failure()
         uses: actions/upload-artifact@v4

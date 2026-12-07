@@ -263,6 +263,8 @@ def main():
     notice = ("**Translation status:** structurally validated English translation; independent editorial review is pending."
               if report["draft"] else "**Translation status:** reviewed English translation.")
     en_text = re.sub(r"(?m)^(## Editorial note[^\n]*\n)", lambda m: m[1] + "\n" + notice + "\n", en_text, count=1)
+    en_text = en_text.replace("lang: en\n", 'lang: en\ntranslation_status: "' +
+                              ("provisional" if report["draft"] else "reviewed") + '"\n', 1)
     write(en_md, en_text if args.publish else en_text.replace("lang: en\n", 'lang: en\npreview: "true"\n', 1))
     for stage, md, name in ((ro_stage, ro_md, RO_PDF), (en_stage, en_md, EN_PDF)):
         pdf = stage / name
@@ -287,7 +289,10 @@ def main():
     # Convert historical absolute RO article/chapter URLs to same-locale links.
     ro_known = {p.relative_to(ro_docs).as_posix() for p in ro_docs.rglob("*.md")}
     for p in ro_docs.rglob("*.md"):
-        write(p, local_links(p.read_text(encoding="utf-8"), p.relative_to(ro_docs).as_posix(), ro_known))
+        text = local_links(p.read_text(encoding="utf-8"), p.relative_to(ro_docs).as_posix(), ro_known)
+        if p.name == "contribuie.md":
+            text = text.replace("Monografie_AI%2Fcontribuie%2F", "Monografie_AI%2Fro%2Fcontribuie%2F")
+        write(p, text)
     # The legacy public PDF URL remains valid on the EN root.
     shutil.copyfile(ro_stage / RO_PDF, en_docs / "downloads" / RO_PDF)
     en_known = {p.relative_to(en_docs).as_posix() for p in en_docs.rglob("*.md")}
@@ -312,6 +317,9 @@ def main():
     if errors:
         raise ValueError("Bilingual HTML link audit: " + json.dumps(errors[:50]))
     print(f"PASS: {len(en_known)} paired Markdown pages; {pages} HTML pages; {checked} local links")
+    from check_bilingual_site import audit_metadata, audit_browser
+    audit_metadata(site, build.read_master(ro_md)[1]["edition"])
+    audit_browser(site, work / "screenshots")
     print("Production layout built; deployment is handled only by the Pages workflow." if args.publish
           else "DRAFT PREVIEW ONLY: no production deployment or archival performed.")
 

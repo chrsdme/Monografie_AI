@@ -1,0 +1,806 @@
+[
+  {
+    "ro": "A2A (Agent2Agent)",
+    "en": "A2A (Agent2Agent)"
+  },
+  {
+    "ro": "Ablatie (ablation study)",
+    "en": "Ablation study"
+  },
+  {
+    "ro": "Validator de actiuni (action validator)",
+    "en": "Action validator"
+  },
+  {
+    "ro": "Audit adversarial (antagonistic review)",
+    "en": "Adversarial audit (antagonistic review)"
+  },
+  {
+    "ro": "Clasa de agenti",
+    "en": "Agent class"
+  },
+  {
+    "ro": "Instanta de agent",
+    "en": "Agent instance"
+  },
+  {
+    "ro": "Bucla agentica",
+    "en": "Agent loop"
+  },
+  {
+    "ro": "Sistem agentic",
+    "en": "Agentic system"
+  },
+  {
+    "ro": "AGPL-3.0",
+    "en": "AGPL-3.0"
+  },
+  {
+    "ro": "Agent AI",
+    "en": "AI agent"
+  },
+  {
+    "ro": "Agent de coding (AI coding agent)",
+    "en": "AI coding agent"
+  },
+  {
+    "ro": "AI Employee (angajat digital)",
+    "en": "AI Employee (digital employee)"
+  },
+  {
+    "ro": "ANN (Approximate Nearest Neighbour)",
+    "en": "ANN (Approximate Nearest Neighbour)"
+  },
+  {
+    "ro": "API (Application Programming Interface)",
+    "en": "API (Application Programming Interface)"
+  },
+  {
+    "ro": "API gateway",
+    "en": "API gateway"
+  },
+  {
+    "ro": "Artefact",
+    "en": "Artefact"
+  },
+  {
+    "ro": "ASR / STT (speech-to-text)",
+    "en": "ASR / STT (speech-to-text)"
+  },
+  {
+    "ro": "Attention (mecanism de atentie)",
+    "en": "Attention (attention mechanism)"
+  },
+  {
+    "ro": "Autentificare",
+    "en": "Authentication"
+  },
+  {
+    "ro": "Autorizare",
+    "en": "Authorisation"
+  },
+  {
+    "ro": "Backoff",
+    "en": "Backoff"
+  },
+  {
+    "ro": "Backpropagation",
+    "en": "Backpropagation"
+  },
+  {
+    "ro": "Baseline",
+    "en": "Baseline"
+  },
+  {
+    "ro": "Batch",
+    "en": "Batch"
+  },
+  {
+    "ro": "Benchmark",
+    "en": "Benchmark"
+  },
+  {
+    "ro": "Bi-encoder",
+    "en": "Bi-encoder"
+  },
+  {
+    "ro": "BM25",
+    "en": "BM25"
+  },
+  {
+    "ro": "Bootstrap (cartografiere initiala)",
+    "en": "Bootstrap (initial mapping)"
+  },
+  {
+    "ro": "BPE (Byte Pair Encoding)",
+    "en": "BPE (Byte Pair Encoding)"
+  },
+  {
+    "ro": "Checkpoint",
+    "en": "Checkpoint"
+  },
+  {
+    "ro": "Chunking",
+    "en": "Chunking"
+  },
+  {
+    "ro": "Codebase (baza de cod)",
+    "en": "Codebase"
+  },
+  {
+    "ro": "Comprehension Check",
+    "en": "Comprehension Check"
+  },
+  {
+    "ro": "Computer use",
+    "en": "Computer use"
+  },
+  {
+    "ro": "Concept brief",
+    "en": "Concept brief"
+  },
+  {
+    "ro": "Conector",
+    "en": "Connector"
+  },
+  {
+    "ro": "Context",
+    "en": "Context"
+  },
+  {
+    "ro": "Context engineering",
+    "en": "Context engineering"
+  },
+  {
+    "ro": "Izolare de context",
+    "en": "Context isolation"
+  },
+  {
+    "ro": "Fereastra de context",
+    "en": "Context window"
+  },
+  {
+    "ro": "Copyleft",
+    "en": "Copyleft"
+  },
+  {
+    "ro": "Cross-encoder",
+    "en": "Cross-encoder"
+  },
+  {
+    "ro": "Cross-entropy",
+    "en": "Cross-entropy"
+  },
+  {
+    "ro": "CUDA",
+    "en": "CUDA"
+  },
+  {
+    "ro": "DAG (directed acyclic graph)",
+    "en": "DAG (directed acyclic graph)"
+  },
+  {
+    "ro": "Design draft",
+    "en": "Design draft"
+  },
+  {
+    "ro": "Automatizare deterministica",
+    "en": "Deterministic automation"
+  },
+  {
+    "ro": "Model de difuzie (diffusion model)",
+    "en": "Diffusion model"
+  },
+  {
+    "ro": "DPO (Direct Preference Optimization)",
+    "en": "DPO (Direct Preference Optimization)"
+  },
+  {
+    "ro": "Drift Report",
+    "en": "Drift Report"
+  },
+  {
+    "ro": "Dropout",
+    "en": "Dropout"
+  },
+  {
+    "ro": "Early stopping",
+    "en": "Early stopping"
+  },
+  {
+    "ro": "Elephant (rol EGM)",
+    "en": "Elephant (EGM role)"
+  },
+  {
+    "ro": "Elephant-Goldfish Model (EGM)",
+    "en": "Elephant-Goldfish Model (EGM)"
+  },
+  {
+    "ro": "Embedding",
+    "en": "Embedding"
+  },
+  {
+    "ro": "Memorie episodica",
+    "en": "Episodic memory"
+  },
+  {
+    "ro": "Epoch",
+    "en": "Epoch"
+  },
+  {
+    "ro": "Escalare",
+    "en": "Escalation"
+  },
+  {
+    "ro": "Evaluare (eval)",
+    "en": "Evaluation (eval)"
+  },
+  {
+    "ro": "Contaminarea evaluarii (data contamination)",
+    "en": "Evaluation contamination (data contamination)"
+  },
+  {
+    "ro": "Calibrarea evaluatorului",
+    "en": "Evaluator calibration"
+  },
+  {
+    "ro": "Fallback",
+    "en": "Fallback"
+  },
+  {
+    "ro": "Few-shot prompting",
+    "en": "Few-shot prompting"
+  },
+  {
+    "ro": "Fine-tuning",
+    "en": "Fine-tuning"
+  },
+  {
+    "ro": "Fixture",
+    "en": "Fixture"
+  },
+  {
+    "ro": "FlashAttention",
+    "en": "FlashAttention"
+  },
+  {
+    "ro": "Foundation model",
+    "en": "Foundation model"
+  },
+  {
+    "ro": "GGUF",
+    "en": "GGUF"
+  },
+  {
+    "ro": "Goldfish (rol EGM)",
+    "en": "Goldfish (EGM role)"
+  },
+  {
+    "ro": "Goldfish Protocol",
+    "en": "Goldfish Protocol"
+  },
+  {
+    "ro": "Gradient descent",
+    "en": "Gradient descent"
+  },
+  {
+    "ro": "GraphRAG",
+    "en": "GraphRAG"
+  },
+  {
+    "ro": "Guardrail",
+    "en": "Guardrail"
+  },
+  {
+    "ro": "Halucinatie",
+    "en": "Hallucination"
+  },
+  {
+    "ro": "Handoff",
+    "en": "Handoff"
+  },
+  {
+    "ro": "Harness",
+    "en": "Harness"
+  },
+  {
+    "ro": "Harness engineering",
+    "en": "Harness engineering"
+  },
+  {
+    "ro": "Hash",
+    "en": "Hash"
+  },
+  {
+    "ro": "Health Metric (indicator de protectie)",
+    "en": "Health Metric"
+  },
+  {
+    "ro": "Evaluare cu set rezervat (held-out evaluation)",
+    "en": "Held-out evaluation"
+  },
+  {
+    "ro": "Hit rate@k",
+    "en": "Hit rate@k"
+  },
+  {
+    "ro": "Human-in-the-loop",
+    "en": "Human-in-the-loop"
+  },
+  {
+    "ro": "Cautare hibrida (hybrid search)",
+    "en": "Hybrid search"
+  },
+  {
+    "ro": "Idempotenta",
+    "en": "Idempotency"
+  },
+  {
+    "ro": "Cheie de idempotenta",
+    "en": "Idempotency key"
+  },
+  {
+    "ro": "IDP (Intelligent Document Processing)",
+    "en": "IDP (Intelligent Document Processing)"
+  },
+  {
+    "ro": "Implementation Readiness Check",
+    "en": "Implementation Readiness Check"
+  },
+  {
+    "ro": "Review independent",
+    "en": "Independent review"
+  },
+  {
+    "ro": "Verificare independenta (independent verification)",
+    "en": "Independent verification"
+  },
+  {
+    "ro": "Inferenta",
+    "en": "Inference"
+  },
+  {
+    "ro": "Motor de inferenta",
+    "en": "Inference engine"
+  },
+  {
+    "ro": "Server de inferenta",
+    "en": "Inference server"
+  },
+  {
+    "ro": "Intent Drift (abatere fata de intentie)",
+    "en": "Intent Drift"
+  },
+  {
+    "ro": "Intent Engineering (ingineria intentiei)",
+    "en": "Intent Engineering"
+  },
+  {
+    "ro": "Intent Specification (Intent Spec)",
+    "en": "Intent Specification (Intent Spec)"
+  },
+  {
+    "ro": "JSON (JavaScript Object Notation)",
+    "en": "JSON (JavaScript Object Notation)"
+  },
+  {
+    "ro": "Distilarea cunostintelor (knowledge distillation)",
+    "en": "Knowledge distillation"
+  },
+  {
+    "ro": "Graf de cunostinte (knowledge graph)",
+    "en": "Knowledge graph"
+  },
+  {
+    "ro": "KV cache",
+    "en": "KV cache"
+  },
+  {
+    "ro": "LayerNorm",
+    "en": "LayerNorm"
+  },
+  {
+    "ro": "LLM (Large Language Model)",
+    "en": "LLM (Large Language Model)"
+  },
+  {
+    "ro": "LLM-as-a-Judge",
+    "en": "LLM-as-a-Judge"
+  },
+  {
+    "ro": "Gateway LLM",
+    "en": "LLM gateway"
+  },
+  {
+    "ro": "LLM local",
+    "en": "Local LLM"
+  },
+  {
+    "ro": "Loop engineering",
+    "en": "Loop engineering"
+  },
+  {
+    "ro": "LoRA",
+    "en": "LoRA"
+  },
+  {
+    "ro": "MCP (Model Context Protocol)",
+    "en": "MCP (Model Context Protocol)"
+  },
+  {
+    "ro": "Metadate",
+    "en": "Metadata"
+  },
+  {
+    "ro": "Mixture of Experts (MoE)",
+    "en": "Mixture of Experts (MoE)"
+  },
+  {
+    "ro": "Mock",
+    "en": "Mock"
+  },
+  {
+    "ro": "MRR (Mean Reciprocal Rank)",
+    "en": "MRR (Mean Reciprocal Rank)"
+  },
+  {
+    "ro": "MSE (Mean Squared Error)",
+    "en": "MSE (Mean Squared Error)"
+  },
+  {
+    "ro": "Sistem multi-agent",
+    "en": "Multi-agent system"
+  },
+  {
+    "ro": "Multi-tenancy (arhitectura cu mai multi clienti)",
+    "en": "Multi-tenancy"
+  },
+  {
+    "ro": "Model multimodal",
+    "en": "Multimodal model"
+  },
+  {
+    "ro": "OAuth",
+    "en": "OAuth"
+  },
+  {
+    "ro": "Observabilitate",
+    "en": "Observability"
+  },
+  {
+    "ro": "OCR (Optical Character Recognition)",
+    "en": "OCR (Optical Character Recognition)"
+  },
+  {
+    "ro": "ONNX (Open Neural Network Exchange)",
+    "en": "ONNX (Open Neural Network Exchange)"
+  },
+  {
+    "ro": "Open-weight",
+    "en": "Open-weight"
+  },
+  {
+    "ro": "Intentie operationala",
+    "en": "Operational intent"
+  },
+  {
+    "ro": "Orchestrator",
+    "en": "Orchestrator"
+  },
+  {
+    "ro": "Outcome (rezultat efectiv)",
+    "en": "Outcome"
+  },
+  {
+    "ro": "Contract de iesire",
+    "en": "Output contract"
+  },
+  {
+    "ro": "Overfitting",
+    "en": "Overfitting"
+  },
+  {
+    "ro": "PagedAttention",
+    "en": "PagedAttention"
+  },
+  {
+    "ro": "Permisiuni",
+    "en": "Permissions"
+  },
+  {
+    "ro": "Licenta permisiva (permissive licence)",
+    "en": "Permissive licence"
+  },
+  {
+    "ro": "Perplexity",
+    "en": "Perplexity"
+  },
+  {
+    "ro": "Memorie persistenta",
+    "en": "Persistent memory"
+  },
+  {
+    "ro": "Polling",
+    "en": "Polling"
+  },
+  {
+    "ro": "Principiul privilegiului minim",
+    "en": "Principle of least privilege"
+  },
+  {
+    "ro": "Memorie procedurala",
+    "en": "Procedural memory"
+  },
+  {
+    "ro": "Prompt",
+    "en": "Prompt"
+  },
+  {
+    "ro": "Prompt caching",
+    "en": "Prompt caching"
+  },
+  {
+    "ro": "Prompt engineering",
+    "en": "Prompt engineering"
+  },
+  {
+    "ro": "Prompt injection",
+    "en": "Prompt injection"
+  },
+  {
+    "ro": "Provenienta (provenance)",
+    "en": "Provenance"
+  },
+  {
+    "ro": "QLoRA",
+    "en": "QLoRA"
+  },
+  {
+    "ro": "Cuantizare (quantization)",
+    "en": "Quantisation"
+  },
+  {
+    "ro": "Query rewriting",
+    "en": "Query rewriting"
+  },
+  {
+    "ro": "RAG (Retrieval-Augmented Generation)",
+    "en": "RAG (Retrieval-Augmented Generation)"
+  },
+  {
+    "ro": "Recall@k (recuperare in primele k rezultate)",
+    "en": "Recall@k"
+  },
+  {
+    "ro": "Reconciliere",
+    "en": "Reconciliation"
+  },
+  {
+    "ro": "Evaluare de regresie",
+    "en": "Regression evaluation"
+  },
+  {
+    "ro": "Reranking",
+    "en": "Reranking"
+  },
+  {
+    "ro": "Cache de raspuns (response cache)",
+    "en": "Response cache"
+  },
+  {
+    "ro": "Retry",
+    "en": "Retry"
+  },
+  {
+    "ro": "Retry budget",
+    "en": "Retry budget"
+  },
+  {
+    "ro": "RLHF (Reinforcement Learning from Human Feedback)",
+    "en": "RLHF (Reinforcement Learning from Human Feedback)"
+  },
+  {
+    "ro": "Rollback",
+    "en": "Rollback"
+  },
+  {
+    "ro": "RoPE (Rotary Position Embedding)",
+    "en": "RoPE (Rotary Position Embedding)"
+  },
+  {
+    "ro": "Rutare (routing)",
+    "en": "Routing"
+  },
+  {
+    "ro": "Row-Level Security (RLS)",
+    "en": "Row-Level Security (RLS)"
+  },
+  {
+    "ro": "RPA (Robotic Process Automation)",
+    "en": "RPA (Robotic Process Automation)"
+  },
+  {
+    "ro": "RRF (Reciprocal Rank Fusion)",
+    "en": "RRF (Reciprocal Rank Fusion)"
+  },
+  {
+    "ro": "Run",
+    "en": "Run"
+  },
+  {
+    "ro": "Sandbox",
+    "en": "Sandbox"
+  },
+  {
+    "ro": "Scheduler (planificator)",
+    "en": "Scheduler"
+  },
+  {
+    "ro": "Self-hosting",
+    "en": "Self-hosting"
+  },
+  {
+    "ro": "Memorie semantica",
+    "en": "Semantic memory"
+  },
+  {
+    "ro": "Cautare semantica",
+    "en": "Semantic search"
+  },
+  {
+    "ro": "Validare semantica",
+    "en": "Semantic validation"
+  },
+  {
+    "ro": "Sesiune",
+    "en": "Session"
+  },
+  {
+    "ro": "SFT (Supervised Fine-Tuning)",
+    "en": "SFT (Supervised Fine-Tuning)"
+  },
+  {
+    "ro": "Shadow mode",
+    "en": "Shadow mode"
+  },
+  {
+    "ro": "Efect extern (side effect)",
+    "en": "Side effect"
+  },
+  {
+    "ro": "Source-available",
+    "en": "Source-available"
+  },
+  {
+    "ro": "Sursa de adevar (source of truth)",
+    "en": "Source of truth"
+  },
+  {
+    "ro": "Span",
+    "en": "Span"
+  },
+  {
+    "ro": "Spec-Driven Development (SDD)",
+    "en": "Spec-Driven Development (SDD)"
+  },
+  {
+    "ro": "Speculative decoding",
+    "en": "Speculative decoding"
+  },
+  {
+    "ro": "Stateful (cu stare)",
+    "en": "Stateful"
+  },
+  {
+    "ro": "Stateless (fara stare)",
+    "en": "Stateless"
+  },
+  {
+    "ro": "Streaming",
+    "en": "Streaming"
+  },
+  {
+    "ro": "Structured output (iesire structurata)",
+    "en": "Structured output"
+  },
+  {
+    "ro": "Subagent",
+    "en": "Subagent"
+  },
+  {
+    "ro": "Rata de succes",
+    "en": "Success rate"
+  },
+  {
+    "ro": "Specificatie tehnica",
+    "en": "Technical specification"
+  },
+  {
+    "ro": "Temperatura",
+    "en": "Temperature"
+  },
+  {
+    "ro": "Validitate temporala",
+    "en": "Temporal validity"
+  },
+  {
+    "ro": "Tensor",
+    "en": "Tensor"
+  },
+  {
+    "ro": "Timeout",
+    "en": "Timeout"
+  },
+  {
+    "ro": "Token",
+    "en": "Token"
+  },
+  {
+    "ro": "Tokenizer",
+    "en": "Tokenizer"
+  },
+  {
+    "ro": "Apel de unealta (tool call)",
+    "en": "Tool call"
+  },
+  {
+    "ro": "Top-k / top-p",
+    "en": "Top-k / top-p"
+  },
+  {
+    "ro": "Trace",
+    "en": "Trace"
+  },
+  {
+    "ro": "Trade-off (compromis intre obiective)",
+    "en": "Trade-off"
+  },
+  {
+    "ro": "Transformer",
+    "en": "Transformer"
+  },
+  {
+    "ro": "Trust Score (scor de incredere)",
+    "en": "Trust Score"
+  },
+  {
+    "ro": "TTFT (time to first token)",
+    "en": "TTFT (time to first token)"
+  },
+  {
+    "ro": "TTS (Text-to-Speech)",
+    "en": "TTS (Text-to-Speech)"
+  },
+  {
+    "ro": "Baza de date vectoriala",
+    "en": "Vector database"
+  },
+  {
+    "ro": "Cautare vectoriala",
+    "en": "Vector search"
+  },
+  {
+    "ro": "Stare finala verificabila (verifiable final state)",
+    "en": "Verifiable final state"
+  },
+  {
+    "ro": "VRAM",
+    "en": "VRAM"
+  },
+  {
+    "ro": "Webhook",
+    "en": "Webhook"
+  },
+  {
+    "ro": "WER (Word Error Rate)",
+    "en": "WER (Word Error Rate)"
+  },
+  {
+    "ro": "Workflow",
+    "en": "Workflow"
+  },
+  {
+    "ro": "YAML",
+    "en": "YAML"
+  }
+]

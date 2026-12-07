@@ -17,11 +17,11 @@ O varianta aplicata la securitate porneste de la un buletin oficial, trece print
 
 - **Titlu:** De la conversatia cu AI la sisteme agentice verificabile.
 - **Autor:** chrsdme.
-- **Editia curenta:** 1.2.14, 7 decembrie 2026 (editia precedenta: 1.2.13).
+- **Editia curenta:** 1.2.15, 7 decembrie 2026 (editia precedenta: 1.2.14).
 - **Licenta:** MIT. Reutilizarea trebuie sa respecte conditiile licentei din depozit.
 - **Versiunea web:** https://chrsdme.github.io/Monografie_AI/
 - **Sursa editabila:** https://github.com/chrsdme/Monografie_AI
-- **Citare recomandata:** chrsdme (2026), *De la conversatia cu AI la sisteme agentice verificabile*, editia 1.2.14, 7 decembrie 2026, https://chrsdme.github.io/Monografie_AI/.
+- **Citare recomandata:** chrsdme (2026), *De la conversatia cu AI la sisteme agentice verificabile*, editia 1.2.15, 7 decembrie 2026, https://chrsdme.github.io/Monografie_AI/.
 
 Fisierul Markdown este sursa unica. Pagina web si PDF-ul se genereaza din aceeasi revizie, ca sa afiseze aceeasi editie si aceeasi data.
 
@@ -186,4 +186,12 @@ Aceasta sectiune descrie modificarile introduse dupa editia 1.1. E.2 pastreaza s
 - **Origine:** commitul `8fe396f0dd17`; mesaj: docs: extend Lexicon coverage and organise the glossary.
 - Continutul monografiei: modificari ale sursei Markdown canonice.
 - Materiale suplimentare: actualizari in directorul docs.
+- **Nota:** aceasta lista este generata din fisierele modificate; detaliile editoriale se verifica in diff-ul commitului indicat.
+
+
+## E.19. Modificari de la editia 1.2.14 la 1.2.15
+
+- **Origine:** commitul `c0198182da78`; mesaj: feat(i18n): complete English manuscript draft and bilingual validation.
+- Continutul monografiei: modificari ale sursei Markdown canonice.
+- Publicare si verificari: modificari ale instrumentelor si pipeline-ului.
 - **Nota:** aceasta lista este generata din fisierele modificate; detaliile editoriale se verifica in diff-ul commitului indicat.

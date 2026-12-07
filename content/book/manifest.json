@@ -2,7 +2,7 @@
   "schema_version": 1,
   "source": "Monografie_AI_De_la_Chat_la_Sisteme_Agentice.md",
   "original_sha256": "1e12008817bd34dcf161b4aa4f59cae94689fba04dd68c632ba2b5ae253b70ed",
-  "last_generated_sha256": "bfcaa738d83577e41c5e966d58d47bfb1a3128bfdcc3f9483b516341685bed6b",
+  "last_generated_sha256": "16e4459793b50be7ea6c75b1c98582d45c7b12ec182feee29ba4f1ed3f9d15d4",
   "fragments": [
     {
       "id": "BOOK-0001",
@@ -1903,6 +1903,12 @@
     {
       "id": "BOOK-0275",
       "path": "fragments/BOOK-0275-release-changelog.md",
+      "heading_level": 2,
+      "title_at_migration": "Release changelog"
+    },
+    {
+      "id": "BOOK-0276",
+      "path": "fragments/BOOK-0276-release-changelog.md",
       "heading_level": 2,
       "title_at_migration": "Release changelog"
     },

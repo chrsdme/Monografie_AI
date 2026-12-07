@@ -1,0 +1,204 @@
+# Audit editorial Hysen Labs si migratie EN/RO - lucru in curs
+
+Data: 2026-12-07. Baza: editia publicata 1.2.10. Propunere de editie: 1.3.0 (neaplicata). NU SE PUBLICA si NU SE FACE MERGE in starea curenta.
+
+## Stadiu demonstrabil
+
+- 75 URL-uri de curs (12 module si 63 lectii) si 89 intrari de lexicon, dintre care 82 unice. Total 164 intrari furnizate, 157 unice dupa deduplicare.
+- 11 pagini de prezentare cu text disponibil; modulul 09 fara continut accesibil prin browser. 4 lectii cu extrase substantiale consultate, 11 lectii deschise cu structura disponibila; 4 pagini de lexicon deschise cu text introductiv, agent-harness inaccesibil. Restul sunt inventariate, NU verificate.
+- Manuscrisul RO din aceasta ramura include 11 subsectiuni noi (2.6–2.9, 3.6–3.7, 4.7, 8.14, 17.12, 18.9, 20.7), 18 definitii si S60–S74. Prima integrare, nu audit editorial complet. Nu s-a rulat generatorul, nici testele.
+- Nu s-au reprodus experimentele Hysen Labs. Nu se copieaza cursul si nu se aplica licenta MIT a monografiei materialelor tertilor. Exemplele noi sunt proprii, marcate ilustrativ.
+- Verificari primare: Transformer (S01 existent), BPE (S62), PyTorch/autograd (S61), LoRA (S65), QLoRA (S66), MoE (S67), OSI (S68), GGUF (S69), PagedAttention (S70), FlashAttention (S71), speculative decoding (S72), evaluator LLM (S73). Inainte de release, verificati acoperirea afirmatiilor individuale si ancorele.
+- Lipsesc inca lectura individuala integrala, reconcilierea fragmentelor Studio, traducerea integrala, Wiki EN, switcher, PDF EN, build-urile si publicarea. Main neschimbat.
+
+## Corectii de principiu pentru etapa editoriala
+
+| Subiect | Tratament |
+|---|---|
+| Model cu ponderi publice | Distinct de Open Source AI; licenta trebuie citita. |
+| Temperature 0 | Nu promite determinism complet la nivel de sistem. |
+| BPE | Nu presupune ca toate variantele pornesc de la octeti. |
+| KV cache | Nu este memorie persistenta ori mecanism universal de facturare. |
+| FlashAttention | Exact in sens algoritmic, nu garanteaza egalitate bit-cu-bit. |
+| Speculative decoding | Varianta exacta conserva distributia, nu cere identitate a fiecarei secvente generate independent. |
+| LLM-as-judge | Rezultatele experimentale necesita calibrare si date rezervate. |
+| RAG | Existenta unei citari nu inseamna ca sursa sustine afirmatia. |
+| Agent security | Rezultatul pe un experiment cu operator simulat nu garanteaza securitatea in productie. |
+| Licente / SQL | Integrare numai cand subiectul sprijina scopul monografiei; savepoint nu inverseaza efecte externe. |
+
+## Inventar curs
+
+| URL | Evidenta curenta | Capitol propus |
+|---|---|---|
+| [00-start](https://hysenlabs.com/course/00-start) | Prezentare consultata | 1–4 |
+| [00-start/01-how-to-learn](https://hysenlabs.com/course/00-start/01-how-to-learn) | Inventariat, necitit individual | 1–4 |
+| [00-start/02-setup](https://hysenlabs.com/course/00-start/02-setup) | Inventariat, necitit individual | 1–4 |
+| [00-start/03-first-call](https://hysenlabs.com/course/00-start/03-first-call) | Inventariat, necitit individual | 1–4 |
+| [01-llm-basics](https://hysenlabs.com/course/01-llm-basics) | Prezentare consultata | 2–4,20 |
+| [01-llm-basics/01-tokens](https://hysenlabs.com/course/01-llm-basics/01-tokens) | Inventariat, necitit individual | 2–4,20 |
+| [01-llm-basics/02-next-token](https://hysenlabs.com/course/01-llm-basics/02-next-token) | Inventariat, necitit individual | 2–4,20 |
+| [01-llm-basics/03-sampling](https://hysenlabs.com/course/01-llm-basics/03-sampling) | Extras consultat | 2–4,20 |
+| [01-llm-basics/04-context-and-cost](https://hysenlabs.com/course/01-llm-basics/04-context-and-cost) | Inventariat, necitit individual | 2–4,20 |
+| [01-llm-basics/05-embeddings](https://hysenlabs.com/course/01-llm-basics/05-embeddings) | Inventariat, necitit individual | 2–4,20 |
+| [01-llm-basics/06-choosing-models](https://hysenlabs.com/course/01-llm-basics/06-choosing-models) | Inventariat, necitit individual | 2–4,20 |
+| [02-prompting](https://hysenlabs.com/course/02-prompting) | Prezentare consultata | 6,15,17 |
+| [02-prompting/01-prompt-structure](https://hysenlabs.com/course/02-prompting/01-prompt-structure) | Inventariat, necitit individual | 6,15,17 |
+| [02-prompting/02-few-shot](https://hysenlabs.com/course/02-prompting/02-few-shot) | Inventariat, necitit individual | 6,15,17 |
+| [02-prompting/03-reasoning](https://hysenlabs.com/course/02-prompting/03-reasoning) | Inventariat, necitit individual | 6,15,17 |
+| [02-prompting/04-json-output](https://hysenlabs.com/course/02-prompting/04-json-output) | Inventariat, necitit individual | 6,15,17 |
+| [02-prompting/05-prompt-testing](https://hysenlabs.com/course/02-prompting/05-prompt-testing) | Inventariat, necitit individual | 6,15,17 |
+| [03-llm-apps](https://hysenlabs.com/course/03-llm-apps) | Prezentare consultata | 3,4,7,19,21 |
+| [03-llm-apps/01-conversation](https://hysenlabs.com/course/03-llm-apps/01-conversation) | Inventariat, necitit individual | 3,4,7,19,21 |
+| [03-llm-apps/02-streaming](https://hysenlabs.com/course/03-llm-apps/02-streaming) | Pagina deschisa, structura vizibila | 3,4,7,19,21 |
+| [03-llm-apps/03-tool-calling](https://hysenlabs.com/course/03-llm-apps/03-tool-calling) | Inventariat, necitit individual | 3,4,7,19,21 |
+| [03-llm-apps/04-errors-and-cost](https://hysenlabs.com/course/03-llm-apps/04-errors-and-cost) | Inventariat, necitit individual | 3,4,7,19,21 |
+| [03-llm-apps/05-project-repobot-v1](https://hysenlabs.com/course/03-llm-apps/05-project-repobot-v1) | Inventariat, necitit individual | 3,4,7,19,21 |
+| [04-rag](https://hysenlabs.com/course/04-rag) | Prezentare consultata | 8,17,21 |
+| [04-rag/01-why-rag](https://hysenlabs.com/course/04-rag/01-why-rag) | Inventariat, necitit individual | 8,17,21 |
+| [04-rag/02-chunking](https://hysenlabs.com/course/04-rag/02-chunking) | Pagina deschisa, structura vizibila | 8,17,21 |
+| [04-rag/03-vector-search](https://hysenlabs.com/course/04-rag/03-vector-search) | Inventariat, necitit individual | 8,17,21 |
+| [04-rag/04-hybrid-rerank](https://hysenlabs.com/course/04-rag/04-hybrid-rerank) | Inventariat, necitit individual | 8,17,21 |
+| [04-rag/05-citations](https://hysenlabs.com/course/04-rag/05-citations) | Pagina deschisa, structura vizibila | 8,17,21 |
+| [04-rag/06-rag-eval](https://hysenlabs.com/course/04-rag/06-rag-eval) | Inventariat, necitit individual | 8,17,21 |
+| [04-rag/07-project-repobot-v2](https://hysenlabs.com/course/04-rag/07-project-repobot-v2) | Inventariat, necitit individual | 8,17,21 |
+| [05-agents](https://hysenlabs.com/course/05-agents) | Prezentare consultata | 7,9–14,18,21 |
+| [05-agents/01-agent-or-workflow](https://hysenlabs.com/course/05-agents/01-agent-or-workflow) | Inventariat, necitit individual | 7,9–14,18,21 |
+| [05-agents/02-agent-loop](https://hysenlabs.com/course/05-agents/02-agent-loop) | Inventariat, necitit individual | 7,9–14,18,21 |
+| [05-agents/03-tool-design](https://hysenlabs.com/course/05-agents/03-tool-design) | Pagina deschisa, structura vizibila | 7,9–14,18,21 |
+| [05-agents/04-planning-reflection](https://hysenlabs.com/course/05-agents/04-planning-reflection) | Inventariat, necitit individual | 7,9–14,18,21 |
+| [05-agents/05-memory](https://hysenlabs.com/course/05-agents/05-memory) | Inventariat, necitit individual | 7,9–14,18,21 |
+| [05-agents/06-multi-agent](https://hysenlabs.com/course/05-agents/06-multi-agent) | Inventariat, necitit individual | 7,9–14,18,21 |
+| [05-agents/07-mcp](https://hysenlabs.com/course/05-agents/07-mcp) | Inventariat, necitit individual | 7,9–14,18,21 |
+| [05-agents/08-agent-security](https://hysenlabs.com/course/05-agents/08-agent-security) | Extras consultat | 7,9–14,18,21 |
+| [05-agents/09-project-repobot-v3](https://hysenlabs.com/course/05-agents/09-project-repobot-v3) | Inventariat, necitit individual | 7,9–14,18,21 |
+| [06-production](https://hysenlabs.com/course/06-production) | Prezentare consultata | 16–21 |
+| [06-production/01-eval-set](https://hysenlabs.com/course/06-production/01-eval-set) | Inventariat, necitit individual | 16–21 |
+| [06-production/02-llm-judge](https://hysenlabs.com/course/06-production/02-llm-judge) | Pagina deschisa, structura vizibila | 16–21 |
+| [06-production/03-observability](https://hysenlabs.com/course/06-production/03-observability) | Inventariat, necitit individual | 16–21 |
+| [06-production/04-cost-latency](https://hysenlabs.com/course/06-production/04-cost-latency) | Inventariat, necitit individual | 16–21 |
+| [06-production/05-guardrails](https://hysenlabs.com/course/06-production/05-guardrails) | Inventariat, necitit individual | 16–21 |
+| [06-production/06-project-repobot-v4](https://hysenlabs.com/course/06-production/06-project-repobot-v4) | Inventariat, necitit individual | 16–21 |
+| [07-ai-coding](https://hysenlabs.com/course/07-ai-coding) | Prezentare consultata | 3,15,21,22 |
+| [07-ai-coding/01-tool-forms](https://hysenlabs.com/course/07-ai-coding/01-tool-forms) | Inventariat, necitit individual | 3,15,21,22 |
+| [07-ai-coding/02-context-rules](https://hysenlabs.com/course/07-ai-coding/02-context-rules) | Inventariat, necitit individual | 3,15,21,22 |
+| [07-ai-coding/03-workflow](https://hysenlabs.com/course/07-ai-coding/03-workflow) | Inventariat, necitit individual | 3,15,21,22 |
+| [08-neural-nets](https://hysenlabs.com/course/08-neural-nets) | Prezentare consultata | 1,2 |
+| [08-neural-nets/01-linear-regression](https://hysenlabs.com/course/08-neural-nets/01-linear-regression) | Inventariat, necitit individual | 1,2 |
+| [08-neural-nets/02-gradient-descent](https://hysenlabs.com/course/08-neural-nets/02-gradient-descent) | Inventariat, necitit individual | 1,2 |
+| [08-neural-nets/03-backprop](https://hysenlabs.com/course/08-neural-nets/03-backprop) | Extras consultat | 1,2 |
+| [08-neural-nets/04-pytorch](https://hysenlabs.com/course/08-neural-nets/04-pytorch) | Inventariat, necitit individual | 1,2 |
+| [08-neural-nets/05-digits](https://hysenlabs.com/course/08-neural-nets/05-digits) | Inventariat, necitit individual | 1,2 |
+| [08-neural-nets/06-overfitting](https://hysenlabs.com/course/08-neural-nets/06-overfitting) | Inventariat, necitit individual | 1,2 |
+| [09-transformer](https://hysenlabs.com/course/09-transformer) | Blocaj: pagina fara text | 2,4 |
+| [09-transformer/01-bpe](https://hysenlabs.com/course/09-transformer/01-bpe) | Extras consultat | 2,4 |
+| [09-transformer/02-attention](https://hysenlabs.com/course/09-transformer/02-attention) | Pagina deschisa, structura vizibila | 2,4 |
+| [09-transformer/03-heads-positions](https://hysenlabs.com/course/09-transformer/03-heads-positions) | Inventariat, necitit individual | 2,4 |
+| [09-transformer/04-gpt](https://hysenlabs.com/course/09-transformer/04-gpt) | Inventariat, necitit individual | 2,4 |
+| [09-transformer/05-training](https://hysenlabs.com/course/09-transformer/05-training) | Pagina deschisa, structura vizibila | 2,4 |
+| [09-transformer/06-generation](https://hysenlabs.com/course/09-transformer/06-generation) | Pagina deschisa, structura vizibila | 2,4 |
+| [09-transformer/07-from-gpt-to-llm](https://hysenlabs.com/course/09-transformer/07-from-gpt-to-llm) | Inventariat, necitit individual | 2,4 |
+| [10-finetune-deploy](https://hysenlabs.com/course/10-finetune-deploy) | Prezentare consultata | 2,3,20 |
+| [10-finetune-deploy/01-when-to-finetune](https://hysenlabs.com/course/10-finetune-deploy/01-when-to-finetune) | Inventariat, necitit individual | 2,3,20 |
+| [10-finetune-deploy/02-lora](https://hysenlabs.com/course/10-finetune-deploy/02-lora) | Pagina deschisa, structura vizibila | 2,3,20 |
+| [10-finetune-deploy/03-lora-qwen](https://hysenlabs.com/course/10-finetune-deploy/03-lora-qwen) | Inventariat, necitit individual | 2,3,20 |
+| [10-finetune-deploy/04-ollama-quantization](https://hysenlabs.com/course/10-finetune-deploy/04-ollama-quantization) | Pagina deschisa, structura vizibila | 2,3,20 |
+| [10-finetune-deploy/05-vllm](https://hysenlabs.com/course/10-finetune-deploy/05-vllm) | Pagina deschisa, structura vizibila | 2,3,20 |
+| [11-capstone](https://hysenlabs.com/course/11-capstone) | Prezentare consultata | 21,22 |
+| [11-capstone/01-project](https://hysenlabs.com/course/11-capstone/01-project) | Inventariat, necitit individual | 21,22 |
+
+## Inventar lexicon
+
+| URL | Evidenta curenta | Capitol propus |
+|---|---|---|
+| [embeddings](https://hysenlabs.com/learn/embeddings) | Inventariat, necitit individual | 8 |
+| [local-llm](https://hysenlabs.com/learn/local-llm) | Inventariat, necitit individual | 3,4,20 |
+| [tokenizer](https://hysenlabs.com/learn/tokenizer) | Inventariat, necitit individual | 2 |
+| [fine-tuning](https://hysenlabs.com/learn/fine-tuning) | Inventariat, necitit individual | 2 |
+| [function-calling](https://hysenlabs.com/learn/function-calling) | Inventariat, necitit individual | 6,7 |
+| [prompt-engineering](https://hysenlabs.com/learn/prompt-engineering) | Inventariat, necitit individual | 6,7 |
+| [permissive-license](https://hysenlabs.com/learn/permissive-license) | Inventariat, necitit individual | 3,22 / anexa licente |
+| [a2a-protocol](https://hysenlabs.com/learn/a2a-protocol) | Inventariat, necitit individual | 9–15 |
+| [agent-harness](https://hysenlabs.com/learn/agent-harness) | Blocaj: URL inaccesibil | 9–15 |
+| [attention](https://hysenlabs.com/learn/attention) | Inventariat, necitit individual | 2 |
+| [benchmark](https://hysenlabs.com/learn/benchmark) | Inventariat, necitit individual | 17–19 |
+| [checkpoint](https://hysenlabs.com/learn/checkpoint) | Inventariat, necitit individual | 17–19 |
+| [coding-agent](https://hysenlabs.com/learn/coding-agent) | Inventariat, necitit individual | 9–15 |
+| [computer-use-agent](https://hysenlabs.com/learn/computer-use-agent) | Inventariat, necitit individual | 9–15 |
+| [distributed-training](https://hysenlabs.com/learn/distributed-training) | Inventariat, necitit individual | 2 |
+| [frontier-model](https://hysenlabs.com/learn/frontier-model) | Inventariat, necitit individual | 2 |
+| [inference](https://hysenlabs.com/learn/inference) | Inventariat, necitit individual | 2 |
+| [llm-as-a-judge](https://hysenlabs.com/learn/llm-as-a-judge) | Inventariat, necitit individual | 17–19 |
+| [model-context-protocol-mcp](https://hysenlabs.com/learn/model-context-protocol-mcp) | Inventariat, necitit individual | 6,7 |
+| [model-routing](https://hysenlabs.com/learn/model-routing) | Inventariat, necitit individual | 3,4,20 |
+| [on-device-model](https://hysenlabs.com/learn/on-device-model) | Inventariat, necitit individual | 3,4,20 |
+| [output-token-limit](https://hysenlabs.com/learn/output-token-limit) | Inventariat, necitit individual | 3,4,20 |
+| [perplexity](https://hysenlabs.com/learn/perplexity) | Inventariat, necitit individual | 2 |
+| [reasoning-level](https://hysenlabs.com/learn/reasoning-level) | Inventariat, necitit individual | 2 |
+| [red-teaming](https://hysenlabs.com/learn/red-teaming) | Inventariat, necitit individual | 17–19 |
+| [reinforcement-learning](https://hysenlabs.com/learn/reinforcement-learning) | Inventariat, necitit individual | 2 |
+| [sandbox](https://hysenlabs.com/learn/sandbox) | Inventariat, necitit individual | 17–19 |
+| [semantic-memory](https://hysenlabs.com/learn/semantic-memory) | Inventariat, necitit individual | 8 |
+| [subagent](https://hysenlabs.com/learn/subagent) | Inventariat, necitit individual | 9–15 |
+| [system-prompt](https://hysenlabs.com/learn/system-prompt) | Inventariat, necitit individual | 6,7 |
+| [token](https://hysenlabs.com/learn/token) | Inventariat, necitit individual | 2 |
+| [tool-calling](https://hysenlabs.com/learn/tool-calling) | Inventariat, necitit individual | 6,7 |
+| [top-k-sampling](https://hysenlabs.com/learn/top-k-sampling) | Inventariat, necitit individual | 2 |
+| [trajectory](https://hysenlabs.com/learn/trajectory) | Inventariat, necitit individual | 9–15 |
+| [vector-search](https://hysenlabs.com/learn/vector-search) | Inventariat, necitit individual | 8 |
+| [postgresql-transaction-savepoints](https://hysenlabs.com/learn/postgresql-transaction-savepoints) | Inventariat, necitit individual | 17–19 |
+| [copyleft](https://hysenlabs.com/learn/copyleft) | Inventariat, necitit individual | 3,22 / anexa licente |
+| [diffusion-model](https://hysenlabs.com/learn/diffusion-model) | Inventariat, necitit individual | 2 |
+| [multi-agent-system](https://hysenlabs.com/learn/multi-agent-system) | Inventariat, necitit individual | 9–15 |
+| [source-available-license](https://hysenlabs.com/learn/source-available-license) | Inventariat, necitit individual | 3,22 / anexa licente |
+| [agpl](https://hysenlabs.com/learn/agpl) | Inventariat, necitit individual | 3,22 / anexa licente |
+| [ai-coding-agent](https://hysenlabs.com/learn/ai-coding-agent) | Inventariat, necitit individual | 9–15 |
+| [ai-agent](https://hysenlabs.com/learn/ai-agent) | Inventariat, necitit individual | 9–15 |
+| [api-gateway](https://hysenlabs.com/learn/api-gateway) | Inventariat, necitit individual | 3,4,20 |
+| [attention-mechanism](https://hysenlabs.com/learn/attention-mechanism) | Inventariat, necitit individual | 2 |
+| [open-weight-model](https://hysenlabs.com/learn/open-weight-model) | Extras introductiv consultat | 3,4,20 |
+| [chunking](https://hysenlabs.com/learn/chunking) | Inventariat, necitit individual | 8 |
+| [computer-use](https://hysenlabs.com/learn/computer-use) | Inventariat, necitit individual | 9–15 |
+| [context-window](https://hysenlabs.com/learn/context-window) | Inventariat, necitit individual | 3,4,20 |
+| [cuda](https://hysenlabs.com/learn/cuda) | Inventariat, necitit individual | 3,4,20 |
+| [flash-attention](https://hysenlabs.com/learn/flash-attention) | Extras introductiv consultat | 2 |
+| [gguf](https://hysenlabs.com/learn/gguf) | Inventariat, necitit individual | 3,4,20 |
+| [graphrag](https://hysenlabs.com/learn/graphrag) | Inventariat, necitit individual | 8 |
+| [hallucination](https://hysenlabs.com/learn/hallucination) | Inventariat, necitit individual | 17–19 |
+| [hybrid-search](https://hysenlabs.com/learn/hybrid-search) | Inventariat, necitit individual | 8 |
+| [knowledge-distillation](https://hysenlabs.com/learn/knowledge-distillation) | Inventariat, necitit individual | 2 |
+| [kv-cache](https://hysenlabs.com/learn/kv-cache) | Extras introductiv consultat | 3,4,20 |
+| [llm-evaluation](https://hysenlabs.com/learn/llm-evaluation) | Inventariat, necitit individual | 17–19 |
+| [llm-gateway](https://hysenlabs.com/learn/llm-gateway) | Inventariat, necitit individual | 3,4,20 |
+| [guardrails](https://hysenlabs.com/learn/guardrails) | Inventariat, necitit individual | 17–19 |
+| [inference-server](https://hysenlabs.com/learn/inference-server) | Inventariat, necitit individual | 3,4,20 |
+| [lora](https://hysenlabs.com/learn/lora) | Inventariat, necitit individual | 2 |
+| [mixture-of-experts](https://hysenlabs.com/learn/mixture-of-experts) | Inventariat, necitit individual | 2 |
+| [mcp](https://hysenlabs.com/learn/mcp) | Inventariat, necitit individual | 6,7 |
+| [quantization](https://hysenlabs.com/learn/quantization) | Inventariat, necitit individual | 3,4,20 |
+| [ocr](https://hysenlabs.com/learn/ocr) | Inventariat, necitit individual | 21 |
+| [onnx](https://hysenlabs.com/learn/onnx) | Inventariat, necitit individual | 3,4,20 |
+| [prompt-injection](https://hysenlabs.com/learn/prompt-injection) | Inventariat, necitit individual | 17–19 |
+| [reranking](https://hysenlabs.com/learn/reranking) | Inventariat, necitit individual | 8 |
+| [rag](https://hysenlabs.com/learn/rag) | Inventariat, necitit individual | 8 |
+| [rlhf](https://hysenlabs.com/learn/rlhf) | Inventariat, necitit individual | 2 |
+| [self-hosting](https://hysenlabs.com/learn/self-hosting) | Inventariat, necitit individual | 3,4,20 |
+| [semantic-search](https://hysenlabs.com/learn/semantic-search) | Inventariat, necitit individual | 8 |
+| [speculative-decoding](https://hysenlabs.com/learn/speculative-decoding) | Extras introductiv consultat | 3,4,20 |
+| [speech-to-text](https://hysenlabs.com/learn/speech-to-text) | Inventariat, necitit individual | 21 |
+| [structured-output](https://hysenlabs.com/learn/structured-output) | Inventariat, necitit individual | 6,7 |
+| [text-to-speech](https://hysenlabs.com/learn/text-to-speech) | Inventariat, necitit individual | 21 |
+| [transformer](https://hysenlabs.com/learn/transformer) | Inventariat, necitit individual | 2 |
+| [vector-database](https://hysenlabs.com/learn/vector-database) | Inventariat, necitit individual | 8 |
+| [vram](https://hysenlabs.com/learn/vram) | Inventariat, necitit individual | 3,4,20 |
+| [word-error-rate](https://hysenlabs.com/learn/word-error-rate) | Inventariat, necitit individual | 21 |
+| [world-model](https://hysenlabs.com/learn/world-model) | Inventariat, necitit individual | 2 |
+
+## Contract pentru editia bilingva
+
+- RO ramane sursa de referinta pentru aceasta migratie. EN este traducerea integrala revizuita, nu un rezumat. Pastreaza toate capitolele, anexele, figurile, exemplele, codul si identificatorii bibliografici; localizeaza textele, legendele, navigatia, cautarea, paginile administrative si articolul EGM. Nu se traduc identificatorii de cod.
+- Ambele limbi au aceeasi editie si aceeasi data de publicare. Editia propusa 1.3.0 se aplica o singura data, la publicare conform release.py; nu se rescriu arhivele vechi.
+- EN implicit la radacina Pages, RO sub /ro/. Selector persistent in antet dreapta, vizibil desktop si mobil, EN 🇬🇧 / RO 🇷🇴, cu etichete accesibile si focus de tastatura. Steagurile insotesc, nu inlocuiesc denumirile limbilor.
+- Recomandare de implementare: doua build-uri MkDocs Material cu configuratii si directoare de limba separate, nav si search localizate, aceeasi tema Tech; combinare controlata a output-urilor. Ruta echivalenta se obtine dintr-un manifest stabil de identificatori ai paginilor, nu prin traducerea mecanica a URL-ului. Linkurile RO istorice fara prefix primesc redirect catre pagina RO corespunzatoare (sau o politica de migrare documentata acolo unde ruta coincide cu EN). Pagini echivalente cu canonical self si hreflang en/ro/x-default; sitemap valid. Fara fallback tacut la texte netraduse.
+- PDF-uri distincte RO si EN, download curent si arhiva istorica distincta, generate din aceeasi revizie. Pastreaza URL-ul vechi al PDF-ului RO. Actualizeaza README, pagina principala, changelog, metadate, manifest, automatizarea arhivei si regulile de validare Studio; niciun generator nu are voie sa suprascrie traducerea.
+- Inainte de deschiderea PR-ului final: inventar 100% reconciliat, surse confirmate pentru afirmatii, glosar deduplicat si sortat, referinte rezolvabile, paritate RO/EN per capitol, linkuri interne, build strict in ambele limbi, PDF-uri inspectate, teste de regresie, verificari mobile/desktop, navigare prin selector pe pagini profunde, compatibilitate cu URL-urile vechi, simulare release/arhivare, raport de dovezi. Nu porni Actions manual pentru a masca lipsa testelor locale.
+

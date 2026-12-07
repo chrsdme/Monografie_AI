@@ -95,7 +95,15 @@ def audit_browser(site, screenshots):
                     link = page.locator(f'.locale-link[hreflang="{lang}"]')
                     assert link.is_visible(), (width, lang)
                     box = link.bounding_box()
-                    assert box and box["x"] >= 0 and box["x"] + box["width"] <= width + 1, (width, lang, box)
+                    if not box or box["x"] < 0 or box["x"] + box["width"] > width + 1:
+                        page.screenshot(path=str(screenshots/f"failed-{lang}-{width}.png"))
+                        diagnostic = page.evaluate("""() => ({
+                          scrollX:scrollX, innerWidth:innerWidth,
+                          scrollWidth:document.documentElement.scrollWidth,
+                          header:document.querySelector('.md-header').getBoundingClientRect().toJSON(),
+                          selector:document.querySelector('.locale-switch').getBoundingClientRect().toJSON()
+                        })""")
+                        raise AssertionError((width, lang, box, diagnostic))
                     link.focus()
                     assert link.evaluate("(e) => e === document.activeElement"), "Keyboard focus failed"
                     link.press("Enter")

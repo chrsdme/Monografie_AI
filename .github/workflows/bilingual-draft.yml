@@ -83,3 +83,4 @@ jobs:
             .studio-local/bilingual-preview/en-source/*.md
             .studio-local/bilingual-preview/en-source/wiki/
             .studio-local/bilingual-preview/site/
+            .studio-local/bilingual-preview/screenshots/

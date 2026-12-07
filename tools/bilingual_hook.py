@@ -37,7 +37,7 @@ def on_post_page(output, page, config):
         links.append(f'<a class="locale-link" href="{html.escape(href)}" hreflang="{code}" lang="{code}" aria-label="{label}"{active}>{FLAGS[code]}<span>{code.upper()}</span></a>')
     selector = '<div class="locale-switch" role="group" aria-label="Language / Limba">' + "".join(links) + "</div>"
     pattern = r'(<nav\b[^>]*class="[^"]*\bmd-header__inner\b[^"]*"[^>]*>.*?)(</nav>)'
-    output, count = re.subn(pattern, lambda m: m[1] + selector + m[2], output, count=1, flags=re.S)
+    output, count = re.subn(pattern, lambda m: m[1] + m[2] + selector, output, count=1, flags=re.S)
     if count != 1:
         raise ValueError("Material header not found")
     publish = config["extra"].get("publication_mode", False)
@@ -45,11 +45,16 @@ def on_post_page(output, page, config):
         ('' if publish else '<meta name="robots" content="noindex, nofollow">')
         + "".join(f'<link rel="alternate" hreflang="{code}" href="{html.escape(ROOT + prefix + route)}">'
                    for code, prefix in (("en", ""), ("ro", "ro/"), ("x-default", "")))
-        + '<style>.locale-switch{display:flex;align-items:center;gap:.2rem;flex-shrink:0;margin-left:.3rem}'
-          '.locale-link{display:flex;align-items:center;gap:.2rem;padding:.25rem;color:inherit;font-size:.65rem}'
+        + '<style>html{overflow-x:clip}.md-header{left:0;right:0;max-width:100vw}'
+          '.locale-switch{box-sizing:border-box;display:flex;justify-content:flex-end;align-items:center;gap:.2rem;'
+          'max-width:88rem;width:100%;margin:0 auto;padding:.1rem .6rem .2rem;color:var(--md-primary-bg-color)}'
+          '.locale-link{display:flex;align-items:center;gap:.2rem;padding:.25rem;color:inherit;font-size:.65rem;white-space:nowrap}'
           '.locale-link[aria-current=page]{outline:1px solid currentColor;border-radius:.2rem}'
           '.locale-link:focus-visible{outline:2px solid currentColor}'
-          '@media(max-width:35rem){.locale-link{padding:.15rem;gap:.12rem}.locale-link svg{width:15px}.locale-switch{margin-left:0}}</style>'
+          '@media(max-width:35rem){.locale-link{padding:.25rem;gap:.12rem}.locale-link svg{width:15px}.locale-switch{padding-right:.6rem}}'
+          '@media(min-width:76.25em){.md-header__inner{padding-right:5.3rem}.locale-switch{position:absolute;'
+          'width:auto;right:max(.5rem,calc((100vw - 88rem)/2 + .5rem));bottom:0;height:2.4rem;padding:0}}'
+          '</style>'
     )
     if publish:
         banner = ("English translation: structurally validated; independent editorial review pending."

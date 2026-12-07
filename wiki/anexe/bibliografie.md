@@ -108,7 +108,7 @@
 
 <a id="s27"></a>
 
-**[S27] Es, S., James, J., Espinosa Anke, L. si Schockaert, S. (2024).** *RAGAs: Automated Evaluation of Retrieval Augmented Generation.* EACL 2024, System Demonstrations, pp. 150-158. <https://aclanthology.org/2024.eacl-demo.16/> . Preprint din 2023 (arXiv:2309.15217). Documentatia bibliotecii, cu numele actuale ale metricilor: <https://docs.ragas.io/en/stable/> .
+**[S27] Es, S., James, J., Espinosa Anke, L. si Schockaert, S. (2024).** *RAGAs: Automated Evaluation of Retrieval Augmented Generation.* EACL 2024, System Demonstrations, pp. 150-158. <https://aclanthology.org/2024.eacl-demo.16/> . Preprint din 2023 (arXiv:2309.15217). Documentatia bibliotecii, cu numele actuale ale metricilor: <https://docs.ragas.io/en/stable/> . Cerintele Context Recall: <https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/context_recall/> .
 
 <a id="s28"></a>
 
@@ -136,7 +136,7 @@
 
 <a id="s34"></a>
 
-**[S34] ServiceNow (2026).** *Raleigh, North Carolina, reduces IT service desk costs by 66% with ServiceNow AI agents.* Comunicat de presa, 8 octombrie. <https://newsroom.servicenow.com/press-releases/details/2026/Raleigh-North-Carolina-reduces-IT-service-desk-costs-by-66-with-ServiceNow-AI-agents/default.aspx> . Comunicat al unui furnizor, in colaborare cu orasul. Cifrele sunt raportate de ei, fara metodologie publicata.
+**[S34] ServiceNow (2026).** *Raleigh, North Carolina, reduces IT service desk costs by 66% with ServiceNow AI agents.* Comunicat de presa, 8 octombrie. <https://newsroom.servicenow.com/press-releases/details/2026/Raleigh-North-Carolina-reduces-IT-service-desk-costs-by-66-with-ServiceNow-AI-agents/default.aspx> . Versiunea Newsroom nu indica procentul la verificarea din 7 decembrie 2026; versiunea Investor Relations il pastreaza: <https://investor.servicenow.com/news/news-details/2026/Raleigh-North-Carolina-reduces-IT-service-desk-costs-by-66-with-ServiceNow-AI-agents/default.aspx> . Comunicat al furnizorului, fara metodologie publicata sau validare independenta.
 
 <a id="s35"></a>
 
@@ -210,7 +210,7 @@
 
 <a id="s50"></a>
 
-**[S50] Boticiu, O. (f.d.).** *Lexiconul agentilor AI - dictionar explicat in romana (EN-RO), editia a doua.* <https://ovidiuboticiu.github.io/lexicon-ai/> . Dictionar educational complementar, 409 intrari, cinci trasee si 21 de scenarii la consultarea din 2 noiembrie 2026; nu este standard oficial de terminologie.
+**[S50] Boticiu, O. (f.d.).** *Lexiconul agentilor AI - dictionar explicat in romana (EN-RO), editia a doua.* <https://ovidiuboticiu.github.io/lexicon-ai/> . Dictionar educational complementar, 409 intrari, cinci trasee si 21 de scenarii la consultarea din 2 noiembrie 2026; nu este standard oficial de terminologie. Numarul intrarilor, traseelor si scenariilor reconfirmat in README la 7 decembrie 2026: <https://github.com/ovidiuboticiu/lexicon-ai> .
 
 <a id="s51"></a>
 
@@ -230,7 +230,7 @@
 
 <a id="s55"></a>
 
-**[S55] Pydantic (f.d.).** *Fields - Field constraints.* <https://docs.pydantic.dev/latest/concepts/fields/> . Validarea tipurilor si a constrangerilor declarate ale campurilor.
+**[S55] Pydantic (f.d.).** *Fields - Field constraints.* <https://docs.pydantic.dev/latest/concepts/fields/> . Validarea tipurilor si a constrangerilor declarate ale campurilor. Conversii implicite si mod strict: <https://docs.pydantic.dev/latest/concepts/strict_mode/> .
 
 <a id="s56"></a>
 
@@ -467,4 +467,4 @@ Pe langa materialele documentate si citate mai sus, in aceasta lucrare intra si 
 
 ---
 
-*Sfarsitul editiei 1.3.1. Acest fisier Markdown este sursa editabila a lucrarii; versiunea web si PDF-ul se regenereaza din aceeasi revizie.*
+*Sfarsitul editiei 1.3.2. Acest fisier Markdown este sursa editabila a lucrarii; versiunea web si PDF-ul se regenereaza din aceeasi revizie.*

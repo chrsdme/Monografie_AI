@@ -24,3 +24,9 @@ python -m unittest discover -s tests -p 'test_bilingual.py' -v
 ```
 
 The status command permits missing entries during translation but rejects stale or inconsistent registered files. Check and assemble require complete coverage and reviewed status; `--allow-draft` permits complete local draft previews only. Assembly writes under `.studio-local` and never changes the Romanian master. The six fixture tests cover partial/draft handling, missing and unknown IDs, stale source, altered translation and citation loss, output path escape and source conflict. These tests were run locally with all six passing against the exact committed script and test bytes, verified by SHA-256. No full production build or CI is claimed for this draft branch.
+
+## Part II completion
+
+Chapters 6-9 are fully translated in draft form. The registry now holds 86 fragments across Parts I-II, all bound to their Romanian source bytes. Structural checks for this batch covered headings and numbering, source citations, original link targets, paragraph blocks, code fences, table rows, figures and list counts. Figure 1 caption and alt text are translated; its SVG still requires English localisation. Existing Romanian internal link destinations are intentionally preserved until the bilingual route map is implemented. Illustrative logs and code comments may be translated while executable identifiers remain unchanged. No semantic review or production release is claimed.
+
+The archive PR #51 was merged after the draft branch was created; its additional release metadata and changelog need reconciliation before final translation and publication. Current translated chapters are unaffected.

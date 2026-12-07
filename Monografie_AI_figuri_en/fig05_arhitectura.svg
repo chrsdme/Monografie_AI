@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200px" height="580px" viewBox="0 0 1200 580" baseProfile="full" version="1.1">
+<rect width="1200" height="580" fill="#FFFFFF"/><rect width="1200" height="6" fill="#15253E"/>
+<text x="48" y="50" font-family="DejaVu Sans, Arial, sans-serif" font-size="25" font-weight="bold" fill="#15253E">Layers of an AI workflow</text>
+<text x="48" y="77" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#42536D">Logical responsibilities, not mandatory servers. A prototype can run them in the same program.</text>
+<rect x="48" y="100" width="830" height="48" rx="11" ry="11" fill="#F2F5F9" stroke="#B7C6D8" stroke-width="1.8"/>
+<text x="68" y="130" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="bold" fill="#17253A">1. Input</text>
+<text x="430" y="130" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#42536D">Request, user, files, authentication</text>
+<rect x="48" y="154" width="830" height="48" rx="11" ry="11" fill="#E6F0FF" stroke="#6F96CD" stroke-width="1.8"/>
+<text x="68" y="184" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="bold" fill="#17253A">2. Interpretation and preparation</text>
+<text x="430" y="184" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#42536D">Objective, inputs, outputs, rules, risk level</text>
+<rect x="48" y="208" width="830" height="48" rx="11" ry="11" fill="#F2EAFE" stroke="#9A85C8" stroke-width="1.8"/>
+<text x="68" y="238" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="bold" fill="#17253A">3. Orchestration and state</text>
+<text x="430" y="238" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#42536D">Plan, dependencies, states, approvals, resumption</text>
+<rect x="48" y="262" width="830" height="48" rx="11" ry="11" fill="#E6F5F0" stroke="#6FB7A0" stroke-width="1.8"/>
+<text x="68" y="292" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="bold" fill="#17253A">4. Models and agents</text>
+<text x="430" y="292" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#42536D">Roles, generation, model-assisted decisions</text>
+<rect x="48" y="316" width="830" height="48" rx="11" ry="11" fill="#FFF3E0" stroke="#D9A05B" stroke-width="1.8"/>
+<text x="68" y="346" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="bold" fill="#17253A">5. Action and integration</text>
+<text x="430" y="346" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#42536D">Tools, APIs, files, idempotency, actual effects</text>
+<rect x="48" y="370" width="830" height="48" rx="11" ry="11" fill="#F2F5F9" stroke="#B7C6D8" stroke-width="1.8"/>
+<text x="68" y="400" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="bold" fill="#17253A">6. Knowledge and memory</text>
+<text x="430" y="400" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#42536D">RAG, documents, confirmed decisions, provenance</text>
+<rect x="48" y="424" width="830" height="48" rx="11" ry="11" fill="#E6F0FF" stroke="#6F96CD" stroke-width="1.8"/>
+<text x="68" y="454" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="bold" fill="#17253A">7. Verification and control</text>
+<text x="430" y="454" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#42536D">Validators, evaluators, approvals, limits in code</text>
+<rect x="48" y="478" width="830" height="48" rx="11" ry="11" fill="#F2EAFE" stroke="#9A85C8" stroke-width="1.8"/>
+<text x="68" y="508" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="bold" fill="#17253A">8. Observability and improvement</text>
+<text x="430" y="508" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#42536D">Logs, traces, metrics, repeated evaluations</text>
+<rect x="910" y="100" width="242" height="426" rx="11" ry="11" fill="#FFFFFF" stroke="#15253E" stroke-width="1.8" stroke-dasharray="7 5"/>
+<text x="1031" y="140" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="bold" fill="#17253A">Cross-cutting</text>
+<text x="1031" y="185" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#42536D">Security</text>
+<text x="1031" y="225" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#42536D">Privacy</text>
+<text x="1031" y="265" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#42536D">Identities and permissions</text>
+<text x="1031" y="305" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#42536D">Audit</text>
+<text x="1031" y="345" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#42536D">Costs</text>
+<text x="1031" y="385" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#42536D">Availability</text>
+<text x="48" y="554" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#42536D">Every layer has verifiable responsibilities and controls. Cross-cutting responsibilities span all layers.</text>
+</svg>

@@ -42,6 +42,13 @@ class BilingualTests(unittest.TestCase):
         with redirect_stdout(StringIO()), redirect_stderr(StringIO()):
             return b.main(['--repo', str(self.repo), *args])
 
+    def test_release_heading_with_leading_blank_line(self):
+        self.assertEqual(b.structural_errors(
+            '\n## E.18. Modificari\n\nText.',
+            '\n## E.18. Changes\n\nText.', 2), [])
+        self.assertIn('heading level mismatch', b.structural_errors(
+            '\n## E.18. Modificari\n', '\n### E.18. Changes\n', 2))
+
     def test_draft_requires_opt_in(self):
         self.assertEqual(self.invoke('status'), 0)
         self.assertEqual(self.invoke('check'), 1)

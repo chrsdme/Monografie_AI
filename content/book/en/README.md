@@ -38,3 +38,7 @@ Chapters 10-15 are translated in full as drafts. 56 fragments added in two batch
 ## Part IV completion
 
 Chapters 16-20 translated as drafts. Citation, heading, link, block and inline-code parity checked per fragment (Romanian thousands notation 11.520 localised as 11,520). Figure 8 text still requires localisation. Existing legal and technical claims translated as written, not independently reverified in this round.
+
+## Part V completion
+
+All 22 numbered chapters are translated in draft form, including the illustrative pseudocode, case-study tables and YAML configurations. Human-readable pseudocode has been localised; executable configuration identifiers are retained. All original citation IDs and link destinations retained. Structural checks passed. The remaining material consists of front matter, Appendices A-E and bibliography. Independent semantic review, SVG localisation, bilingual publishing and full production builds remain open.

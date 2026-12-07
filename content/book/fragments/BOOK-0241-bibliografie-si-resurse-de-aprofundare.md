@@ -130,3 +130,34 @@
 
 **[S59] Anthropic (f.d.).** *Stop reasons and fallback.* https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons . Deosebirea intre finalizare, apel de unealta, trunchiere, suspendare si refuz. Detaliile sunt specifice API-ului descris.
 
+**[S60] Hysen Labs (2026).** *AI Course.* https://hysenlabs.com/course/00-start . Material educational secundar; modulele 01–08 si 10–11 consultate la nivel de prezentare, lectii selectate din 09 si din alte module consultate partial. Nu au fost reproduse experimentele.
+
+**[S61] PyTorch (f.d.).** *The Fundamentals of Autograd.* https://docs.pytorch.org/tutorials/beginner/introyt/autogradyt_tutorial.html . Documentatie despre calculul gradientilor.
+
+**[S62] Sennrich, R., Haddow, B. si Birch, A. (2016).** *Neural Machine Translation of Rare Words with Subword Units.* https://arxiv.org/abs/1508.07909 . Aplicarea BPE la segmentarea subword.
+
+**[S63] Zhao, W. X. et al. (2023; revizuit 2026).** *A Survey of Large Language Models.* https://arxiv.org/abs/2303.18223 . Sinteza despre antrenare, adaptare si evaluare.
+
+**[S64] Holtzman, A. et al. (2020).** *The Curious Case of Neural Text Degeneration.* https://arxiv.org/abs/1904.09751 . Nucleus sampling si efectele strategiilor de decodare.
+
+**[S65] Hu, E. J. et al. (2021).** *LoRA: Low-Rank Adaptation of Large Language Models.* https://arxiv.org/abs/2106.09685 . Adaptarea prin matrici de rang redus.
+
+**[S66] Dettmers, T. et al. (2023).** *QLoRA: Efficient Finetuning of Quantized LLMs.* https://arxiv.org/abs/2305.14314 . Baza cuantizata inghetata si adaptoare de rang redus.
+
+**[S67] Fedus, W., Zoph, B. si Shazeer, N. (2021).** *Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity.* https://arxiv.org/abs/2101.03961 . Arhitecturi MoE si activare rara.
+
+**[S68] Open Source Initiative (2024).** *The Open Source AI Definition 1.0.* https://opensource.org/ai . Definitia OSI, distincta de simpla disponibilitate a ponderilor.
+
+**[S69] ggml-org (f.d.).** *GGUF format specification.* https://github.com/ggml-org/ggml/blob/master/docs/gguf.md . Specificatia formatului de stocare.
+
+**[S70] Kwon, W. et al. (2023).** *Efficient Memory Management for Large Language Model Serving with PagedAttention.* https://arxiv.org/abs/2309.06180 . Managementul memoriei KV si servirea modelelor.
+
+**[S71] Dao, T. et al. (2022).** *FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness.* https://arxiv.org/abs/2205.14135 . Optimizarea traficului de memorie pentru attention.
+
+**[S72] Leviathan, Y., Kalman, M. si Matias, Y. (2023).** *Fast Inference from Transformers via Speculative Decoding.* https://arxiv.org/abs/2211.17192 . Decodarea speculativa exacta.
+
+**[S73] Zheng, L. et al. (2023).** *Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena.* https://arxiv.org/abs/2306.05685 . Biasuri ale evaluatorilor LLM si compararea cu oameni.
+
+**[S74] Hysen Labs (2026).** *Agent security.* https://hysenlabs.com/course/05-agents/08-agent-security . Experiment educational raportat de autor cu actiuni simulate si confirmare simulata; nereprodus independent.
+
+

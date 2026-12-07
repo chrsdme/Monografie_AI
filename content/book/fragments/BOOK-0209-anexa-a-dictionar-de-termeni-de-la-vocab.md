@@ -274,3 +274,40 @@ Glosarul este in ordine alfabetica, nu in ordinea aparitiei. Explicatiile comple
 
 **YAML.** Format text pentru configuratii structurate, bazat pe indentare. Exemplele YAML din carte nu sunt o schema universala de framework.
 
+**Backpropagation.** Calculul gradientilor unei functii de pierdere prin regula lantului, prin straturile unei retele.
+
+**BPE (Byte Pair Encoding).** Metoda de construire a unitatilor de tokenizare prin imbinarea iterativa a perechilor frecvente; exista variante bazate pe octeti.
+
+**FlashAttention.** Algoritm pentru calculul attention cu trafic redus intre niveluri de memorie GPU.
+
+**GGUF.** Format pentru ponderi si metadate de modele, utilizabil cu anumite motoare de inferenta.
+
+**Gradient descent.** Actualizarea parametrilor in directia opusa gradientului functiei de pierdere, cu o rata de invatare.
+
+**KV cache.** Stocarea tensorilor key si value ai tokenilor anteriori pentru inferenta autoregresiva.
+
+**LoRA.** Adaptare eficienta prin matrici de rang mic, cu ponderile de baza inghetate.
+
+**Mixture of Experts (MoE).** Arhitectura cu subretele selectate prin rutare interna, nu orchestrare de agenti.
+
+**Open-weight.** Model cu ponderi disponibile sub anumite conditii de licenta; nu implica automat Open Source AI.
+
+**Overfitting.** Adaptarea excesiva la datele de antrenare, cu generalizare slaba la date noi.
+
+**PagedAttention.** Organizarea KV cache in blocuri pentru utilizarea eficienta a memoriei la servire.
+
+**Perplexity.** Exponentiala pierderii medii logaritmice pe token; dependenta de tokenizare si date.
+
+**QLoRA.** Adaptare LoRA a unui model de baza cuantizat si inghetat.
+
+**Speculative decoding.** Generare accelerata prin propunerea si verificarea mai multor tokeni; varianta exacta poate pastra distributia modelului tinta.
+
+**Streaming.** Livrarea incrementala a rezultatului inainte de finalizarea cererii.
+
+**Top-k / top-p.** Filtrarea candidatilor la generare prin numar maxim, respectiv masa de probabilitate cumulata.
+
+**TTFT (time to first token).** Timpul pana la primirea primului token generat.
+
+**VRAM.** Memorie disponibila acceleratorului grafic pentru ponderi, cache, activari si alte date.
+
+

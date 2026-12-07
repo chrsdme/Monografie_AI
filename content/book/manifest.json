@@ -2,7 +2,7 @@
   "schema_version": 1,
   "source": "Monografie_AI_De_la_Chat_la_Sisteme_Agentice.md",
   "original_sha256": "1e12008817bd34dcf161b4aa4f59cae94689fba04dd68c632ba2b5ae253b70ed",
-  "last_generated_sha256": "875542c52eaa6cb19dab2ca57b6d0c426fef625e7fcda146e5dcaf1eb437331c",
+  "last_generated_sha256": "c9eb8be08379e0e17290370c687a933ebfece5f05cb201b2598ab434f9a9d975",
   "fragments": [
     {
       "id": "BOOK-0001",
@@ -124,6 +124,34 @@
       "baseline_sha256": "7dead9714db963b1e9f020efd937aa8bf3f15510bf70bfbbf394ea7047e714de"
     },
     {
+      "id": "BOOK-0260",
+      "path": "fragments/BOOK-0260-2-6-cum-invata-o-retea-neuronala.md",
+      "heading_level": 3,
+      "title_at_migration": "2.6. Cum invata o retea neuronala",
+      "baseline_sha256": "1cd570ebb057af2c9915305c2145a7bec58c9c32c27783403d50b6a24f488bb5"
+    },
+    {
+      "id": "BOOK-0261",
+      "path": "fragments/BOOK-0261-2-7-de-la-tokenizare-la-transformer.md",
+      "heading_level": 3,
+      "title_at_migration": "2.7. De la tokenizare la Transformer",
+      "baseline_sha256": "25776c713caf67a609429c74ac90b22458553e811c71d30838620084fd2abc56"
+    },
+    {
+      "id": "BOOK-0262",
+      "path": "fragments/BOOK-0262-2-8-cum-selectam-tokenul-urmator.md",
+      "heading_level": 3,
+      "title_at_migration": "2.8. Cum selectam tokenul urmator",
+      "baseline_sha256": "c1a4b1feb5eb60888289dbb45101440187e8ad072acdde4bd855d821b6d11e28"
+    },
+    {
+      "id": "BOOK-0263",
+      "path": "fragments/BOOK-0263-2-9-fine-tuning-lora-si-qlora.md",
+      "heading_level": 3,
+      "title_at_migration": "2.9. Fine-tuning, LoRA si QLoRA",
+      "baseline_sha256": "12cb803639bed0be306887cc2a88bc9915a757d507c77419b3647c3178529a59"
+    },
+    {
       "id": "BOOK-0018",
       "path": "fragments/BOOK-0018-3-unde-folosim-un-model-browser-aplicati.md",
       "heading_level": 2,
@@ -164,6 +192,20 @@
       "heading_level": 3,
       "title_at_migration": "3.5. Trei intrebari practice",
       "baseline_sha256": "791dd52128cee4fda6c762406a0ec9e804ba5bba03e88141af32eb3ebaa66509"
+    },
+    {
+      "id": "BOOK-0264",
+      "path": "fragments/BOOK-0264-3-6-infrastructura-locala-greutati-memor.md",
+      "heading_level": 3,
+      "title_at_migration": "3.6. Infrastructura locala: greutati, memorie si servire",
+      "baseline_sha256": "57623db5fabb9b76638dc4c5b3d92e1e7608015958d037bc334561812d631a0c"
+    },
+    {
+      "id": "BOOK-0265",
+      "path": "fragments/BOOK-0265-3-7-streaming-si-finalizarea-unei-cereri.md",
+      "heading_level": 3,
+      "title_at_migration": "3.7. Streaming si finalizarea unei cereri API",
+      "baseline_sha256": "2f9b50f6eee709a9b93c3e332013ac896545473d3e6d378ec09567d60b448557"
     },
     {
       "id": "BOOK-0024",
@@ -213,6 +255,13 @@
       "heading_level": 3,
       "title_at_migration": "4.6. Exemplu: un agent care prelucreaza facturi",
       "baseline_sha256": "1c3b4e171940f69507614a261cf5a213e10562551676e7fbbedda9f57ab1b9e8"
+    },
+    {
+      "id": "BOOK-0266",
+      "path": "fragments/BOOK-0266-4-7-kv-cache-si-costul-contextului.md",
+      "heading_level": 3,
+      "title_at_migration": "4.7. KV cache si costul contextului",
+      "baseline_sha256": "55a43a1bc3b65a3dea0283750abba4b09a1ec54620abfe625490c02c35f0e708"
     },
     {
       "id": "BOOK-0031",
@@ -500,6 +549,13 @@
       "heading_level": 3,
       "title_at_migration": "8.13. Patru modalitati diferite de a imbunatati un raspuns",
       "baseline_sha256": "f41119835fe2cf79c87acb073929d23c1775676928c2ad408a369289acd1fcc7"
+    },
+    {
+      "id": "BOOK-0267",
+      "path": "fragments/BOOK-0267-8-14-segmentarea-documentelor-si-verific.md",
+      "heading_level": 3,
+      "title_at_migration": "8.14. Segmentarea documentelor si verificarea citarilor",
+      "baseline_sha256": "9c0be08b7cb4d9c85c9e4a9e662f0efb4796058df98d0f9e094223517dbc760d"
     },
     {
       "id": "BOOK-0067",
@@ -1111,6 +1167,13 @@
       "baseline_sha256": "da628e5643328fb076142b71451b2d35508243ce1f58029dbf0f9547abef65d7"
     },
     {
+      "id": "BOOK-0268",
+      "path": "fragments/BOOK-0268-17-12-modelul-ca-evaluator-cum-verificam.md",
+      "heading_level": 3,
+      "title_at_migration": "17.12. Modelul ca evaluator: cum verificam verificatorul",
+      "baseline_sha256": "aa431b3356e49b24c649ebd2c235ebd8e2adf3f100e48180a0cbc5115047e66d"
+    },
+    {
       "id": "BOOK-0152",
       "path": "fragments/BOOK-0152-18-securitate-de-ce-permisiunile-trebuie.md",
       "heading_level": 2,
@@ -1172,6 +1235,13 @@
       "heading_level": 3,
       "title_at_migration": "18.8. Separarea datelor cand aceeasi aplicatie deserveste mai multi clienti",
       "baseline_sha256": "27a78883a93008f791db22c14a34ddc594ad4447b0de18e34e117c681d18cdf3"
+    },
+    {
+      "id": "BOOK-0269",
+      "path": "fragments/BOOK-0269-18-9-continutul-extern-memoria-persisten.md",
+      "heading_level": 3,
+      "title_at_migration": "18.9. Continutul extern, memoria persistenta si aprobarea",
+      "baseline_sha256": "c0f75578969e184879c0f50feb377ff45e3092af71827cd2d796e2be02358211"
     },
     {
       "id": "BOOK-0160",
@@ -1277,6 +1347,13 @@
       "heading_level": 3,
       "title_at_migration": "20.6. Cum calculam valoarea unui pilot, nu doar costul API-ului",
       "baseline_sha256": "56eecb069427a47091e1aca392aca6ac3b41134065ced4df60ee9590becb03bd"
+    },
+    {
+      "id": "BOOK-0270",
+      "path": "fragments/BOOK-0270-20-7-masurarea-unui-serviciu-de-inferent.md",
+      "heading_level": 3,
+      "title_at_migration": "20.7. Masurarea unui serviciu de inferenta",
+      "baseline_sha256": "0cfacf1c0dce772849a7f3d063661a0e85fcf914e435d33d027ba547dab250dc"
     },
     {
       "id": "BOOK-0173",

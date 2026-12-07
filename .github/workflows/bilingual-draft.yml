@@ -1,0 +1,40 @@
+name: Validate English manuscript draft
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "content/book/**"
+      - "Monografie_AI_De_la_Chat_la_Sisteme_Agentice.md"
+      - "tools/bilingual.py"
+      - "tests/test_bilingual.py"
+      - ".github/workflows/bilingual-draft.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  manuscript:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Test translation validator
+        run: python -m unittest discover -s tests -p 'test_bilingual.py' -v
+      - name: Verify complete translation coverage and hashes
+        run: python tools/bilingual.py --repo . check --allow-draft
+      - name: Assemble unpublished manuscript preview
+        run: python tools/bilingual.py --repo . assemble --allow-draft --output Monograph_EN.md
+      - name: Upload draft manuscript
+        uses: actions/upload-artifact@v4
+        with:
+          name: english-manuscript-draft
+          retention-days: 7
+          if-no-files-found: error
+          path: .studio-local/Monograph_EN.md

@@ -32,6 +32,8 @@ Trei strategii sunt des folosite: selectezi informatiile relevante, rezumi istor
 
 Un rezumat operational bun contine starea curenta, deciziile aprobate, sursele, lucrurile nerezolvate si urmatorii pasi. Nu transforma o presupunere in fapt doar pentru ca a fost repetata de mai multe ori. Ghidul Anthropic descrie aceeasi tinta: sa gasesti "the smallest set of high-signal tokens that maximize the likelihood of your desired outcome" [S03](../anexe/bibliografie.md#s03). De aici a ajuns **context engineering** o preocupare centrala in construirea agentilor.
 
+Un rezumat poate pastra o concluzie, dar poate pierde dovada sau dependentele ei. Inainte de a compacta istoricul, pastram separat mesajele de control, identificatorii de operatii in curs si rezultatele instrumentelor care trebuie asociate apelurilor lor. Nu stergem arbitrar cate un mesaj dintr-un schimb de apel si rezultat. Daca refacem contextul dintr-un rezumat, marcam ce este confirmat, ce este inferenta si ce trebuie recitit din sursa. Politica depinde de interfata API, iar aplicatia poate pastra starea in afara modelului. [S88](../anexe/bibliografie.md#s88).
+
 ## 4.6. Exemplu: un agent care prelucreaza facturi
 
 Agentul primeste cererea "Identifica facturile neachitate". Nu are nevoie de toate emailurile persoanei din ultimii cinci ani. Are nevoie de perioada, sursa facturilor, registrul platilor, regulile pentru dubluri si permisiunea de a citi documentele. Daca trebuie sa pregateasca o plata, dar nu sa o execute, limita asta trebuie sa fie parte din configuratia uneltelor, nu o simpla promisiune scrisa in text.

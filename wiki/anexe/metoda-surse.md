@@ -17,11 +17,11 @@ O varianta aplicata la securitate porneste de la un buletin oficial, trece print
 
 - **Titlu:** De la conversatia cu AI la sisteme agentice verificabile.
 - **Autor:** chrsdme.
-- **Editia curenta:** 1.2.11, 7 decembrie 2026 (editia precedenta: 1.2.10).
+- **Editia curenta:** 1.2.12, 7 decembrie 2026 (editia precedenta: 1.2.11).
 - **Licenta:** MIT. Reutilizarea trebuie sa respecte conditiile licentei din depozit.
 - **Versiunea web:** https://chrsdme.github.io/Monografie_AI/
 - **Sursa editabila:** https://github.com/chrsdme/Monografie_AI
-- **Citare recomandata:** chrsdme (2026), *De la conversatia cu AI la sisteme agentice verificabile*, editia 1.2.11, 7 decembrie 2026, https://chrsdme.github.io/Monografie_AI/.
+- **Citare recomandata:** chrsdme (2026), *De la conversatia cu AI la sisteme agentice verificabile*, editia 1.2.12, 7 decembrie 2026, https://chrsdme.github.io/Monografie_AI/.
 
 Fisierul Markdown este sursa unica. Pagina web si PDF-ul se genereaza din aceeasi revizie, ca sa afiseze aceeasi editie si aceeasi data.
 
@@ -161,5 +161,14 @@ Aceasta sectiune descrie modificarile introduse dupa editia 1.1. E.2 pastreaza s
 
 - **Origine:** commitul `07a5e138a55b`; mesaj: fix(studio): reconcile canonical fragments after PR #42.
 - Continutul monografiei: modificari ale sursei Markdown canonice.
+- Materiale suplimentare: actualizari in directorul docs.
+- **Nota:** aceasta lista este generata din fisierele modificate; detaliile editoriale se verifica in diff-ul commitului indicat.
+
+
+## E.16. Modificari de la editia 1.2.11 la 1.2.12
+
+- **Origine:** commitul `5bf5e4465c93`; mesaj: docs: integrate Hysen Labs rounds 2 and 3.
+- Continutul monografiei: modificari ale sursei Markdown canonice.
+- Publicare si verificari: modificari ale instrumentelor si pipeline-ului.
 - Materiale suplimentare: actualizari in directorul docs.
 - **Nota:** aceasta lista este generata din fisierele modificate; detaliile editoriale se verifica in diff-ul commitului indicat.

@@ -308,6 +308,106 @@
 
 **[S74] Hysen Labs (2026).** *Agent security.* <https://hysenlabs.com/course/05-agents/08-agent-security> . Experiment educational raportat de autor cu actiuni simulate si confirmare simulata; nereprodus independent.
 
+<a id="s75"></a>
+
+**[S75] Hysen Labs (2026).** *Hybrid search and reranking.* <https://hysenlabs.com/course/04-rag/04-hybrid-rerank> . Experiment educational pe un set restrans; comparatie BM25, vectori, reformulare, RRF si reranking. Consultat la 7 decembrie 2026.
+
+<a id="s76"></a>
+
+**[S76] Hysen Labs (2026).** *Project: teaching the assistant the project docs.* <https://hysenlabs.com/course/04-rag/07-project-repobot-v2> . Reformularea intrebarilor de continuare si actualizarea indexului; exemplu RepoBot v2. Consultat la 7 decembrie 2026.
+
+<a id="s77"></a>
+
+**[S77] Hysen Labs (2026).** *How to design tools.* <https://hysenlabs.com/course/05-agents/03-tool-design> . Contracte si descrieri de unelte, parametri, rezultate si erori. Consultat la 7 decembrie 2026.
+
+<a id="s78"></a>
+
+**[S78] Hysen Labs (2026).** *Writing an agent loop by hand.* <https://hysenlabs.com/course/05-agents/02-agent-loop> . Testare cu model simulat, conditii de oprire si erori controlate. Consultat la 7 decembrie 2026.
+
+<a id="s79"></a>
+
+**[S79] Hysen Labs (2026).** *Planning and self-checking.* <https://hysenlabs.com/course/05-agents/04-planning-reflection> . Studiu ilustrativ privind costurile planificarii si regresiile la revizuire. Consultat la 7 decembrie 2026.
+
+<a id="s80"></a>
+
+**[S80] Hysen Labs (2026).** *Project: a Q&A assistant that reads the source.* <https://hysenlabs.com/course/05-agents/09-project-repobot-v3> . Acces la codul sursa si problema concurentei locale; rezultatele apartin configuratiei autorului. Consultat la 7 decembrie 2026.
+
+<a id="s81"></a>
+
+**[S81] Hysen Labs (2026).** *Using a model as the judge.* <https://hysenlabs.com/course/06-production/02-llm-judge> . Raport de evaluare cu 36 de cazuri si etichete ale autorului; nu validare independenta. Consultat la 7 decembrie 2026.
+
+<a id="s82"></a>
+
+**[S82] Hysen Labs (2026).** *Guardrails: keeping out what shouldn't get in or out.* <https://hysenlabs.com/course/06-production/05-guardrails> . Filtre de intrare/iesire si tratarea fragmentelor streaming; nu garantie de securitate. Consultat la 7 decembrie 2026.
+
+<a id="s83"></a>
+
+**[S83] Hysen Labs (2026).** *Project: deploying the Q&A assistant.* <https://hysenlabs.com/course/06-production/06-project-repobot-v4> . Demo FastAPI testat local; autorul precizeaza ca Docker nu a fost testat. Consultat la 7 decembrie 2026.
+
+<a id="s84"></a>
+
+**[S84] Fielding, R., Nottingham, M. si Reschke, J. (2022).** *RFC 9110: HTTP Semantics.* <https://www.rfc-editor.org/rfc/rfc9110.html> . Semantica metodelor, idempotenta si Retry-After. Consultat la 7 decembrie 2026.
+
+<a id="s85"></a>
+
+**[S85] Nottingham, M. si Fielding, R. (2012).** *RFC 6585: Additional HTTP Status Codes.* <https://www.rfc-editor.org/rfc/rfc6585> . Definirea raspunsului 429 Too Many Requests. Consultat la 7 decembrie 2026.
+
+<a id="s86"></a>
+
+**[S86] Sentence Transformers (f.d.).** *Cross-Encoders.* <https://sbert.net/examples/cross_encoder/applications/README.html> . Distinctia bi-encoder/cross-encoder si aplicatii de reranking. Consultat la 7 decembrie 2026.
+
+<a id="s87"></a>
+
+**[S87] Hysen Labs (2026).** *Vector search from scratch.* <https://hysenlabs.com/course/04-rag/03-vector-search> . Evaluare a recuperarii cu hit rate si MRR. Consultat la 7 decembrie 2026.
+
+<a id="s88"></a>
+
+**[S88] Hysen Labs (2026).** *Multi-turn chat: the model remembers nothing.* <https://hysenlabs.com/course/03-llm-apps/01-conversation> . Istoric, trunchiere si sumarizare in exemplul API. Consultat la 7 decembrie 2026.
+
+<a id="s89"></a>
+
+**[S89] Hysen Labs (2026).** *Errors, retries, rate limits and cost.* <https://hysenlabs.com/course/03-llm-apps/04-errors-and-cost> . Comportament al SDK si bugete de retry; specific versiunii testate. Consultat la 7 decembrie 2026.
+
+<a id="s90"></a>
+
+**[S90] OpenTelemetry (f.d.).** *Traces.* <https://opentelemetry.io/docs/concepts/signals/traces/> . Structura trace, span si relatii intre operatii. Consultat la 7 decembrie 2026.
+
+<a id="s91"></a>
+
+**[S91] Hysen Labs (2026).** *Cutting cost and latency.* <https://hysenlabs.com/course/06-production/04-cost-latency> . Experimente de caching si concurenta; cifrele nu sunt generalizate. Consultat la 7 decembrie 2026.
+
+<a id="s92"></a>
+
+**[S92] Hysen Labs (2026).** *Project: the first version of the Q&A assistant.* <https://hysenlabs.com/course/03-llm-apps/05-project-repobot-v1> . Punctul de plecare al studiului RepoBot, cu sase intrebari si limitari. Consultat la 7 decembrie 2026.
+
+<a id="s93"></a>
+
+**[S93] PyTorch (f.d.).** *CrossEntropyLoss.* <https://docs.pytorch.org/docs/stable/generated/torch.nn.CrossEntropyLoss.html> . Contractul de intrare cu logits. Consultat la 7 decembrie 2026.
+
+<a id="s94"></a>
+
+**[S94] PyTorch (f.d.).** *LayerNorm.* <https://docs.pytorch.org/docs/stable/generated/torch.nn.LayerNorm.html> . Normalizare si transformare afina. Consultat la 7 decembrie 2026.
+
+<a id="s95"></a>
+
+**[S95] Su, J. et al. (2021).** *RoFormer: Enhanced Transformer with Rotary Position Embedding.* <https://arxiv.org/abs/2104.09864> . Lucrarea despre RoPE. Consultat la 7 decembrie 2026.
+
+<a id="s96"></a>
+
+**[S96] Ouyang, L. et al. (2022).** *Training language models to follow instructions with human feedback.* <https://arxiv.org/abs/2203.02155> . SFT si RLHF in InstructGPT. Consultat la 7 decembrie 2026.
+
+<a id="s97"></a>
+
+**[S97] Rafailov, R. et al. (2023).** *Direct Preference Optimization: Your Language Model is Secretly a Reward Model.* <https://arxiv.org/abs/2305.18290> . Optimizarea directa a preferintelor. Consultat la 7 decembrie 2026.
+
+<a id="s98"></a>
+
+**[S98] Hugging Face (f.d.).** *TRL: SFT Trainer.* <https://huggingface.co/docs/trl/en/sft_trainer> . Formate si configurarea pierderii. Consultat la 7 decembrie 2026.
+
+<a id="s99"></a>
+
+**[S99] AGENTS.md (f.d.).** *AGENTS.md.* <https://agents.md/> . Format de instructiuni pentru agenti de coding. Consultat la 7 decembrie 2026.
+
 
 ## Nota privind materialele folosite
 
@@ -315,4 +415,4 @@ Pe langa materialele documentate si citate mai sus, in aceasta lucrare intra si 
 
 ---
 
-*Sfarsitul editiei 1.2.11. Acest fisier Markdown este sursa editabila a lucrarii; versiunea web si PDF-ul se regenereaza din aceeasi revizie.*
+*Sfarsitul editiei 1.2.12. Acest fisier Markdown este sursa editabila a lucrarii; versiunea web si PDF-ul se regenereaza din aceeasi revizie.*

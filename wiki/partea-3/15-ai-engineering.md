@@ -10,6 +10,8 @@ Intrebarea lui: **Cum formulez instructiunile?** Stabilesti rolul, scopul, exemp
 
 Exemplu: in loc de "fa o analiza buna", ceri compararea a trei variante dupa cost, risc si timpul de implementare, pe baza surselor indicate.
 
+Fisiere precum AGENTS.md pot organiza instructiunile persistente ale unui proiect software: comenzi de build si test, zone editabile, conventii si operatii care necesita aprobare. Ordinea de incarcare si precedenta depind de unealta. Instructiunile sunt context, nu sandbox: restrictiile reale se aplica prin permisiuni, izolare, protectia ramurilor si verificari CI. Nu includem parole sau chei API. [S99](../anexe/bibliografie.md#s99).
+
 ## 15.3. Context engineering
 
 Intrebarea lui: **Ce vede modelul, in ce ordine si cu ce provenienta?** Alegi instructiunile stabile, documentele, rezultatele uneltelor si istoricul util. Decizi ce nu incluzi, ce recuperezi la cerere si ce pastrezi intre rulari. Anthropic a formulat explicit perspectiva asta intr-un articol din septembrie 2025 [S03](../anexe/bibliografie.md#s03). Practicile de gestionare a informatiei exista, evident, de mai mult timp.

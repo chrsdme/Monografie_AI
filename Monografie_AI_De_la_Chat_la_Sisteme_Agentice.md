@@ -158,6 +158,35 @@ Cercetarea in AI e mult mai veche decat chatboturile de azi. Pentru arhitecturil
 
 **De retinut:** "probabilistic" nu inseamna "la intamplare". Inseamna ca modelul estimeaza si alege iesiri, iar calitatea trebuie judecata dupa sarcina, context si verificari externe.
 
+### 2.6. Cum invata o retea neuronala
+
+O retea neuronala este o functie parametrizata. In antrenare, ea produce predictii, o functie de pierdere masoara abaterea fata de obiectiv, iar un algoritm de optimizare ajusteaza parametrii. Pentru un exemplu simplu, folosim y = wx + b. Daca x = 2, valoarea tinta este 6, w = 1 si b = 0, predictia este 2. Pierderea patratica este 16. Derivata pierderii fata de w este -16, iar fata de b este -8. Un pas de gradient descent cu rata de invatare 0.1 duce la w = 2.6 si b = 0.8. Pentru acest exemplu, noua predictie este 6. Acesta este un calcul ilustrativ cu un singur exemplu, nu dovada ca modelul generalizeaza.
+
+In retelele cu mai multe straturi, backpropagation calculeaza gradientii prin regula lantului; optimizatorul ii foloseste pentru actualizarea parametrilor. Cele doua operatii nu sunt sinonime. Un set separat de validare ajuta la detectarea overfitting-ului: reteaua poate invata foarte bine exemplele de antrenare fara sa se descurce la exemple noi. Un set de test pastrat separat este util pentru evaluarea finala. [S60, S61].
+
+### 2.7. De la tokenizare la Transformer
+
+Un tokenizer cu Byte Pair Encoding (BPE) construieste unitati prin imbinarea iterativa a perechilor frecvente. Varianta byte-level porneste de la octeti; BPE nu este obligatoriu byte-level si nici singura metoda de tokenizare. Vocabularul si regulile de segmentare difera intre modele. [S62].
+
+In Transformer, attention combina reprezentarile in functie de compatibilitatea dintre interogari (Q) si chei (K), folosind valorile (V). Forma clasica este softmax(QK^T / sqrt(d_k)) V. Multi-head attention permite mai multe proiectii in paralel; informatia de pozitie face diferenta dintre ordini de tokeni. Intr-un decoder autoregresiv, masca cauzala impiedica accesul la tokenii viitori in antrenarea predictiei urmatorului token. Nu toate modelele Transformer sunt decodere autoregresive. [S01].
+
+In timpul pretraining-ului, modelul poate primi ca tinta tokenul urmator dintr-o secventa de antrenare. Cross-entropy penalizeaza probabilitatea scazuta atribuita tintei. Pentru modele autoregresive, perplexity este exponentiala pierderii medii logaritmice pe token, cu logaritm natural. Este utila la comparatii controlate, dar valori obtinute cu tokenizatoare sau distributii de date diferite nu sunt direct comparabile. Perplexitatea mica nu implica factualitate, securitate sau utilitate agentica. [S60, S63].
+
+### 2.8. Cum selectam tokenul urmator
+
+Modelul produce scoruri numite logits. Softmax le transforma intr-o distributie de probabilitate. Pentru temperatura T > 0, putem aplica softmax(logits / T). O temperatura mica accentueaza diferentele dintre scoruri, una mare le reduce. Greedy decoding selecteaza candidatul cu probabilitate maxima; top-k limiteaza candidatii la k, iar top-p pastreaza o multime de candidati cu masa cumulata cel putin p. Parametrii exacti si ordinea filtrelor depind de motorul de inferenta.
+
+Exemplu propriu: pentru candidati A, B, C cu probabilitati 0.6, 0.3, 0.1, top-k=2 elimina C. Dupa renormalizare, A are probabilitatea 2/3 si B 1/3. Cu top-p=0.8, primii doi candidati sunt suficienti. Temperatura zero nu garanteaza reproducibilitate bit-cu-bit pe toate platformele: implementarea, hardware-ul si versiunea serviciului conteaza. [S64].
+
+### 2.9. Fine-tuning, LoRA si QLoRA
+
+Fine-tuning modifica parametri pe baza unor date si a unui obiectiv de antrenare. Este o optiune pentru adaptarea unui comportament, dar nu un substitut automat pentru acces la documentatie actuala. Inaintea lui, merita evaluate instructiunile, exemplele si RAG.
+
+LoRA ingheata matricea de baza W si antreneaza o corectie de rang mic, de forma BA, de obicei cu un factor de scalare. Pentru W de dimensiune 4096 x 4096 si rang r=8, matricele A si B contin impreuna 65.536 parametri, comparativ cu 16.777.216 in W (aproximativ 0.39%). Calculul se refera la o singura matrice adaptata, nu la totalul modelului sau la consumul integral de memorie. QLoRA foloseste o baza cuantizata inghetata si adaptoare LoRA antrenabile. Efectele asupra calitatii se masoara pe seturi separate, inclusiv sarcini vechi, pentru a observa regresiile. [S65, S66].
+
+Mixture of Experts (MoE) foloseste rutare interna catre anumite subretele de experti, de regula pentru fiecare token. Nu inseamna mai multi agenti care negociaza sarcini. Parametrii activati la un pas si numarul total de parametri sunt marimi distincte; memoria necesara nu poate fi dedusa doar din parametrii activi. [S67].
+
+
 ## 3. Unde folosim un model: browser, aplicatie, CLI, API si infrastructura locala
 
 ### 3.1. Browserul: poarta de intrare obisnuita
@@ -189,6 +218,19 @@ Aplicatia sau harness-ul nu trebuie sa fie pe aceeasi masina cu motorul. Un prog
 Cand alegi cum folosesti AI-ul, intreaba-te: **ce date trimit**, **ce operatii vreau sa se execute** si **cine raspunde cand ceva merge prost**. Pentru o intrebare de istorie ajunge un chatbot. Pentru un script care muta fisiere ai nevoie de acces controlat si de jurnal. Pentru o aplicatie care lucreaza cu date sensibile, conteaza termenii serviciului, cat timp se pastreaza datele si restrictiile legale.
 
 Nu atribuim performante absolute unor produse. Capacitatile, planurile si modelele se schimba des. Produsele pe care le dam ca exemplu sunt repere, nu recomandari pe termen lung.
+
+### 3.6. Infrastructura locala: greutati, memorie si servire
+
+Un model open-weight are ponderi disponibile in conditiile licentei sale. Aceasta eticheta nu implica automat libertatea de redistribuire, accesul la datele de antrenare sau conformitatea cu definitia Open Source AI a OSI. Verifica licenta modelului, codului si materialelor separat. [S68].
+
+Cuantizarea reduce precizia unor reprezentari numerice. Limita teoretica pentru ponderile unui model de 7 miliarde de parametri este 14 GB la 16 biti si 3.5 GB la 4 biti (unitati zecimale). In practica apar metadate, scale de cuantizare, buffere, activari si KV cache. In plus, nu toate tensorele sunt obligatoriu stocate la aceeasi precizie. Un fisier care incape in VRAM nu garanteaza ca modelul poate servi contextul si concurenta dorite.
+
+GGUF este un format de stocare pentru tensori si metadate ale modelelor, nu o metoda de cuantizare. Un server de inferenta incarca modelul si gestioneaza cererile, memoria si planificarea executiei. Ollama si vLLM sunt exemple de instrumente cu obiective operationale diferite; compatibilitatea depinde de model, backend si hardware. CUDA este platforma de calcul paralel NVIDIA, nu o cerinta universala pentru inferenta locala. [S69, S70].
+
+### 3.7. Streaming si finalizarea unei cereri API
+
+Streaming permite aplicatiei sa afiseze fragmente inainte de terminarea generarii. Nu garanteaza reducerea duratei totale. Separam timpul pana la primul token (TTFT) de timpul total si ritmul generarii. Fragmentele pot contine text incomplet, date structurate partiale sau argumente de unealta incomplete. Aplicatia acumuleaza si valideaza mesajul complet inainte de orice actiune externa; nu executa un JSON fragmentar. Daca conexiunea se intrerupe, starea trebuie sa ramana explicit incompleta. Verificam formatul de evenimente, contorizarea tokenilor si semnalele de finalizare in documentatia API-ului folosit. [S59, S60].
+
 
 ## 4. Contextul: ce vede modelul in momentul raspunsului
 
@@ -229,6 +271,15 @@ Un rezumat operational bun contine starea curenta, deciziile aprobate, sursele, 
 Agentul primeste cererea "Identifica facturile neachitate". Nu are nevoie de toate emailurile persoanei din ultimii cinci ani. Are nevoie de perioada, sursa facturilor, registrul platilor, regulile pentru dubluri si permisiunea de a citi documentele. Daca trebuie sa pregateasca o plata, dar nu sa o execute, limita asta trebuie sa fie parte din configuratia uneltelor, nu o simpla promisiune scrisa in text.
 
 **De retinut:** gestionarea contextului e munca de inginerie a sistemului. Nu se rezolva cerandu-i modelului sa "tina minte mai bine".
+
+### 4.7. KV cache si costul contextului
+
+La generarea autoregresiva, KV cache retine tensorii cheie si valoare pentru tokenii deja procesati. Astfel, motorul nu trebuie sa-i recalculeze pentru fiecare token nou. Nu este memorie semantica si nu este acelasi lucru cu un mecanism comercial de facturare pentru prefixe reutilizate.
+
+Pentru o arhitectura standard, o estimare simplificata a memoriei cache pentru o secventa este: 2 x numar_straturi x numar_tokeni x numar_capete_KV x dimensiune_cap x octeti_per_element. De exemplu, 32 de straturi, 4096 de tokeni, 8 capete KV, dimensiune 128 si 2 octeti per element inseamna 536.870.912 octeti (512 MiB). Concurenta, alocarea, ferestrele de attention si formatele cache pot modifica necesarul efectiv.
+
+FlashAttention reduce traficul intre nivelurile de memorie GPU pentru calculul exact al attention-ului (sub rezerva diferentelor de rotunjire numerica). PagedAttention organizeaza memoria KV cache in blocuri pentru a limita fragmentarea si risipa la servire. Sunt optimizari distincte. Speculative decoding foloseste propuneri de tokeni si verificare prin modelul tinta; algoritmul exact poate conserva distributia tinta. Castigul depinde de rata de acceptare si de costul verificarii. [S70, S71, S72].
+
 
 ## 5. Ce putem face cu AI si cum creste dificultatea
 
@@ -559,6 +610,13 @@ Cand rezultatul este slab, nu avem automat nevoie de antrenarea unui model. Inta
 | Modelul trebuie adaptat repetat la un comportament specializat | Evaluare a oportunitatii de fine-tuning, dupa o comparatie cu solutiile mai simple |
 
 Finetuning-ul schimba parametri ai modelului. RAG schimba informatia adusa la momentul raspunsului. Uneltele aduc observatii sau executa actiuni. Promptul clarifica sarcina. Aceste mecanisme se pot combina, dar nu sunt interschimbabile.
+
+### 8.14. Segmentarea documentelor si verificarea citarilor
+
+Un chunk este un fragment indexabil. Dimensiunea fixa simplifica implementarea, dar poate rupe un tabel sau o explicatie. Segmentarea dupa structura conserva mai bine relatiile locale, dar capitolele lungi necesita limite suplimentare. Un parser Markdown trebuie sa deosebeasca titlurile reale de textul din blocurile de cod. Nu exista o dimensiune universala optima: comparam strategii pe aceeasi colectie si aceleasi intrebari. [S60].
+
+Pentru raspunsuri cu dovezi, asociem fiecarui fragment un identificator, o versiune si o locatie in sursa. O citare valida sintactic inseamna doar ca identificatorul exista; trebuie verificat separat daca fragmentul sustine afirmatia. Daca documentele nu contin informatia, sistemul trebuie sa poata declara lipsa dovezii in loc sa inventeze o referinta. Testele de recuperare si testele de raspuns sunt separate: Recall@k masoara proportia documentelor relevante recuperate in primele k rezultate, iar corectitudinea si fidelitatea raspunsului verifica utilizarea informatiei recuperate. [S27, S60].
+
 
 ## 9. Automatizare, workflow si agent: de ce diferenta conteaza
 
@@ -1182,6 +1240,13 @@ Un **studiu de ablatie** inseamna sa eliminam sau sa modificam controlat o compo
 
 **De retinut:** un scor bun trebuie sa reziste la intrebarea "Ce anume a fost testat, pe ce date, prin ce criteriu si ce explicatii alternative au ramas?".
 
+### 17.12. Modelul ca evaluator: cum verificam verificatorul
+
+Un LLM-as-a-judge poate compara raspunsuri cu o rubrica, dar produce si el erori. Evaluatorul poate favoriza raspunsuri mai lungi, anumite pozitii intr-o comparatie sau stiluri apropiate de propriile rezultate. Calibrarea cere exemple etichetate independent de oameni, separarea setului de reglare de cel de test, inversarea ordinii in comparatii si raportarea dezacordurilor. [S73].
+
+Exemplu ilustrativ: daca evaluatorul si omul sunt de acord la 90 din 100 de cazuri, acordul brut este 90%, nu precizia universala a evaluatorului. Daca doar doua exemple reprezinta erori grave si ambele sunt ratate, acordul brut ascunde esecul critic. Raportam rezultatele pe categorii si pastram verificari deterministe pentru cerinte verificabile in cod.
+
+
 ## 18. Securitate: de ce permisiunile trebuie sa existe in cod, nu doar in prompt
 
 ### 18.1. O instructiune nu e un lacat
@@ -1235,6 +1300,13 @@ Sa presupunem ca o unealta poate cauta facturi dupa identificator. Verificarea n
 In unele baze de date, o protectie suplimentara poate fi **Row-Level Security (RLS)**, care restrictioneaza randurile vizibile sau modificabile pentru un rol. O asemenea politica trebuie configurata si testata: anumite roluri privilegiate si proprietarii tabelelor pot ocoli implicit regulile, conform documentatiei PostgreSQL [S58].
 
 Regula se aplica atat cautarii RAG, cat si logurilor, fisierelor exportate, memoriei persistente si cache-urilor. Un test minim foloseste doua organizatii distincte: o identitate din prima trebuie sa nu poata vedea datele celei de-a doua, inclusiv prin rezultate de cautare, titluri sau rezumate. Pentru riscurile specifice AI generative, profilul NIST AI 600-1 completeaza cadrul general de management al riscului prezentat anterior [S56].
+
+### 18.9. Continutul extern, memoria persistenta si aprobarea
+
+Un document recuperat sau un rezultat de unealta poate include instructiuni aparent legitime pentru agent. Datele externe raman date; nu devin autorizare de executie. Scrierea in memoria persistenta este o operatie cu efecte pe termen lung si trebuie tratata diferit fata de simpla citire. Validarea include provenienta, identitatea utilizatorului, tipul informatiei si dreptul de a o modifica.
+
+Un experiment educational din Hysen Labs foloseste apeluri simulate si un operator simulat care respinge operatiile nedorite. Rezultatele descriu configuratia testata, nu demonstreaza imunitatea unui model ori a aprobarii umane in general. In productie, aprobarea trebuie legata de actiunea concreta, parametrii ei, identitatea solicitantului si o perioada de valabilitate. Aplicatia verifica aceste conditii independent de model. [S09, S35, S74].
+
 
 ## 19. Fiabilitate si recuperare: un sistem bun trebuie sa stie si sa esueze
 
@@ -1325,6 +1397,13 @@ O automatizare poate avea un pret mic pe apel si un cost mare pe rezultat accept
 Un exemplu exclusiv ilustrativ: daca un proces economiseste 12 ore pe saptamana, costul intern al unei ore este 20 de unitati monetare, iar procesul ruleaza 48 de saptamani, valoarea aritmetica a timpului eliberat este `12 x 20 x 48 = 11.520` de unitati monetare pe an. Aceasta **nu este economisire financiara demonstrata**: timpul eliberat poate fi redistribuit, iar mentenanta si verificarea pot adauga costuri.
 
 In raportul pilotului trebuie separate: costurile de infrastructura, costul modelului si al uneltelor, timpul de corectare, timpul de supraveghere si consecintele erorilor. Indicatorul util este adesea **costul pe sarcina acceptata si verificata**, nu doar numarul de tokeni consumati. Un beneficiu economic se afirma numai dupa compararea cu situatia initiala si dupa explicarea ipotezelor.
+
+### 20.7. Masurarea unui serviciu de inferenta
+
+Pentru un serviciu partajat, masuram separat prefill (procesarea intrarii), decode (generarea tokenilor noi), TTFT, ritmul tokenilor si durata completa. Un singur numar de tokeni pe secunda poate ascunde cozi lungi ori performanta slaba la concurenta. Raportam medianele si percentilele de latenta, lungimea intrarii si iesirii, modelul, precizia, hardware-ul si numarul de cereri concurente. Comparam configuratii cu acelasi set de sarcini si verificam calitatea, nu doar viteza. [S70].
+
+Batching permite procesarea mai multor cereri impreuna, dar poate schimba latenta individuala. Un gateway de modele poate gestiona autentificarea, rutarea, limitele si contorizarea; nu este acelasi lucru cu serverul care efectueaza calculele. Rutarea spre un model mai ieftin trebuie conditionata de rezultatele evaluarii si de limitele de securitate si confidentialitate, nu doar de pretul per token.
+
 
 # Partea V. Doua proiecte, de la prima intrebare la un sistem complet
 
@@ -2016,6 +2095,43 @@ Glosarul este in ordine alfabetica, nu in ordinea aparitiei. Explicatiile comple
 
 **YAML.** Format text pentru configuratii structurate, bazat pe indentare. Exemplele YAML din carte nu sunt o schema universala de framework.
 
+**Backpropagation.** Calculul gradientilor unei functii de pierdere prin regula lantului, prin straturile unei retele.
+
+**BPE (Byte Pair Encoding).** Metoda de construire a unitatilor de tokenizare prin imbinarea iterativa a perechilor frecvente; exista variante bazate pe octeti.
+
+**FlashAttention.** Algoritm pentru calculul attention cu trafic redus intre niveluri de memorie GPU.
+
+**GGUF.** Format pentru ponderi si metadate de modele, utilizabil cu anumite motoare de inferenta.
+
+**Gradient descent.** Actualizarea parametrilor in directia opusa gradientului functiei de pierdere, cu o rata de invatare.
+
+**KV cache.** Stocarea tensorilor key si value ai tokenilor anteriori pentru inferenta autoregresiva.
+
+**LoRA.** Adaptare eficienta prin matrici de rang mic, cu ponderile de baza inghetate.
+
+**Mixture of Experts (MoE).** Arhitectura cu subretele selectate prin rutare interna, nu orchestrare de agenti.
+
+**Open-weight.** Model cu ponderi disponibile sub anumite conditii de licenta; nu implica automat Open Source AI.
+
+**Overfitting.** Adaptarea excesiva la datele de antrenare, cu generalizare slaba la date noi.
+
+**PagedAttention.** Organizarea KV cache in blocuri pentru utilizarea eficienta a memoriei la servire.
+
+**Perplexity.** Exponentiala pierderii medii logaritmice pe token; dependenta de tokenizare si date.
+
+**QLoRA.** Adaptare LoRA a unui model de baza cuantizat si inghetat.
+
+**Speculative decoding.** Generare accelerata prin propunerea si verificarea mai multor tokeni; varianta exacta poate pastra distributia modelului tinta.
+
+**Streaming.** Livrarea incrementala a rezultatului inainte de finalizarea cererii.
+
+**Top-k / top-p.** Filtrarea candidatilor la generare prin numar maxim, respectiv masa de probabilitate cumulata.
+
+**TTFT (time to first token).** Timpul pana la primirea primului token generat.
+
+**VRAM.** Memorie disponibila acceleratorului grafic pentru ponderi, cache, activari si alte date.
+
+
 # Anexa B. Sabloane neutre: cum documentam sarcina, agentul si verificarile
 
 Sabloanele de mai jos nu apartin niciunui produs. Sunt propuneri de documentare, cu campuri pe care le poti pastra intr-un fisier Markdown, intr-un tabel sau intr-o aplicatie de proiect. Nu trebuie sa completezi toate campurile pentru un exercitiu simplu. Incepi cu esentialul si adaugi detalii cand riscul le justifica.
@@ -2554,6 +2670,37 @@ Aceasta sectiune descrie modificarile introduse dupa editia 1.1. E.2 pastreaza s
 **[S58] PostgreSQL Global Development Group (f.d.).** *Row Security Policies.* https://www.postgresql.org/docs/current/ddl-rowsecurity.html . Mecanismul RLS, politicile de rand si exceptiile pentru roluri privilegiate.
 
 **[S59] Anthropic (f.d.).** *Stop reasons and fallback.* https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons . Deosebirea intre finalizare, apel de unealta, trunchiere, suspendare si refuz. Detaliile sunt specifice API-ului descris.
+
+**[S60] Hysen Labs (2026).** *AI Course.* https://hysenlabs.com/course/00-start . Material educational secundar; modulele 01–08 si 10–11 consultate la nivel de prezentare, lectii selectate din 09 si din alte module consultate partial. Nu au fost reproduse experimentele.
+
+**[S61] PyTorch (f.d.).** *The Fundamentals of Autograd.* https://docs.pytorch.org/tutorials/beginner/introyt/autogradyt_tutorial.html . Documentatie despre calculul gradientilor.
+
+**[S62] Sennrich, R., Haddow, B. si Birch, A. (2016).** *Neural Machine Translation of Rare Words with Subword Units.* https://arxiv.org/abs/1508.07909 . Aplicarea BPE la segmentarea subword.
+
+**[S63] Zhao, W. X. et al. (2023; revizuit 2026).** *A Survey of Large Language Models.* https://arxiv.org/abs/2303.18223 . Sinteza despre antrenare, adaptare si evaluare.
+
+**[S64] Holtzman, A. et al. (2020).** *The Curious Case of Neural Text Degeneration.* https://arxiv.org/abs/1904.09751 . Nucleus sampling si efectele strategiilor de decodare.
+
+**[S65] Hu, E. J. et al. (2021).** *LoRA: Low-Rank Adaptation of Large Language Models.* https://arxiv.org/abs/2106.09685 . Adaptarea prin matrici de rang redus.
+
+**[S66] Dettmers, T. et al. (2023).** *QLoRA: Efficient Finetuning of Quantized LLMs.* https://arxiv.org/abs/2305.14314 . Baza cuantizata inghetata si adaptoare de rang redus.
+
+**[S67] Fedus, W., Zoph, B. si Shazeer, N. (2021).** *Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity.* https://arxiv.org/abs/2101.03961 . Arhitecturi MoE si activare rara.
+
+**[S68] Open Source Initiative (2024).** *The Open Source AI Definition 1.0.* https://opensource.org/ai . Definitia OSI, distincta de simpla disponibilitate a ponderilor.
+
+**[S69] ggml-org (f.d.).** *GGUF format specification.* https://github.com/ggml-org/ggml/blob/master/docs/gguf.md . Specificatia formatului de stocare.
+
+**[S70] Kwon, W. et al. (2023).** *Efficient Memory Management for Large Language Model Serving with PagedAttention.* https://arxiv.org/abs/2309.06180 . Managementul memoriei KV si servirea modelelor.
+
+**[S71] Dao, T. et al. (2022).** *FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness.* https://arxiv.org/abs/2205.14135 . Optimizarea traficului de memorie pentru attention.
+
+**[S72] Leviathan, Y., Kalman, M. si Matias, Y. (2023).** *Fast Inference from Transformers via Speculative Decoding.* https://arxiv.org/abs/2211.17192 . Decodarea speculativa exacta.
+
+**[S73] Zheng, L. et al. (2023).** *Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena.* https://arxiv.org/abs/2306.05685 . Biasuri ale evaluatorilor LLM si compararea cu oameni.
+
+**[S74] Hysen Labs (2026).** *Agent security.* https://hysenlabs.com/course/05-agents/08-agent-security . Experiment educational raportat de autor cu actiuni simulate si confirmare simulata; nereprodus independent.
+
 
 ## Nota privind materialele folosite
 

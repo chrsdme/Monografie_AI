@@ -1504,6 +1504,156 @@
       "translation_sha256": "85bd00d6d8a1a5ec2b933b70701f0f233c3102fc6d5843939ae0577110995e70",
       "status": "draft",
       "path": "fragments/BOOK-0241.md"
+    },
+    "BOOK-0001": {
+      "source_sha256": "82d9b7639c7a9da5aa02a95539fa60869fad05733cccd1332c4aff292592a67d",
+      "translation_sha256": "25ac07ac454fa30118fdcecf397d4ba1b53ecb52fb1e610d2127d728bb472f80",
+      "status": "draft",
+      "path": "fragments/BOOK-0001.md"
+    },
+    "BOOK-0002": {
+      "source_sha256": "f9f4b34d8a408d5baaac5f60e3543fec1689eb92e2a616b98be6d608e2f2418e",
+      "translation_sha256": "3725ea8c5a8e8e1f37df2f71cc5e3a591feaaf1761580a2b0913f74099090bf9",
+      "status": "draft",
+      "path": "fragments/BOOK-0002.md"
+    },
+    "BOOK-0003": {
+      "source_sha256": "6287bd8175b8d8a4ed37390e2484cc13554cb57203bdfb1bd426e89d5ca6f787",
+      "translation_sha256": "d99b69d86373e3ed4cef09ec5dd1ac07ff42f10b56b3827a3822c3fb8ffb2972",
+      "status": "draft",
+      "path": "fragments/BOOK-0003.md"
+    },
+    "BOOK-0004": {
+      "source_sha256": "07d467f12b5c9d866c2b329fc93b942b1d635c3107a2c4074aebc6ffd48e52b7",
+      "translation_sha256": "21bc8f86f0c29453aa95fdb26a2aba22abafebcc0f0e44a5b2b4569b49ce97a7",
+      "status": "draft",
+      "path": "fragments/BOOK-0004.md"
+    },
+    "BOOK-0005": {
+      "source_sha256": "7b5c095254da2f68c3a0c68ecf6afde7d903558e7d7c60e7ced3030d31780f4f",
+      "translation_sha256": "7c6359cb3135e608ad21b56bc1948814eb850236ad1fe64d47ec66cdd0bb9cf3",
+      "status": "draft",
+      "path": "fragments/BOOK-0005.md"
+    },
+    "BOOK-0231": {
+      "source_sha256": "da581449b746ceba31cd9b13ab2dcf5dc8b2e13d5d9878acc6387fb71929ef9a",
+      "translation_sha256": "09866327bee020592027828a8b0c9f5e3f639103b560b6bc3dbe671a54f336ee",
+      "status": "draft",
+      "path": "fragments/BOOK-0231.md"
+    },
+    "BOOK-0232": {
+      "source_sha256": "91651cc4b7612d2427f7242df7eb4faceaf32c743ef38758e33e5a5220a70825",
+      "translation_sha256": "58aeb6974d433adf979ab48eb9a2ed1c45ac545c1c8cd93362968c9557629edb",
+      "status": "draft",
+      "path": "fragments/BOOK-0232.md"
+    },
+    "BOOK-0233": {
+      "source_sha256": "dd2c69d0240a1631220c5cd72496a64fea8f494a9d7a315ea05d3fac72fb0e5f",
+      "translation_sha256": "5a6b2901ca8da61e34bfada07ad0a6951600d6a647761e181fbdf728cea4a258",
+      "status": "draft",
+      "path": "fragments/BOOK-0233.md"
+    },
+    "BOOK-0234": {
+      "source_sha256": "6fe9fd84e248b04acc83824cf3811201ab1f82928d8d99335643ab32a9bf61f1",
+      "translation_sha256": "c29f7a91979e77ee3d9963b80f6af1690db4469129dcb292dab90a889c456962",
+      "status": "draft",
+      "path": "fragments/BOOK-0234.md"
+    },
+    "BOOK-0235": {
+      "source_sha256": "b43322d6085a7f1939579e74885984b94d9708ee6f1e03b7450773a38e4ff228",
+      "translation_sha256": "276a9ff75800d619ec6296cfe14724e1e931c7b2b6eac5e27eab5fde8c7ec493",
+      "status": "draft",
+      "path": "fragments/BOOK-0235.md"
+    },
+    "BOOK-0236": {
+      "source_sha256": "972f17052112b364f68e979e937ab22a50bcaba9cade09e1b194675ec8e24d84",
+      "translation_sha256": "57e3ad5c606d8cb072be14721304c7b8bd9f209cf8fcbd1cfe9dbea27f4a82ac",
+      "status": "draft",
+      "path": "fragments/BOOK-0236.md"
+    },
+    "BOOK-0237": {
+      "source_sha256": "f4d70547532aca4d83cb2eb3f0dadca607aa5fd9c3e3aa2aecffa85d1260978e",
+      "translation_sha256": "4d99cc7c3a6256cc257aaad6108fe81cd17e849fbb6b1a07851b26c98fe9c8c2",
+      "status": "draft",
+      "path": "fragments/BOOK-0237.md"
+    },
+    "BOOK-0238": {
+      "source_sha256": "0d1950ff75ff259c1f54afdd47f05e1f85246bf0f38baa65410e82a42be8b103",
+      "translation_sha256": "3efff11252d8d6211ea9b65e85e0cfce277085194b1b8420f872838b4b8180ca",
+      "status": "draft",
+      "path": "fragments/BOOK-0238.md"
+    },
+    "BOOK-0239": {
+      "source_sha256": "e82f6f4396d61434f139dc74464adae3f84fbb1491eb9eaddfddae86a8d1ac97",
+      "translation_sha256": "5e39eaaf2789ec6db7f00543e850177ada34321c64f0098592b6fb0cee8f5c86",
+      "status": "draft",
+      "path": "fragments/BOOK-0239.md"
+    },
+    "BOOK-0240": {
+      "source_sha256": "2689eab2c756677143143fd7977261ad55e8624313179284ba3da35d4e703c77",
+      "translation_sha256": "aae036aab54b585b59d4cc77c359f81b6c97d24d8ba28c9352d4cd67f29e9cd9",
+      "status": "draft",
+      "path": "fragments/BOOK-0240.md"
+    },
+    "BOOK-0243": {
+      "source_sha256": "eb758a6d7afa646f5b6f9c9b79ae7435bd5295a02e980fdaaef1bb871d0b87a9",
+      "translation_sha256": "27c2769a917a56e6c4006cabf45699632def47109a13d021a0a314ba0f775ca6",
+      "status": "draft",
+      "path": "fragments/BOOK-0243.md"
+    },
+    "BOOK-0244": {
+      "source_sha256": "f34f7855c32a17c3d6a06ba58f665734e641d2d3bc174873dcd4722d154e9eef",
+      "translation_sha256": "e66fc681d272198de71a4f0e2b5d108fb837e9c3cbb03226b96080952facdc71",
+      "status": "draft",
+      "path": "fragments/BOOK-0244.md"
+    },
+    "BOOK-0245": {
+      "source_sha256": "c18ddf0fee65b82f2a2e02ce9298aed92d26da9de071a72ec312cec06b94f6cb",
+      "translation_sha256": "b4c7748b8452e373111d8c3bf1476b8011bd62161eb6ba4b19d19dd2bc4be3fd",
+      "status": "draft",
+      "path": "fragments/BOOK-0245.md"
+    },
+    "BOOK-0246": {
+      "source_sha256": "5e4944c81140a2de244d8a0cf871192e4770838c62758a585663ad9f75241149",
+      "translation_sha256": "75b7f456978c2bff80bfa886e9d82ff13d54d16c19f928f6bfa06f34783ff761",
+      "status": "draft",
+      "path": "fragments/BOOK-0246.md"
+    },
+    "BOOK-0259": {
+      "source_sha256": "aad09819de316db3f0f63adb3ca49be673f1c3aa8b9551ba5d204ba4b53fd760",
+      "translation_sha256": "9b566b2a8705759d3eaf981057eaaeb6fc31285d9ff627b87964201963a87c9a",
+      "status": "draft",
+      "path": "fragments/BOOK-0259.md"
+    },
+    "BOOK-0271": {
+      "source_sha256": "bcf21aa2e53b5958c7f554de3bcf9480399ca1b5b2e1c33f2c0350a3fd753b7d",
+      "translation_sha256": "4dd1de055c71fbe043fd2acf9de1ee82dd0b07ce7e10b726451a35954b226710",
+      "status": "draft",
+      "path": "fragments/BOOK-0271.md"
+    },
+    "BOOK-0273": {
+      "source_sha256": "dcf8407a6259720553a7d49b72105abcfd358157ea49c8a100397284f98fe03e",
+      "translation_sha256": "3d8b35ba3d6fc7be3bf7a2b94b1c1c2dedf6d36bbd5d9ee052456cd54a5d9a6f",
+      "status": "draft",
+      "path": "fragments/BOOK-0273.md"
+    },
+    "BOOK-0274": {
+      "source_sha256": "158b4b37a3f5bbfc8b8d5ccd05d77352ad978b6c31d5fea7f54004af3252f264",
+      "translation_sha256": "f01861b500de5ef1d96fa2037f86ac35b00332fa793a8b5742e5d310b84d7823",
+      "status": "draft",
+      "path": "fragments/BOOK-0274.md"
+    },
+    "BOOK-0275": {
+      "source_sha256": "4230f02861045019f50283a4e460e08b608da213aed18ed8a5c7d5fbc6ddccd6",
+      "translation_sha256": "852329bcaa41d3ca5d62f96b0ec4a58a94f0415a2d10893087cd85007c9fa902",
+      "status": "draft",
+      "path": "fragments/BOOK-0275.md"
+    },
+    "BOOK-0242": {
+      "source_sha256": "30f957643063134211b55c0d742e9708d0da5b6b8ca06d073880878c64801617",
+      "translation_sha256": "84d7304e1a89e8be427c676d338e930bfcc8bed20ca41890c1fd353a454dbf63",
+      "status": "draft",
+      "path": "fragments/BOOK-0242.md"
     }
   }
 }

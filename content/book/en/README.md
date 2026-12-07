@@ -42,3 +42,7 @@ Chapters 16-20 translated as drafts. Citation, heading, link, block and inline-c
 ## Part V completion
 
 All 22 numbered chapters are translated in draft form, including the illustrative pseudocode, case-study tables and YAML configurations. Human-readable pseudocode has been localised; executable configuration identifiers are retained. All original citation IDs and link destinations retained. Structural checks passed. The remaining material consists of front matter, Appendices A-E and bibliography. Independent semantic review, SVG localisation, bilingual publishing and full production builds remain open.
+
+## Complete manuscript draft
+
+All 275 canonical fragments of archived Romanian edition 1.2.14 are represented in the English registry, including the introduction, 22 chapters, appendices, glossary, bibliography and edition history. All translations remain draft pending semantic review and publication validation. No production bilingual website or PDF is claimed by this milestone.

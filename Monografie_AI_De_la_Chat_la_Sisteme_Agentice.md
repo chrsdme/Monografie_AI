@@ -140,6 +140,8 @@ La generare, modelul estimeaza cat de probabil este fiecare token posibil ca urm
 
 Un exemplu: ii dai modelului manualul unei centrale termice si el raspunde pe baza paginilor primite. Asta nu inseamna ca a fost reantrenat. Daca sistemul salveaza manualul intr-o baza de documente si il aduce inapoi la intrebarea urmatoare, ai construit un mecanism de recuperare a informatiei, nu un model nou.
 
+Nu toate modelele generative sunt modele de limbaj autoregresive. Un model de difuzie de tip DDPM invata sa inverseze un proces de adaugare a zgomotului; la generare, porneste de regula din zgomot si construieste progresiv un esantion. Alte familii de modele si alte metode de esantionare folosesc variante ale acestei idei. Nu confundam numarul pasilor de denoising cu numarul tokenilor generati de un LLM. [S104].
+
 ### 2.3. De unde vine impresia de rationament?
 
 Modelele moderne pot face transformari logice si pot rezolva probleme complicate. Uneori scot planuri coerente, cod care merge si explicatii foarte bune. Capacitatea e reala. Dar asta nu inseamna ca fiecare afirmatie generata a fost verificata cu o sursa externa. Modelul poate formula un raspuns foarte convingator in care apare o data inventata sau o referinta care nu exista.
@@ -200,6 +202,8 @@ Pretraining-ul si post-training-ul au obiective diferite. Supervised fine-tuning
 
 Experimentul LoRA din cursul Hysen Labs a raportat schimbarea identitatii unui asistent, dar si transferul nedorit al limbii raspunsului si o eroare noua la o intrebare despre HTTP. Nu rezulta ca o anumita proportie de parametri antrenati este sigura. Evaluam modelul de baza si cel adaptat pe sarcini tinta, limbi diferite si sarcini anterioare. Salvam revizia modelului de baza, tokenizerul, sablonul de chat, configuratia adaptorului si provenienta datelor autorizate. [S60].
 
+Distilarea cunostintelor (knowledge distillation) foloseste un model profesor sau un ansamblu pentru a furniza tinte de antrenare unui model elev. In loc sa invete numai eticheta corecta, elevul poate invata distributia probabilitatilor profesorului sau alte reprezentari. De exemplu, un model compact poate fi antrenat pentru a reproduce comportamentul unui model mai costisitor pe clasificarea tichetelor. Reducerea costului si conservarea calitatii sunt obiective care trebuie masurate, nu rezultate garantate. Distilarea este antrenare; cuantizarea schimba reprezentarea numerica, iar LoRA adapteaza parametri suplimentari. Metodele se pot combina. [S103].
+
 
 ## 3. Unde folosim un model: browser, aplicatie, CLI, API si infrastructura locala
 
@@ -240,6 +244,14 @@ Un model open-weight are ponderi disponibile in conditiile licentei sale. Aceast
 Cuantizarea reduce precizia unor reprezentari numerice. Limita teoretica pentru ponderile unui model de 7 miliarde de parametri este 14 GB la 16 biti si 3.5 GB la 4 biti (unitati zecimale). In practica apar metadate, scale de cuantizare, buffere, activari si KV cache. In plus, nu toate tensorele sunt obligatoriu stocate la aceeasi precizie. Un fisier care incape in VRAM nu garanteaza ca modelul poate servi contextul si concurenta dorite.
 
 GGUF este un format de stocare pentru tensori si metadate ale modelelor, nu o metoda de cuantizare. Un server de inferenta incarca modelul si gestioneaza cererile, memoria si planificarea executiei. Ollama si vLLM sunt exemple de instrumente cu obiective operationale diferite; compatibilitatea depinde de model, backend si hardware. CUDA este platforma de calcul paralel NVIDIA, nu o cerinta universala pentru inferenta locala. [S69, S70].
+
+**Licenta este o conditie de adoptare, nu o caracteristica de performanta.** Licentele permisive, precum MIT si Apache-2.0, permit in general integrarea in produse inchise, dar trebuie respectate conditiile specifice. Apache-2.0 include o licenta explicita de brevet, cerinte privind notificarile si prevederi despre terminarea licentei de brevet; nu acorda in general drepturi asupra marcilor. Licentele copyleft permit inclusiv activitati comerciale, insa pot impune obligatii privind sursa corespunzatoare a operelor acoperite. Sectiunea 13 a AGPL-3.0 cere, pentru o versiune modificata care permite interactiunea de la distanta prin retea, oferirea sursei corespunzatoare utilizatorilor care interactioneaza astfel. Nu este o interdictie generala de a oferi un serviciu comercial si nu inseamna automat publicarea intregului produs. Separarea in procese sau containere nu stabileste singura daca exista o opera derivata. [S100, S101, S102].
+
+Source-available inseamna ca sursa poate fi consultata, dar termenii pot restrictiona redistribuirea, utilizarea comerciala sau oferirea serviciului. Vizibilitatea codului nu este suficienta pentru conformitatea cu definitia Open Source. Verificam separat licenta codului, ponderilor, datelor, vocilor si celorlalte resurse; consemnam versiunea exacta a licentei si scenariul de utilizare. Pentru un produs comercial cu dependente copyleft sau termeni restrictivi, limitele obligatiilor necesita analiza juridica specifica. [S100, S109, S110, S111].
+
+ONNX (Open Neural Network Exchange) este un format de reprezentare a modelelor prin grafuri de operatori, tensori si metadate. Un runtime compatibil executa graful; exportul, versiunea setului de operatori (opset), formele dinamice si suportul hardware trebuie verificate. Un export ONNX nu garanteaza accelerarea sau echivalenta numerica cu modelul original. [S105].
+
+Self-hosting inseamna ca operezi tu serviciul, pe un calculator propriu ori pe infrastructura inchiriata si administrata de tine. Nu este sinonim cu rularea offline, gratuitatea sau confidentialitatea. Un model local poate face apeluri externe prin harness, iar telemetria, conectorii si backup-urile pot transfera date. Verificam fluxurile de date, regulile de retea, actualizarile, autentificarea si restaurarea copiilor de siguranta. [S112].
 
 ### 3.7. Streaming si finalizarea unei cereri API
 
@@ -310,6 +322,10 @@ Gandeste-te la o firma mica. Proprietarul cere "Explica-mi diferenta dintre o fa
 Acum adaugi un fisier: "Citeste aceste 30 de facturi si gaseste furnizorii si termenele de plata". Modelul poate extrage informatiile, dar tu trebuie sa verifici calitatea scanarii, valorile numerice si eventualele pagini lipsa. O imagine cu text neclar poate duce la interpretari gresite. Pentru campurile financiare importante, rezultatul se valideaza cu sursa.
 
 Intr-un proiect tehnic, echivalentul e analiza unei erori din log sau compararea a doua configuratii. AI-ul poate accelera intelegerea. Explicatia generata nu inlocuieste insa faptul observabil: comanda rulata, eroarea reala, versiunea sistemului.
+
+Materialele pot fi si audio. ASR (automatic speech recognition) sau STT transforma vorbirea in text, iar TTS transforma textul in vorbire sintetizata. Un asistent vocal modular poate folosi captarea audio, detectarea activitatii vocale, ASR, modelul sau agentul si TTS. Modelele speech-to-speech pot integra altfel aceste etape. Separarea componentelor permite masurarea si inlocuirea lor independenta.
+
+Pentru transcriere folosim WER (word error rate): (S + D + I) / N, unde S sunt substituirile, D stergerile, I inserarile, iar N numarul de cuvinte din transcrierea de referinta, pentru N > 0. De exemplu, doua substituiri, o stergere si trei inserari la 100 de cuvinte dau WER 6%. WER poate depasi 100% daca apar multe inserari. Stabilim regulile de normalizare inainte de comparatie, inclusiv diacritice, numere si punctuatie. Pentru limba romana testam accente, zgomot, nume proprii si trecerea intre romana si engleza. WER nu masoara naturaletea sintezei TTS; aceasta necesita criterii precum inteligibilitate, pronuntie, latenta si evaluare umana. Folosim voci autorizate, iar o actiune sensibila dictata este confirmata separat. [S106, S107].
 
 ### 5.3. Nivelul trei: unelte si rezultate verificabile
 
@@ -642,6 +658,8 @@ O intrebare de continuare precum "dar varianta asincrona?" nu contine suficienta
 Un bi-encoder poate calcula in avans vectorii documentelor, apoi ii compara cu vectorul interogarii. Un cross-encoder evalueaza perechea interogare-document impreuna si poate fi folosit pentru reordonarea unei liste restranse. Este de obicei mai costisitor per candidat, iar modelul si numarul de candidati se aleg prin evaluare. Hysen Labs raporteaza pe un set de 20 de intrebari ca reunirea clasamentelor lexicale si vectoriale nu a imbunatatit mereu pozitia primului rezultat relevant. Este un rezultat dependent de colectie, nu o regula impotriva cautarii hibride. [S75, S76, S86].
 
 Indexul trebuie reconstruit sau actualizat cand se schimba documentele, regulile de segmentare, modelul de embedding sau reprezentarea vectorilor. Un vector calculat cu alt model ori alta configuratie nu se reutilizeaza automat.
+
+O baza de date vectoriala poate pastra embeddinguri impreuna cu metadate si permite cautarea dupa similaritate. Un index ANN (approximate nearest neighbour) poate reduce timpul de cautare in schimbul unui compromis privind recuperarea vecinilor reali. Exista si cautare exacta, utila ca referinta. De exemplu, pgvector permite cautare exacta si indexuri aproximative HNSW si IVFFlat in PostgreSQL. Alegerea indexului depinde de volum, memorie, filtre si obiectivele masurate de latenta si recall. Filtrele de autorizare trebuie sa fie obligatorii indiferent de algoritm. Versiunea modelului de embedding si functia de distanta fac parte din contractul indexului; schimbarea modelului necesita de regula reindexare sau o strategie explicita de migrare. [S108].
 
 
 ## 9. Automatizare, workflow si agent: de ce diferenta conteaza
@@ -1888,83 +1906,87 @@ Un proiect final trebuie sa poata fi reconstruit de altcineva. Pastram versiuni 
 
 Glosarul este in ordine alfabetica, nu in ordinea aparitiei. Explicatiile complete se gasesc in capitolele corespunzatoare. Definitii generale pot fi consultate si in glosarul Stanford HAI [S18]. Cand un termen are sensuri diferite in produse diferite, am ales intelesul operational folosit in aceasta carte.
 
-**Audit adversarial (antagonistic review).** Revizuire care cauta activ greseli, ambiguitati, dependente ascunse si cazuri limita, in loc sa urmareasca aprobarea automata a planului.
-
-**Bootstrap (cartografiere initiala).** Etapa de inventariere a structurii si regulilor unui proiect existent, pentru ca un agent sa poata lucra pe baza unor informatii explicite.
-
-**Cautare vectoriala.** Recuperarea continutului prin compararea reprezentarilor numerice (embeddinguri). Ajuta la gasirea textelor similare semantic, nu garanteaza corectitudinea lor.
-
-**Codebase (baza de cod).** Ansamblul codului sursa, configuratiilor si componentelor unui proiect software.
-
-**Comprehension Check.** Verificare in care un evaluator fara istoricul discutiilor explica o specificatie pentru a descoperi parti ambigue sau neintelese.
-
-**Concept brief.** Document scurt care fixeaza scopul, cerintele, constrangerile, intrebarile deschise si directia propusa inaintea specificatiei detaliate.
-
-**Design draft.** Prima versiune structurata a proiectarii tehnice, supusa completarii, revizuirii si aprobarii inainte de implementare.
-
-**Drift Report.** Raport care compara documentatia aprobata cu implementarea actuala pentru a identifica abateri posibile. Diferentele necesita analiza, nu sunt automat defecte.
-
-**Elephant-Goldfish Model (EGM).** Metoda deschisa de proiectare software asistata de AI in care un agent cu context redacteaza specificatii, iar evaluatori izolati conversational le critica inaintea implementarii. [S45, S46, S47].
-
-**Elephant (rol EGM).** Agentul de proiectare cu context amplu despre proiect; clarifica intentia, alternativele si specificatia, fara sa implementeze cod in faza de design.
-
-**Goldfish Protocol.** Secventa de verificare EGM care testeaza intelegerea specificatiei, cauta activ defecte si evalueaza pregatirea pentru implementare.
-
-**Goldfish (rol EGM).** Evaluator AI lansat intr-o sesiune izolata de istoricul proiectarii. Primeste specificatia si dovezile autorizate, nu explicatiile nescrise din conversatia cu Elephant.
-
-**Graf de cunostinte (knowledge graph).** Structura de date cu entitati si relatii explicite intre ele; relatiile pot avea surse, proprietati si intervale de valabilitate. [S48, S49].
-
-**Implementation Readiness Check.** Verificare daca specificatia contine suficiente detalii pentru implementare si testare, inclusiv interfete, structuri de date, comportamente la eroare si criterii de acceptare.
-
-**Izolare de context.** Separarea controlata a istoricului si instructiunilor dintre sesiuni ori agenti, pentru a reduce influenta informatiilor care nu trebuie folosite intr-o evaluare.
-
-**Memorie episodica.** Memorie care pastreaza evenimente si interactiuni datate, de exemplu ce a fost decis intr-o anumita sesiune.
-
-**Memorie procedurala.** Memorie care descrie reguli si moduri de lucru: proceduri, pasi, politici si abilitati reutilizabile.
-
-**Memorie semantica.** Memorie structurata despre concepte, fapte si relatii, distincta de istoricul brut al interactiunilor.
-
-**Resursa externa complementara:** [Lexiconul agentilor AI, editia a doua - Ovidiu Boticiu](https://ovidiuboticiu.github.io/lexicon-ai/), dictionar educational bilingv EN-RO cu 409 termeni, cinci trasee de invatare si 21 de scenarii, la data consultarii (2 noiembrie 2026) [S50]. Este un proiect independent, util pentru compararea terminologiei si pentru aprofundare. Definitii si exemple din aceasta carte sunt formulate independent; recomandarea linkului nu reprezinta validarea automata a tuturor intrarilor.
-
 **A2A (Agent2Agent).** Protocol deschis pentru comunicarea dintre agenti de la furnizori diferiti, dezvoltat initial de Google si gazduit acum de Linux Foundation.
 
 **Ablatie (ablation study).** Experiment in care modificam sau eliminam controlat o componenta a sistemului pentru a observa influenta ei, pastrand pe cat posibil celelalte conditii comparabile.
 
 **Agent AI.** Componenta software care urmareste un obiectiv si poate decide, in limite definite, ce actiune sa execute si cum sa foloseasca rezultatul. Nu orice chatbot este automat un agent.
 
+**Agent de coding (AI coding agent).** Agent specializat in activitati de dezvoltare software, cu acces controlat la cod, unelte si teste.
+
+**AGPL-3.0.** Licenta copyleft cu o prevedere suplimentara pentru oferirea sursei corespunzatoare utilizatorilor care interactioneaza prin retea cu o versiune modificata, in conditiile sectiunii 13.
+
 **AI Employee (angajat digital).** Eticheta operationala/comerciala pentru un sistem care gestioneaza responsabilitati recurente, cu automatizari si eventual agenti. Nu este un standard tehnic sau un nou tip de model.
+
+**ANN (Approximate Nearest Neighbour).** Cautare aproximativa a vecinilor cei mai apropiati, cu un compromis masurabil intre viteza si fidelitatea recuperarii.
 
 **Apel de unealta (tool call).** Cererea structurata prin care modelul solicita o operatie externa. Unealta este executata de mediul de lucru, nu de simpla generare a textului.
 
 **API (Application Programming Interface).** Interfata prin care doua programe comunica. De exemplu, o aplicatie cere unui serviciu meteo temperatura pentru o localitate si primeste date structurate.
 
+**API gateway.** Intermediar pentru cereri API; poate aplica autentificare, rutare, limite si monitorizare.
+
 **Artefact.** Rezultat identificabil si versionabil al unui proces, precum un raport, un scenariu ori un fisier video. Aprobarile trebuie legate de o versiune concreta.
+
+**ASR / STT (speech-to-text).** Recunoasterea automata a vorbirii si transcrierea ei in text.
+
+**Attention (mecanism de atentie).** Calculul unei combinatii ponderate de reprezentari, in functie de relatiile dintre query si key.
+
+**Audit adversarial (antagonistic review).** Revizuire care cauta activ greseli, ambiguitati, dependente ascunse si cazuri limita, in loc sa urmareasca aprobarea automata a planului.
 
 **Autentificare.** Verificarea identitatii utilizatorului sau serviciului care solicita o operatie.
 
-**Autorizare.** Verificarea dreptului unei identitati de a consulta date ori executa o operatie. Un prompt nu poate inlocui verificarea tehnica.
-
 **Automatizare deterministica.** Proces in care pasii si regulile sunt stabilite explicit. Aceleasi date, in aceleasi conditii, ar trebui sa duca la acelasi rezultat.
+
+**Autorizare.** Verificarea dreptului unei identitati de a consulta date ori executa o operatie. Un prompt nu poate inlocui verificarea tehnica.
 
 **Backoff.** Pauza care creste intre doua reincercari ale unei operatii esuate, ca sa nu supraincarci un serviciu deja in dificultate.
 
+**Backpropagation.** Calculul gradientilor unei functii de pierdere prin regula lantului, prin straturile unei retele.
+
 **Baseline.** Masurarea situatiei initiale, folosita pentru comparatie dupa o modificare. Poate include timpul, costul, erorile si interventiile umane.
+
+**Batch.** Grup de exemple procesate la un pas.
+
+**Baza de date vectoriala.** Sistem de stocare si cautare a vectorilor, de regula cu metadate si operatii de similaritate.
 
 **Benchmark.** Test standardizat pentru compararea unor modele sau sisteme. Un benchmark bun precizeaza setul de sarcini, metoda de evaluare si limitarile.
 
+**Bi-encoder.** Arhitectura care transforma separat interogarea si documentul in vectori comparabili.
+
 **BM25.** Metoda de clasare a documentelor pe baza potrivirii termenilor cautati, folosita frecvent in recuperarea lexicala. Este utila la nume, coduri si expresii exacte, dar nu intelege singura toate sinonimele.
 
+**Bootstrap (cartografiere initiala).** Etapa de inventariere a structurii si regulilor unui proiect existent, pentru ca un agent sa poata lucra pe baza unor informatii explicite.
+
+**BPE (Byte Pair Encoding).** Metoda de construire a unitatilor de tokenizare prin imbinarea iterativa a perechilor frecvente; exista variante bazate pe octeti.
+
 **Bucla agentica.** Secventa repetata *observa, decide, actioneaza, verifica*. O bucla corecta are conditii de oprire si limita de resurse.
+
+**Cache de raspuns (response cache).** Stocarea unui rezultat reutilizabil in conditii explicite de identitate, versiune si valabilitate.
 
 **Calibrarea evaluatorului.** Compararea notelor unui evaluator automat cu exemple revizuite de oameni, pentru a identifica erori, indulgenta, severitate sau instabilitate a judecatii.
 
 **Cautare hibrida (hybrid search).** Combinarea cautarii lexicale si a cautarii semantice pentru recuperarea documentelor. Metoda de combinare trebuie testata pe colectia concreta.
 
+**Cautare semantica.** Recuperare orientata spre sensul interogarii, nu exclusiv spre potrivirea exacta a cuvintelor.
+
+**Cautare vectoriala.** Recuperarea continutului prin compararea reprezentarilor numerice (embeddinguri). Ajuta la gasirea textelor similare semantic, nu garanteaza corectitudinea lor.
+
 **Checkpoint.** Punct de salvare a starii, din care executia poate fi reluata dupa o intrerupere, fara a repeta tot procesul.
 
 **Cheie de idempotenta.** Identificator unic al unei cereri cu efecte externe, folosit pentru a recunoaste reincercarile si a evita duplicatele, de exemplu la rambursari.
 
+**Chunking.** Impartirea materialului in fragmente indexabile, cu pastrarea structurii si provenientei cand este posibil.
+
 **Clasa de agenti.** Categorie logica de responsabilitati, precum Research, Development sau QA. Este un termen de proiectare folosit aici, nu neaparat o clasa din limbajul Python.
+
+**Codebase (baza de cod).** Ansamblul codului sursa, configuratiilor si componentelor unui proiect software.
+
+**Comprehension Check.** Verificare in care un evaluator fara istoricul discutiilor explica o specificatie pentru a descoperi parti ambigue sau neintelese.
+
+**Computer use.** Interactiune a unui agent cu interfete software prin observatii vizuale sau structurale si actiuni de intrare autorizate.
+
+**Concept brief.** Document scurt care fixeaza scopul, cerintele, constrangerile, intrebarile deschise si directia propusa inaintea specificatiei detaliate.
 
 **Conector.** Integrare care face un serviciu extern accesibil unei aplicatii. Poate gestiona autentificarea, operatiile, conversia datelor si erorile.
 
@@ -1976,11 +1998,39 @@ Glosarul este in ordine alfabetica, nu in ordinea aparitiei. Explicatiile comple
 
 **Contract de iesire.** Definirea explicita a rezultatului asteptat: campuri, format, conditii de validare si tratamentul erorilor.
 
+**Copyleft.** Familie de licente care impun obligatii de reciprocitate pentru anumite utilizari sau distribuiri ale operelor acoperite.
+
+**Cross-encoder.** Model care evalueaza impreuna o interogare si un candidat, de exemplu pentru reranking.
+
+**Cross-entropy.** Functie de pierdere care penalizeaza probabilitatea scazuta atribuita tintei.
+
+**Cuantizare (quantization).** Reprezentarea ponderilor sau a altor valori numerice cu precizie redusa, pentru eficienta, cu efecte asupra calitatii care trebuie evaluate.
+
+**CUDA.** Platforma NVIDIA pentru calcul paralel accelerat, inclusiv antrenare si inferenta pe GPU compatibile.
+
 **DAG (directed acyclic graph).** Graf orientat fara cicluri, folosit pentru a reprezenta dependentele dintre sarcini: B porneste doar dupa A, C si D pot rula in paralel.
+
+**Design draft.** Prima versiune structurata a proiectarii tehnice, supusa completarii, revizuirii si aprobarii inainte de implementare.
+
+**Distilarea cunostintelor (knowledge distillation).** Antrenarea unui model elev folosind semnale produse de un model profesor sau ansamblu.
+
+**DPO (Direct Preference Optimization).** Adaptare pe perechi preferat/respins, fara model de recompensa antrenat separat in formularea standard.
+
+**Drift Report.** Raport care compara documentatia aprobata cu implementarea actuala pentru a identifica abateri posibile. Diferentele necesita analiza, nu sunt automat defecte.
+
+**Dropout.** Regularizare prin mascarea aleatorie a unor activari in timpul antrenarii.
+
+**Early stopping.** Oprire a antrenarii pe baza unui criteriu prestabilit, frecvent pe validare.
 
 **Efect extern (side effect).** Schimbare produsa intr-un sistem din afara raspunsului textual, de exemplu trimiterea unui email, modificarea unei facturi sau publicarea unui fisier. Poate fi greu ori imposibil de inversat.
 
+**Elephant (rol EGM).** Agentul de proiectare cu context amplu despre proiect; clarifica intentia, alternativele si specificatia, fara sa implementeze cod in faza de design.
+
+**Elephant-Goldfish Model (EGM).** Metoda deschisa de proiectare software asistata de AI in care un agent cu context redacteaza specificatii, iar evaluatori izolati conversational le critica inaintea implementarii. [S45, S46, S47].
+
 **Embedding.** Reprezentare numerica a unui continut, utila pentru cautarea fragmentelor apropiate semantic. Asemanarea numerica nu garanteaza adevarul informatiei.
+
+**Epoch.** O parcurgere a setului de antrenare.
 
 **Escalare.** Trimiterea unei situatii catre alt agent, un serviciu specializat sau un operator uman, atunci cand lipsesc datele ori sunt depasite limitele autorizate.
 
@@ -2000,7 +2050,21 @@ Glosarul este in ordine alfabetica, nu in ordinea aparitiei. Explicatiile comple
 
 **Fixture.** Date de test pregatite in avans, cu rezultate cunoscute, care permit verificari repetabile fara servicii reale.
 
+**FlashAttention.** Algoritm pentru calculul attention cu trafic redus intre niveluri de memorie GPU.
+
 **Foundation model.** Model general, antrenat pe date ample, utilizabil pentru mai multe sarcini si eventual adaptat ulterior.
+
+**Gateway LLM.** Intermediar specializat pentru cereri catre modele; distinct de motorul care executa inferenta.
+
+**GGUF.** Format pentru ponderi si metadate de modele, utilizabil cu anumite motoare de inferenta.
+
+**Goldfish (rol EGM).** Evaluator AI lansat intr-o sesiune izolata de istoricul proiectarii. Primeste specificatia si dovezile autorizate, nu explicatiile nescrise din conversatia cu Elephant.
+
+**Goldfish Protocol.** Secventa de verificare EGM care testeaza intelegerea specificatiei, cauta activ defecte si evalueaza pregatirea pentru implementare.
+
+**Gradient descent.** Actualizarea parametrilor in directia opusa gradientului functiei de pierdere, cu o rata de invatare.
+
+**Graf de cunostinte (knowledge graph).** Structura de date cu entitati si relatii explicite intre ele; relatiile pot avea surse, proprietati si intervale de valabilitate. [S48, S49].
 
 **GraphRAG.** Varianta de RAG in care documentele sunt transformate intr-un graf de entitati si relatii, cu rezumate pe comunitati, utila pentru intrebari despre o colectie intreaga.
 
@@ -2018,11 +2082,15 @@ Glosarul este in ordine alfabetica, nu in ordinea aparitiei. Explicatiile comple
 
 **Health Metric (indicator de protectie).** Masura care verifica daca atingerea unui obiectiv degradeaza alte rezultate importante, de exemplu rata redeschiderii tichetelor.
 
+**Hit rate@k.** Proportia intrebarilor pentru care cel putin un rezultat relevant apare in primele k pozitii.
+
 **Human-in-the-loop.** Etapa in care o persoana verifica, decide sau aproba anumite actiuni. Nu inseamna ca omul supravegheaza fiecare token.
 
 **Idempotenta.** Proprietatea unei operatii prin care repetarea aceleiasi cereri nu produce efecte suplimentare nedorite. Esentiala la plati, comenzi si operatii reluate dupa erori.
 
 **IDP (Intelligent Document Processing).** Combinatie de extragere, clasificare si verificare a datelor din documente. Poate folosi OCR, reguli, modele de limbaj si operatori umani.
+
+**Implementation Readiness Check.** Verificare daca specificatia contine suficiente detalii pentru implementare si testare, inclusiv interfete, structuri de date, comportamente la eroare si criterii de acceptare.
 
 **Inferenta.** Folosirea unui model deja antrenat pentru a genera un raspuns sau o predictie. Nu trebuie confundata cu antrenarea.
 
@@ -2036,25 +2104,51 @@ Glosarul este in ordine alfabetica, nu in ordinea aparitiei. Explicatiile comple
 
 **Intentie operationala.** Scopul unui proces si limitele in care trebuie realizat; diferit de identificarea intentiei dintr-un mesaj individual.
 
+**Izolare de context.** Separarea controlata a istoricului si instructiunilor dintre sesiuni ori agenti, pentru a reduce influenta informatiilor care nu trebuie folosite intr-o evaluare.
+
 **JSON (JavaScript Object Notation).** Format text structurat pentru date, folosit de API-uri si jurnale. Structura si sintaxa pot fi validate automat.
+
+**KV cache.** Stocarea tensorilor key si value ai tokenilor anteriori pentru inferenta autoregresiva.
+
+**LayerNorm.** Normalizare pe dimensiuni selectate, cu transformare afina invatabila optionala.
+
+**Licenta permisiva (permissive licence).** Licenta open source cu obligatii de redistribuire relativ limitate, conform textului concret.
 
 **LLM (Large Language Model).** Model de limbaj antrenat la scara mare, capabil sa produca text si, in functie de arhitectura, alte tipuri de iesiri.
 
 **LLM-as-a-Judge.** Folosirea unui model de limbaj pentru a evalua raspunsul altui model sau al aceluiasi sistem, dupa o rubrica. Nu elimina nevoia de verificare mecanica si de calibrare umana.
 
+**LLM local.** Model de limbaj a carui inferenta se executa pe infrastructura controlata local; nu garanteaza absenta comunicatiilor externe ale aplicatiei.
+
 **Loop engineering.** Proiectarea buclelor de executie, observatie, evaluare si corectare, cu limite si conditii de oprire.
+
+**LoRA.** Adaptare eficienta prin matrici de rang mic, cu ponderile de baza inghetate.
 
 **MCP (Model Context Protocol).** Protocol care standardizeaza integrarea dintre aplicatiile AI si sursele de date sau uneltele externe.
 
+**Memorie episodica.** Memorie care pastreaza evenimente si interactiuni datate, de exemplu ce a fost decis intr-o anumita sesiune.
+
 **Memorie persistenta.** Informatii pastrate intre sesiuni. Nu modifica automat parametrii modelului si trebuie gestionata din perspectiva provenientei si actualizarii.
+
+**Memorie procedurala.** Memorie care descrie reguli si moduri de lucru: proceduri, pasi, politici si abilitati reutilizabile.
+
+**Memorie semantica.** Memorie structurata despre concepte, fapte si relatii, distincta de istoricul brut al interactiunilor.
 
 **Metadate.** Informatii care descriu un obiect, de exemplu titlu, autor, data publicarii si identificator. Nu sunt echivalente cu continutul integral.
 
+**Mixture of Experts (MoE).** Arhitectura cu subretele selectate prin rutare interna, nu orchestrare de agenti.
+
 **Mock.** Componenta simulata care inlocuieste un serviciu sau model real intr-un test. Testarea cu mock nu verifica integrarea externa.
+
+**Model de difuzie (diffusion model).** Familie de modele generative bazate pe procese de perturbare si inversare progresiva a perturbarii.
 
 **Model multimodal.** Model care proceseaza sau genereaza mai multe tipuri de informatie, de exemplu text si imagini.
 
 **Motor de inferenta.** Program care incarca si executa modelul, de exemplu intr-un serviciu local. Nu este automat un harness agentic.
+
+**MRR (Mean Reciprocal Rank).** Media inversului pozitiei primului rezultat relevant; zero daca niciun rezultat relevant nu apare in intervalul evaluat.
+
+**MSE (Mean Squared Error).** Media patratelor diferentelor dintre predictii si tinte.
 
 **Multi-tenancy (arhitectura cu mai multi clienti).** Arhitectura in care aceeasi aplicatie sau infrastructura deserveste organizatii distincte, cu separarea obligatorie a datelor, identitatilor si permisiunilor.
 
@@ -2064,11 +2158,21 @@ Glosarul este in ordine alfabetica, nu in ordinea aparitiei. Explicatiile comple
 
 **OCR (Optical Character Recognition).** Transformarea textului dintr-o imagine sau scanare in caractere procesabile de calculator.
 
+**ONNX (Open Neural Network Exchange).** Format de schimb pentru reprezentarea modelelor ML prin grafuri si tensori, distinct de runtime.
+
+**Open-weight.** Model cu ponderi disponibile sub anumite conditii de licenta; nu implica automat Open Source AI.
+
 **Orchestrator.** Componenta care aloca sarcini, coordoneaza dependente, urmareste stari si decide transferurile dintre etapele unui workflow. Poate fi cod cu reguli sau poate folosi si un model AI.
 
 **Outcome (rezultat efectiv).** Starea reala verificata dupa executie, distincta de afirmatia agentului ca a finalizat sarcina.
 
+**Overfitting.** Adaptarea excesiva la datele de antrenare, cu generalizare slaba la date noi.
+
+**PagedAttention.** Organizarea KV cache in blocuri pentru utilizarea eficienta a memoriei la servire.
+
 **Permisiuni.** Drepturi tehnice acordate unei componente pentru citire, scriere sau actiuni. Se aplica in mediul de executie, nu doar in instructiuni.
+
+**Perplexity.** Exponentiala pierderii medii logaritmice pe token; dependenta de tokenizare si date.
 
 **Polling.** Interogarea repetata a unui serviciu pentru a afla daca au aparut date ori evenimente noi. Este diferita de notificarea initiata de serviciu printr-un webhook.
 
@@ -2084,6 +2188,10 @@ Glosarul este in ordine alfabetica, nu in ordinea aparitiei. Explicatiile comple
 
 **Provenienta (provenance).** Informatii despre originea unui rezultat: sursa, versiune, data, autor sau mecanism de obtinere. Este mai mult decat citarea unui link.
 
+**QLoRA.** Adaptare LoRA a unui model de baza cuantizat si inghetat.
+
+**Query rewriting.** Reformularea unei interogari de cautare, pastrand intentia, entitatile si restrictiile originale.
+
 **RAG (Retrieval-Augmented Generation).** Metoda prin care informatia este recuperata din surse externe si furnizata modelului in momentul generarii. Nu este sinonim cu memoria si nu garanteaza exactitatea.
 
 **Rata de succes.** Proportia executiilor care indeplinesc criteriile stabilite. Fara distributia cazurilor si gravitatea erorilor, poate induce in eroare.
@@ -2096,9 +2204,15 @@ Glosarul este in ordine alfabetica, nu in ordinea aparitiei. Explicatiile comple
 
 **Retry.** Reluarea unei operatii dupa un esec. Se aplica in functie de efectele operatiei: nu orice esec se repara prin repetare.
 
+**Retry budget.** Limita cumulata de incercari si resurse pentru repetarea controlata a unei operatii.
+
 **Review independent.** Evaluare facuta separat de autorul planului, pe baza unei specificatii si a unor dovezi delimitate; izolarea conversatiei nu elimina automat erorile comune ale modelelor.
 
+**RLHF (Reinforcement Learning from Human Feedback).** Ajustare prin invatare prin intarire bazata pe semnale de preferinta umana; implementarea depinde de metoda.
+
 **Rollback.** Revenirea la o stare anterioara. Pentru unele efecte (un email trimis) revenirea completa nu este posibila.
+
+**RoPE (Rotary Position Embedding).** Codificarea pozitiei prin rotatii ale vectorilor query si key.
 
 **Row-Level Security (RLS).** Control aplicat la nivelul bazei de date care poate limita randurile pe care un rol le citeste sau modifica. Politicile si exceptiile trebuie configurate si testate explicit.
 
@@ -2114,15 +2228,29 @@ Glosarul este in ordine alfabetica, nu in ordinea aparitiei. Explicatiile comple
 
 **Scheduler (planificator).** Mecanism care porneste sarcini la ore ori intervale stabilite. Poate declansa un agent fara sa fie el insusi un agent.
 
+**Self-hosting.** Operarea unui serviciu pe infrastructura administrata de utilizator sau organizatie, proprie ori inchiriata.
+
+**Server de inferenta.** Serviciu care expune interfete pentru executarea modelelor si gestioneaza resursele necesare cererilor.
+
 **Sesiune.** Istoric si stare legate de una sau mai multe interactiuni. Poate traversa mai multe apeluri de model, dar nu inseamna neaparat memorie permanenta.
+
+**SFT (Supervised Fine-Tuning).** Adaptare supravegheata pe exemple.
 
 **Shadow mode.** Mod de testare in care sistemul ruleaza procesul in paralel, fara a aplica modificari reale, iar propunerile sunt comparate cu deciziile procedurii existente.
 
 **Sistem agentic.** Agentul impreuna cu infrastructura din jurul lui: harness, unelte, memorie, verificari, observabilitate si, uneori, orchestrare.
 
+**Sistem multi-agent.** Sistem in care mai multe instante de agenti contribuie la o sarcina prin coordonare, comunicare sau partajare controlata a starii.
+
+**Source-available.** Cod sursa accesibil public sau unei categorii de utilizatori, sub termeni care nu implica automat drepturile unei licente open source.
+
+**Span.** Operatie individuala dintr-un trace, cu identificator, durata si relatie optionala cu operatia parinte.
+
 **Spec-Driven Development (SDD).** Dezvoltare pornind de la specificatii explicite, versionate si verificabile, care ghideaza implementarea si testarea.
 
 **Specificatie tehnica.** Document care descrie comportamentele, interfetele, constrangerile, scenariile si criteriile de acceptare ale unei functionalitati.
+
+**Speculative decoding.** Generare accelerata prin propunerea si verificarea mai multor tokeni; varianta exacta poate pastra distributia modelului tinta.
 
 **Stare finala verificabila (verifiable final state).** Dovada observabila ca operatia ceruta s-a incheiat in sistemul real, distincta de mesajul unui agent care spune ca a terminat.
 
@@ -2130,21 +2258,37 @@ Glosarul este in ordine alfabetica, nu in ordinea aparitiei. Explicatiile comple
 
 **Stateless (fara stare).** Sistem sau operatie care nu retine implicit datele unei interactiuni anterioare; contextul necesar trebuie furnizat explicit.
 
+**Streaming.** Livrarea incrementala a rezultatului inainte de finalizarea cererii.
+
+**Structured output (iesire structurata).** Iesire organizata conform unui format sau unei scheme; validitatea structurala nu garanteaza corectitudinea semantica.
+
 **Subagent.** Instanta de agent care primeste o sarcina delimitata de la un agent coordonator; poate avea propriul context, propriile unelte si propriile limite.
 
 **Sursa de adevar (source of truth).** Inregistrarea sau sistemul autoritativ din care se verifica o informatie operationala, cum ar fi suma comenzii in baza magazinului.
 
 **Temperatura.** Parametru de decodare care influenteaza variatia raspunsurilor. O valoare mai mica reduce variatia, dar nu garanteaza exactitate.
 
+**Tensor.** Structura numerica multidimensionala, inclusiv scalar, vector si matrice.
+
 **Timeout.** Situatia in care o operatie depaseste intervalul de asteptare stabilit.
 
 **Token.** Unitatea in care modelul proceseaza textul, adesea un cuvant scurt, o parte de cuvant sau un simbol. Nu coincide obligatoriu cu un cuvant intreg.
+
+**Tokenizer.** Componenta care transforma intrarea in unitati si identificatori de tokeni conform vocabularului si regulilor modelului.
+
+**Top-k / top-p.** Filtrarea candidatilor la generare prin numar maxim, respectiv masa de probabilitate cumulata.
 
 **Trace.** Reconstructie a traseului unei executii prin evenimente corelate: cerere, apeluri de unelte, raspunsuri, erori si rezultate.
 
 **Trade-off (compromis intre obiective).** Alegerea unei prioritati cand cerintele intra in conflict, de exemplu intre corectitudine, cost, viteza si siguranta.
 
+**Transformer.** Arhitectura neuronala bazata pe mecanisme de attention si transformari ale reprezentarilor, utilizata in numeroase modele de limbaj si alte modalitati.
+
 **Trust Score (scor de incredere).** Indicator propus pentru evaluarea unui agent intr-un domeniu concret. Nu este o proprietate universala a modelului si nu inlocuieste analiza riscului.
+
+**TTFT (time to first token).** Timpul pana la primirea primului token generat.
+
+**TTS (Text-to-Speech).** Sinteza vorbirii pornind de la text.
 
 **Validare semantica.** Verificarea faptului ca valoarea returnata are sens si respecta datele reale si regulile domeniului, dincolo de faptul ca formatul JSON sau tipurile sunt corecte.
 
@@ -2154,85 +2298,17 @@ Glosarul este in ordine alfabetica, nu in ordinea aparitiei. Explicatiile comple
 
 **Verificare independenta (independent verification).** Compararea unei afirmatii ori a unui rezultat cu dovezi obtinute separat de autorul sau modelul care l-a produs. Repetarea aceleiasi intrebari la acelasi model nu este suficienta.
 
+**VRAM.** Memorie disponibila acceleratorului grafic pentru ponderi, cache, activari si alte date.
+
 **Webhook.** Mesaj HTTP trimis de un serviciu catre o aplicatie pentru a anunta un eveniment. Primirea lui necesita verificarea originii si tratarea livrarilor duplicate sau esuate.
+
+**WER (Word Error Rate).** Raportul dintre suma substituirilor, stergerilor si inserarilor si numarul cuvintelor de referinta.
 
 **Workflow.** Succesiune de etape si decizii care transforma intrari in rezultate. Poate contine reguli fixe, oameni, modele si agenti.
 
 **YAML.** Format text pentru configuratii structurate, bazat pe indentare. Exemplele YAML din carte nu sunt o schema universala de framework.
 
-**Backpropagation.** Calculul gradientilor unei functii de pierdere prin regula lantului, prin straturile unei retele.
-
-**BPE (Byte Pair Encoding).** Metoda de construire a unitatilor de tokenizare prin imbinarea iterativa a perechilor frecvente; exista variante bazate pe octeti.
-
-**FlashAttention.** Algoritm pentru calculul attention cu trafic redus intre niveluri de memorie GPU.
-
-**GGUF.** Format pentru ponderi si metadate de modele, utilizabil cu anumite motoare de inferenta.
-
-**Gradient descent.** Actualizarea parametrilor in directia opusa gradientului functiei de pierdere, cu o rata de invatare.
-
-**KV cache.** Stocarea tensorilor key si value ai tokenilor anteriori pentru inferenta autoregresiva.
-
-**LoRA.** Adaptare eficienta prin matrici de rang mic, cu ponderile de baza inghetate.
-
-**Mixture of Experts (MoE).** Arhitectura cu subretele selectate prin rutare interna, nu orchestrare de agenti.
-
-**Open-weight.** Model cu ponderi disponibile sub anumite conditii de licenta; nu implica automat Open Source AI.
-
-**Overfitting.** Adaptarea excesiva la datele de antrenare, cu generalizare slaba la date noi.
-
-**PagedAttention.** Organizarea KV cache in blocuri pentru utilizarea eficienta a memoriei la servire.
-
-**Perplexity.** Exponentiala pierderii medii logaritmice pe token; dependenta de tokenizare si date.
-
-**QLoRA.** Adaptare LoRA a unui model de baza cuantizat si inghetat.
-
-**Speculative decoding.** Generare accelerata prin propunerea si verificarea mai multor tokeni; varianta exacta poate pastra distributia modelului tinta.
-
-**Streaming.** Livrarea incrementala a rezultatului inainte de finalizarea cererii.
-
-**Top-k / top-p.** Filtrarea candidatilor la generare prin numar maxim, respectiv masa de probabilitate cumulata.
-
-**TTFT (time to first token).** Timpul pana la primirea primului token generat.
-
-**VRAM.** Memorie disponibila acceleratorului grafic pentru ponderi, cache, activari si alte date.
-
-**Bi-encoder.** Arhitectura care transforma separat interogarea si documentul in vectori comparabili.
-
-**Cache de raspuns (response cache).** Stocarea unui rezultat reutilizabil in conditii explicite de identitate, versiune si valabilitate.
-
-**Cross-encoder.** Model care evalueaza impreuna o interogare si un candidat, de exemplu pentru reranking.
-
-**Hit rate@k.** Proportia intrebarilor pentru care cel putin un rezultat relevant apare in primele k pozitii.
-
-**MRR (Mean Reciprocal Rank).** Media inversului pozitiei primului rezultat relevant; zero daca niciun rezultat relevant nu apare in intervalul evaluat.
-
-**Query rewriting.** Reformularea unei interogari de cautare, pastrand intentia, entitatile si restrictiile originale.
-
-**Retry budget.** Limita cumulata de incercari si resurse pentru repetarea controlata a unei operatii.
-
-**Span.** Operatie individuala dintr-un trace, cu identificator, durata si relatie optionala cu operatia parinte.
-
-**Batch.** Grup de exemple procesate la un pas.
-
-**Cross-entropy.** Functie de pierdere care penalizeaza probabilitatea scazuta atribuita tintei.
-
-**DPO (Direct Preference Optimization).** Adaptare pe perechi preferat/respins, fara model de recompensa antrenat separat in formularea standard.
-
-**Dropout.** Regularizare prin mascarea aleatorie a unor activari in timpul antrenarii.
-
-**Early stopping.** Oprire a antrenarii pe baza unui criteriu prestabilit, frecvent pe validare.
-
-**Epoch.** O parcurgere a setului de antrenare.
-
-**LayerNorm.** Normalizare pe dimensiuni selectate, cu transformare afina invatabila optionala.
-
-**MSE (Mean Squared Error).** Media patratelor diferentelor dintre predictii si tinte.
-
-**RoPE (Rotary Position Embedding).** Codificarea pozitiei prin rotatii ale vectorilor query si key.
-
-**SFT (Supervised Fine-Tuning).** Adaptare supravegheata pe exemple.
-
-**Tensor.** Structura numerica multidimensionala, inclusiv scalar, vector si matrice.
+**Resursa externa complementara:** [Lexiconul agentilor AI, editia a doua - Ovidiu Boticiu](https://ovidiuboticiu.github.io/lexicon-ai/), dictionar educational bilingv EN-RO cu 409 termeni, cinci trasee de invatare si 21 de scenarii, la data consultarii (2 noiembrie 2026) [S50]. Este un proiect independent, util pentru compararea terminologiei si pentru aprofundare. Definitii si exemple din aceasta carte sunt formulate independent; recomandarea linkului nu reprezinta validarea automata a tuturor intrarilor.
 
 
 # Anexa B. Sabloane neutre: cum documentam sarcina, agentul si verificarile
@@ -2877,6 +2953,32 @@ Aceasta sectiune descrie modificarile introduse dupa editia 1.1. E.2 pastreaza s
 **[S98] Hugging Face (f.d.).** *TRL: SFT Trainer.* https://huggingface.co/docs/trl/en/sft_trainer . Formate si configurarea pierderii. Consultat la 7 decembrie 2026.
 
 **[S99] AGENTS.md (f.d.).** *AGENTS.md.* https://agents.md/ . Format de instructiuni pentru agenti de coding. Consultat la 7 decembrie 2026.
+
+**[S100] Open Source Initiative (f.d.).** *The Open Source Definition.* https://opensource.org/osd . Drepturile necesare pentru licentele open source software. Consultat la 7 decembrie 2026.
+
+**[S101] Apache Software Foundation (2004).** *Apache License, Version 2.0.* https://www.apache.org/licenses/LICENSE-2.0 . Textul licentei, sectiunile 3, 4 si 6. Consultat la 7 decembrie 2026.
+
+**[S102] Free Software Foundation (2007).** *GNU Affero General Public License version 3.* https://opensource.org/license/agpl-3.0 . Textul licentei reprodus de OSI, inclusiv sectiunea 13. Consultat la 7 decembrie 2026.
+
+**[S103] Hinton, G., Vinyals, O. si Dean, J. (2015).** *Distilling the Knowledge in a Neural Network.* https://arxiv.org/abs/1503.02531 . Lucrare fundamentala despre distilare. Consultat la 7 decembrie 2026.
+
+**[S104] Ho, J., Jain, A. si Abbeel, P. (2020).** *Denoising Diffusion Probabilistic Models.* https://arxiv.org/abs/2006.11239 . Modelare generativa prin difuzie si denoising. Consultat la 7 decembrie 2026.
+
+**[S105] ONNX (f.d.).** *Introduction to ONNX.* https://onnx.ai/onnx/intro/ . Format de reprezentare si interoperabilitate. Consultat la 7 decembrie 2026.
+
+**[S106] Hugging Face (f.d.).** *Evaluation metrics for ASR.* https://huggingface.co/learn/audio-course/chapter5/evaluation . WER si evaluarea transcrierii. Consultat la 7 decembrie 2026.
+
+**[S107] Hugging Face (f.d.).** *Unit 6: From text to speech.* https://huggingface.co/learn/audio-course/chapter6/introduction . Sinteza vorbirii, utilizari si consimtamant. Consultat la 7 decembrie 2026.
+
+**[S108] pgvector (f.d.).** *pgvector: Vector similarity search for Postgres.* https://github.com/pgvector/pgvector . Cautare exacta si aproximativa; documentatie de produs. Consultat la 7 decembrie 2026.
+
+**[S109] Hysen Labs (2026).** *What is a Permissive license?* https://hysenlabs.com/learn/permissive-license . Material secundar; interpretat cu textul licentei. Consultat la 7 decembrie 2026.
+
+**[S110] Hysen Labs (2026).** *What is a Copyleft license?* https://hysenlabs.com/learn/copyleft . Material secundar; afirmatiile despre AGPL sunt delimitate prin textul licentei. Consultat la 7 decembrie 2026.
+
+**[S111] Hysen Labs (2026).** *What is a Source-available license?* https://hysenlabs.com/learn/source-available-license . Material secundar; criteriile open source verificate separat. Consultat la 7 decembrie 2026.
+
+**[S112] Hysen Labs (2026).** *What is Self-hosting?* https://hysenlabs.com/learn/self-hosting . Responsabilitatile operationale; self-hosting nu presupune detinerea fizica a serverului. Consultat la 7 decembrie 2026.
 
 
 ## Nota privind materialele folosite

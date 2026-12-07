@@ -10,4 +10,6 @@ Pretraining-ul si post-training-ul au obiective diferite. Supervised fine-tuning
 
 Experimentul LoRA din cursul Hysen Labs a raportat schimbarea identitatii unui asistent, dar si transferul nedorit al limbii raspunsului si o eroare noua la o intrebare despre HTTP. Nu rezulta ca o anumita proportie de parametri antrenati este sigura. Evaluam modelul de baza si cel adaptat pe sarcini tinta, limbi diferite si sarcini anterioare. Salvam revizia modelului de baza, tokenizerul, sablonul de chat, configuratia adaptorului si provenienta datelor autorizate. [S60].
 
+Distilarea cunostintelor (knowledge distillation) foloseste un model profesor sau un ansamblu pentru a furniza tinte de antrenare unui model elev. In loc sa invete numai eticheta corecta, elevul poate invata distributia probabilitatilor profesorului sau alte reprezentari. De exemplu, un model compact poate fi antrenat pentru a reproduce comportamentul unui model mai costisitor pe clasificarea tichetelor. Reducerea costului si conservarea calitatii sunt obiective care trebuie masurate, nu rezultate garantate. Distilarea este antrenare; cuantizarea schimba reprezentarea numerica, iar LoRA adapteaza parametri suplimentari. Metodele se pot combina. [S103].
+
 

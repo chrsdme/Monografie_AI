@@ -111,88 +111,88 @@ Data: 2026-12-07. Baza initiala: editia 1.2.10. Baza curenta: editia 1.2.11, arh
 
 | URL | Evidenta curenta | Capitol propus |
 |---|---|---|
-| [embeddings](https://hysenlabs.com/learn/embeddings) | Inventariat, necitit individual | 8 |
-| [local-llm](https://hysenlabs.com/learn/local-llm) | Inventariat, necitit individual | 3,4,20 |
-| [tokenizer](https://hysenlabs.com/learn/tokenizer) | Inventariat, necitit individual | 2 |
-| [fine-tuning](https://hysenlabs.com/learn/fine-tuning) | Inventariat, necitit individual | 2 |
-| [function-calling](https://hysenlabs.com/learn/function-calling) | Inventariat, necitit individual | 6,7 |
-| [prompt-engineering](https://hysenlabs.com/learn/prompt-engineering) | Inventariat, necitit individual | 6,7 |
-| [permissive-license](https://hysenlabs.com/learn/permissive-license) | Inventariat, necitit individual | 3,22 / anexa licente |
-| [a2a-protocol](https://hysenlabs.com/learn/a2a-protocol) | Inventariat, necitit individual | 9–15 |
-| [agent-harness](https://hysenlabs.com/learn/agent-harness) | Blocaj: URL inaccesibil | 9–15 |
-| [attention](https://hysenlabs.com/learn/attention) | Inventariat, necitit individual | 2 |
-| [benchmark](https://hysenlabs.com/learn/benchmark) | Inventariat, necitit individual | 17–19 |
-| [checkpoint](https://hysenlabs.com/learn/checkpoint) | Inventariat, necitit individual | 17–19 |
-| [coding-agent](https://hysenlabs.com/learn/coding-agent) | Inventariat, necitit individual | 9–15 |
-| [computer-use-agent](https://hysenlabs.com/learn/computer-use-agent) | Inventariat, necitit individual | 9–15 |
-| [distributed-training](https://hysenlabs.com/learn/distributed-training) | Inventariat, necitit individual | 2 |
-| [frontier-model](https://hysenlabs.com/learn/frontier-model) | Inventariat, necitit individual | 2 |
-| [inference](https://hysenlabs.com/learn/inference) | Inventariat, necitit individual | 2 |
-| [llm-as-a-judge](https://hysenlabs.com/learn/llm-as-a-judge) | Inventariat, necitit individual | 17–19 |
-| [model-context-protocol-mcp](https://hysenlabs.com/learn/model-context-protocol-mcp) | Inventariat, necitit individual | 6,7 |
-| [model-routing](https://hysenlabs.com/learn/model-routing) | Inventariat, necitit individual | 3,4,20 |
-| [on-device-model](https://hysenlabs.com/learn/on-device-model) | Inventariat, necitit individual | 3,4,20 |
-| [output-token-limit](https://hysenlabs.com/learn/output-token-limit) | Inventariat, necitit individual | 3,4,20 |
-| [perplexity](https://hysenlabs.com/learn/perplexity) | Inventariat, necitit individual | 2 |
-| [reasoning-level](https://hysenlabs.com/learn/reasoning-level) | Inventariat, necitit individual | 2 |
-| [red-teaming](https://hysenlabs.com/learn/red-teaming) | Inventariat, necitit individual | 17–19 |
-| [reinforcement-learning](https://hysenlabs.com/learn/reinforcement-learning) | Inventariat, necitit individual | 2 |
-| [sandbox](https://hysenlabs.com/learn/sandbox) | Inventariat, necitit individual | 17–19 |
-| [semantic-memory](https://hysenlabs.com/learn/semantic-memory) | Inventariat, necitit individual | 8 |
-| [subagent](https://hysenlabs.com/learn/subagent) | Inventariat, necitit individual | 9–15 |
-| [system-prompt](https://hysenlabs.com/learn/system-prompt) | Inventariat, necitit individual | 6,7 |
-| [token](https://hysenlabs.com/learn/token) | Inventariat, necitit individual | 2 |
-| [tool-calling](https://hysenlabs.com/learn/tool-calling) | Inventariat, necitit individual | 6,7 |
-| [top-k-sampling](https://hysenlabs.com/learn/top-k-sampling) | Inventariat, necitit individual | 2 |
-| [trajectory](https://hysenlabs.com/learn/trajectory) | Inventariat, necitit individual | 9–15 |
-| [vector-search](https://hysenlabs.com/learn/vector-search) | Inventariat, necitit individual | 8 |
-| [postgresql-transaction-savepoints](https://hysenlabs.com/learn/postgresql-transaction-savepoints) | Inventariat, necitit individual | 17–19 |
-| [copyleft](https://hysenlabs.com/learn/copyleft) | Inventariat, necitit individual | 3,22 / anexa licente |
-| [diffusion-model](https://hysenlabs.com/learn/diffusion-model) | Inventariat, necitit individual | 2 |
-| [multi-agent-system](https://hysenlabs.com/learn/multi-agent-system) | Inventariat, necitit individual | 9–15 |
-| [source-available-license](https://hysenlabs.com/learn/source-available-license) | Inventariat, necitit individual | 3,22 / anexa licente |
-| [agpl](https://hysenlabs.com/learn/agpl) | Inventariat, necitit individual | 3,22 / anexa licente |
-| [ai-coding-agent](https://hysenlabs.com/learn/ai-coding-agent) | Inventariat, necitit individual | 9–15 |
-| [ai-agent](https://hysenlabs.com/learn/ai-agent) | Inventariat, necitit individual | 9–15 |
-| [api-gateway](https://hysenlabs.com/learn/api-gateway) | Inventariat, necitit individual | 3,4,20 |
-| [attention-mechanism](https://hysenlabs.com/learn/attention-mechanism) | Inventariat, necitit individual | 2 |
-| [open-weight-model](https://hysenlabs.com/learn/open-weight-model) | Extras introductiv consultat | 3,4,20 |
-| [chunking](https://hysenlabs.com/learn/chunking) | Inventariat, necitit individual | 8 |
-| [computer-use](https://hysenlabs.com/learn/computer-use) | Inventariat, necitit individual | 9–15 |
-| [context-window](https://hysenlabs.com/learn/context-window) | Inventariat, necitit individual | 3,4,20 |
-| [cuda](https://hysenlabs.com/learn/cuda) | Inventariat, necitit individual | 3,4,20 |
-| [flash-attention](https://hysenlabs.com/learn/flash-attention) | Extras introductiv consultat | 2 |
-| [gguf](https://hysenlabs.com/learn/gguf) | Inventariat, necitit individual | 3,4,20 |
-| [graphrag](https://hysenlabs.com/learn/graphrag) | Inventariat, necitit individual | 8 |
-| [hallucination](https://hysenlabs.com/learn/hallucination) | Inventariat, necitit individual | 17–19 |
-| [hybrid-search](https://hysenlabs.com/learn/hybrid-search) | Inventariat, necitit individual | 8 |
-| [knowledge-distillation](https://hysenlabs.com/learn/knowledge-distillation) | Inventariat, necitit individual | 2 |
-| [kv-cache](https://hysenlabs.com/learn/kv-cache) | Extras introductiv consultat | 3,4,20 |
-| [llm-evaluation](https://hysenlabs.com/learn/llm-evaluation) | Inventariat, necitit individual | 17–19 |
-| [llm-gateway](https://hysenlabs.com/learn/llm-gateway) | Inventariat, necitit individual | 3,4,20 |
-| [guardrails](https://hysenlabs.com/learn/guardrails) | Inventariat, necitit individual | 17–19 |
-| [inference-server](https://hysenlabs.com/learn/inference-server) | Inventariat, necitit individual | 3,4,20 |
-| [lora](https://hysenlabs.com/learn/lora) | Inventariat, necitit individual | 2 |
-| [mixture-of-experts](https://hysenlabs.com/learn/mixture-of-experts) | Inventariat, necitit individual | 2 |
-| [mcp](https://hysenlabs.com/learn/mcp) | Inventariat, necitit individual | 6,7 |
-| [quantization](https://hysenlabs.com/learn/quantization) | Inventariat, necitit individual | 3,4,20 |
-| [ocr](https://hysenlabs.com/learn/ocr) | Inventariat, necitit individual | 21 |
-| [onnx](https://hysenlabs.com/learn/onnx) | Inventariat, necitit individual | 3,4,20 |
-| [prompt-injection](https://hysenlabs.com/learn/prompt-injection) | Inventariat, necitit individual | 17–19 |
-| [reranking](https://hysenlabs.com/learn/reranking) | Inventariat, necitit individual | 8 |
-| [rag](https://hysenlabs.com/learn/rag) | Inventariat, necitit individual | 8 |
-| [rlhf](https://hysenlabs.com/learn/rlhf) | Inventariat, necitit individual | 2 |
-| [self-hosting](https://hysenlabs.com/learn/self-hosting) | Inventariat, necitit individual | 3,4,20 |
-| [semantic-search](https://hysenlabs.com/learn/semantic-search) | Inventariat, necitit individual | 8 |
-| [speculative-decoding](https://hysenlabs.com/learn/speculative-decoding) | Extras introductiv consultat | 3,4,20 |
-| [speech-to-text](https://hysenlabs.com/learn/speech-to-text) | Inventariat, necitit individual | 21 |
-| [structured-output](https://hysenlabs.com/learn/structured-output) | Inventariat, necitit individual | 6,7 |
-| [text-to-speech](https://hysenlabs.com/learn/text-to-speech) | Inventariat, necitit individual | 21 |
-| [transformer](https://hysenlabs.com/learn/transformer) | Inventariat, necitit individual | 2 |
-| [vector-database](https://hysenlabs.com/learn/vector-database) | Inventariat, necitit individual | 8 |
-| [vram](https://hysenlabs.com/learn/vram) | Inventariat, necitit individual | 3,4,20 |
-| [word-error-rate](https://hysenlabs.com/learn/word-error-rate) | Inventariat, necitit individual | 21 |
-| [world-model](https://hysenlabs.com/learn/world-model) | Inventariat, necitit individual | 2 |
+| [embeddings](https://hysenlabs.com/learn/embeddings) | Extras disponibil; runda 4 | 8 |
+| [local-llm](https://hysenlabs.com/learn/local-llm) | Extras disponibil; runda 4 | 3,4,20 |
+| [tokenizer](https://hysenlabs.com/learn/tokenizer) | Extras disponibil; runda 4 | 2 |
+| [fine-tuning](https://hysenlabs.com/learn/fine-tuning) | Extras disponibil; runda 4 | 2 |
+| [function-calling](https://hysenlabs.com/learn/function-calling) | Extras disponibil; runda 4 | 6,7 |
+| [prompt-engineering](https://hysenlabs.com/learn/prompt-engineering) | Extras disponibil; runda 4 | 6,7 |
+| [permissive-license](https://hysenlabs.com/learn/permissive-license) | Extras disponibil; runda 4 | 3,22 / anexa licente |
+| [a2a-protocol](https://hysenlabs.com/learn/a2a-protocol) | Inaccesibil prin browser; verificare individuala nefinalizata | 9–15 |
+| [agent-harness](https://hysenlabs.com/learn/agent-harness) | Inaccesibil prin browser; verificare individuala nefinalizata | 9–15 |
+| [attention](https://hysenlabs.com/learn/attention) | Inaccesibil prin browser; verificare individuala nefinalizata | 2 |
+| [benchmark](https://hysenlabs.com/learn/benchmark) | Inaccesibil prin browser; verificare individuala nefinalizata | 17–19 |
+| [checkpoint](https://hysenlabs.com/learn/checkpoint) | Inaccesibil prin browser; verificare individuala nefinalizata | 17–19 |
+| [coding-agent](https://hysenlabs.com/learn/coding-agent) | Inaccesibil prin browser; verificare individuala nefinalizata | 9–15 |
+| [computer-use-agent](https://hysenlabs.com/learn/computer-use-agent) | Inaccesibil prin browser; verificare individuala nefinalizata | 9–15 |
+| [distributed-training](https://hysenlabs.com/learn/distributed-training) | Inaccesibil prin browser; verificare individuala nefinalizata | 2 |
+| [frontier-model](https://hysenlabs.com/learn/frontier-model) | Inaccesibil prin browser; verificare individuala nefinalizata | 2 |
+| [inference](https://hysenlabs.com/learn/inference) | Extras disponibil; runda 4 | 2 |
+| [llm-as-a-judge](https://hysenlabs.com/learn/llm-as-a-judge) | Inaccesibil prin browser; verificare individuala nefinalizata | 17–19 |
+| [model-context-protocol-mcp](https://hysenlabs.com/learn/model-context-protocol-mcp) | Inaccesibil prin browser; verificare individuala nefinalizata | 6,7 |
+| [model-routing](https://hysenlabs.com/learn/model-routing) | Inaccesibil prin browser; verificare individuala nefinalizata | 3,4,20 |
+| [on-device-model](https://hysenlabs.com/learn/on-device-model) | Inaccesibil prin browser; verificare individuala nefinalizata | 3,4,20 |
+| [output-token-limit](https://hysenlabs.com/learn/output-token-limit) | Inaccesibil prin browser; verificare individuala nefinalizata | 3,4,20 |
+| [perplexity](https://hysenlabs.com/learn/perplexity) | Inaccesibil prin browser; verificare individuala nefinalizata | 2 |
+| [reasoning-level](https://hysenlabs.com/learn/reasoning-level) | Inaccesibil prin browser; verificare individuala nefinalizata | 2 |
+| [red-teaming](https://hysenlabs.com/learn/red-teaming) | Inaccesibil prin browser; verificare individuala nefinalizata | 17–19 |
+| [reinforcement-learning](https://hysenlabs.com/learn/reinforcement-learning) | Inaccesibil prin browser; verificare individuala nefinalizata | 2 |
+| [sandbox](https://hysenlabs.com/learn/sandbox) | Inaccesibil prin browser; verificare individuala nefinalizata | 17–19 |
+| [semantic-memory](https://hysenlabs.com/learn/semantic-memory) | Inaccesibil prin browser; verificare individuala nefinalizata | 8 |
+| [subagent](https://hysenlabs.com/learn/subagent) | Inaccesibil prin browser; verificare individuala nefinalizata | 9–15 |
+| [system-prompt](https://hysenlabs.com/learn/system-prompt) | Inaccesibil prin browser; verificare individuala nefinalizata | 6,7 |
+| [token](https://hysenlabs.com/learn/token) | Inaccesibil prin browser; verificare individuala nefinalizata | 2 |
+| [tool-calling](https://hysenlabs.com/learn/tool-calling) | Inaccesibil prin browser; verificare individuala nefinalizata | 6,7 |
+| [top-k-sampling](https://hysenlabs.com/learn/top-k-sampling) | Inaccesibil prin browser; verificare individuala nefinalizata | 2 |
+| [trajectory](https://hysenlabs.com/learn/trajectory) | Inaccesibil prin browser; verificare individuala nefinalizata | 9–15 |
+| [vector-search](https://hysenlabs.com/learn/vector-search) | Inaccesibil prin browser; verificare individuala nefinalizata | 8 |
+| [postgresql-transaction-savepoints](https://hysenlabs.com/learn/postgresql-transaction-savepoints) | Inaccesibil prin browser; verificare individuala nefinalizata | 17–19 |
+| [copyleft](https://hysenlabs.com/learn/copyleft) | Extras disponibil; runda 4 | 3,22 / anexa licente |
+| [diffusion-model](https://hysenlabs.com/learn/diffusion-model) | Extras disponibil; runda 4 | 2 |
+| [multi-agent-system](https://hysenlabs.com/learn/multi-agent-system) | Pagina accesibila; extras insuficient, comparatie terminologica | 9–15 |
+| [source-available-license](https://hysenlabs.com/learn/source-available-license) | Extras disponibil; runda 4 | 3,22 / anexa licente |
+| [agpl](https://hysenlabs.com/learn/agpl) | Inaccesibil prin browser; verificare individuala nefinalizata | 3,22 / anexa licente |
+| [ai-coding-agent](https://hysenlabs.com/learn/ai-coding-agent) | Pagina accesibila; extras insuficient, comparatie terminologica | 9–15 |
+| [ai-agent](https://hysenlabs.com/learn/ai-agent) | Pagina accesibila; extras insuficient, comparatie terminologica | 9–15 |
+| [api-gateway](https://hysenlabs.com/learn/api-gateway) | Pagina accesibila; extras insuficient, comparatie terminologica | 3,4,20 |
+| [attention-mechanism](https://hysenlabs.com/learn/attention-mechanism) | Pagina accesibila; extras insuficient, comparatie terminologica | 2 |
+| [open-weight-model](https://hysenlabs.com/learn/open-weight-model) | Extras introductiv consultat anterior | 3,4,20 |
+| [chunking](https://hysenlabs.com/learn/chunking) | Extras disponibil; runda 4 | 8 |
+| [computer-use](https://hysenlabs.com/learn/computer-use) | Pagina accesibila; extras insuficient, comparatie terminologica | 9–15 |
+| [context-window](https://hysenlabs.com/learn/context-window) | Pagina accesibila; extras insuficient, comparatie terminologica | 3,4,20 |
+| [cuda](https://hysenlabs.com/learn/cuda) | Pagina accesibila; extras insuficient, comparatie terminologica | 3,4,20 |
+| [flash-attention](https://hysenlabs.com/learn/flash-attention) | Extras introductiv consultat anterior | 2 |
+| [gguf](https://hysenlabs.com/learn/gguf) | Pagina accesibila; extras insuficient, comparatie terminologica | 3,4,20 |
+| [graphrag](https://hysenlabs.com/learn/graphrag) | Pagina accesibila; extras insuficient, comparatie terminologica | 8 |
+| [hallucination](https://hysenlabs.com/learn/hallucination) | Pagina accesibila; extras insuficient, comparatie terminologica | 17–19 |
+| [hybrid-search](https://hysenlabs.com/learn/hybrid-search) | Pagina accesibila; extras insuficient, comparatie terminologica | 8 |
+| [knowledge-distillation](https://hysenlabs.com/learn/knowledge-distillation) | Extras disponibil; runda 4 | 2 |
+| [kv-cache](https://hysenlabs.com/learn/kv-cache) | Extras introductiv consultat anterior | 3,4,20 |
+| [llm-evaluation](https://hysenlabs.com/learn/llm-evaluation) | Pagina accesibila; extras insuficient, comparatie terminologica | 17–19 |
+| [llm-gateway](https://hysenlabs.com/learn/llm-gateway) | Extras disponibil; runda 4 | 3,4,20 |
+| [guardrails](https://hysenlabs.com/learn/guardrails) | Inaccesibil prin browser; verificare individuala nefinalizata | 17–19 |
+| [inference-server](https://hysenlabs.com/learn/inference-server) | Pagina accesibila; extras insuficient, comparatie terminologica | 3,4,20 |
+| [lora](https://hysenlabs.com/learn/lora) | Pagina accesibila; extras insuficient, comparatie terminologica | 2 |
+| [mixture-of-experts](https://hysenlabs.com/learn/mixture-of-experts) | Pagina accesibila; extras insuficient, comparatie terminologica | 2 |
+| [mcp](https://hysenlabs.com/learn/mcp) | Pagina accesibila; extras insuficient, comparatie terminologica | 6,7 |
+| [quantization](https://hysenlabs.com/learn/quantization) | Extras disponibil; runda 4 | 3,4,20 |
+| [ocr](https://hysenlabs.com/learn/ocr) | Pagina accesibila; extras insuficient, comparatie terminologica | 21 |
+| [onnx](https://hysenlabs.com/learn/onnx) | Extras disponibil; runda 4 | 3,4,20 |
+| [prompt-injection](https://hysenlabs.com/learn/prompt-injection) | Pagina accesibila; extras insuficient, comparatie terminologica | 17–19 |
+| [reranking](https://hysenlabs.com/learn/reranking) | Pagina accesibila; extras insuficient, comparatie terminologica | 8 |
+| [rag](https://hysenlabs.com/learn/rag) | Pagina accesibila; extras insuficient, comparatie terminologica | 8 |
+| [rlhf](https://hysenlabs.com/learn/rlhf) | Pagina accesibila; extras insuficient, comparatie terminologica | 2 |
+| [self-hosting](https://hysenlabs.com/learn/self-hosting) | Extras disponibil; runda 4 | 3,4,20 |
+| [semantic-search](https://hysenlabs.com/learn/semantic-search) | Extras disponibil; runda 4 | 8 |
+| [speculative-decoding](https://hysenlabs.com/learn/speculative-decoding) | Extras introductiv consultat anterior | 3,4,20 |
+| [speech-to-text](https://hysenlabs.com/learn/speech-to-text) | Extras disponibil; runda 4 | 21 |
+| [structured-output](https://hysenlabs.com/learn/structured-output) | Extras disponibil; runda 4 | 6,7 |
+| [text-to-speech](https://hysenlabs.com/learn/text-to-speech) | Extras disponibil; runda 4 | 21 |
+| [transformer](https://hysenlabs.com/learn/transformer) | Extras disponibil; runda 4 | 2 |
+| [vector-database](https://hysenlabs.com/learn/vector-database) | Extras disponibil; runda 4 | 8 |
+| [vram](https://hysenlabs.com/learn/vram) | Pagina accesibila; extras insuficient, comparatie terminologica | 3,4,20 |
+| [word-error-rate](https://hysenlabs.com/learn/word-error-rate) | Extras disponibil; runda 4 | 21 |
+| [world-model](https://hysenlabs.com/learn/world-model) | Inaccesibil prin browser; verificare individuala nefinalizata | 2 |
 
 ## Contract pentru editia bilingva
 
@@ -211,3 +211,7 @@ PR #42 a fost integrat; publicarea a esuat din cauza divergentei Studio. Reconci
 ## Runda 3 - starea curenta
 
 PR-urile #43 si #44 sunt integrate, publicarea 1.2.11 a reusit. Runda 2 si runda 3 sunt integrate intr-o ramura editoriala derivata din main la commitul `22feb7e34bd3`. Changelog-ul BOOK-0271 este pastrat, studiul de caz 21.11 foloseste BOOK-0272. Sunt consultate extrase din corpul a 14 lectii suplimentare din modulele 07-11. Cele sase sectiuni extinse, 11 definitii noi si S93-S99 sunt sincronizate cu Studio. Total fata de baza initiala: 12 subsectiuni noi, 18 extensii ale sectiunilor (unele in subsectiuni deja adaugate), 37 definitii adaugate, 99 referinte bibliografice si 272 fragmente. Generatorul actual accepta identificatori cu doua cifre; sursele urmatoare necesita extinderea si testarea parserului, fara renumerotarea referintelor existente. Vezi [raportul rundei 3](hysenlabs-1.3-round3.md) si [traducerea de lucru](hysenlabs-1.3-round3-en.md). Lectura integrala, auditul lexiconului, traducerea integrala si site-ul bilingv nu sunt finalizate. Verificarile CI ale acestei ramuri raman necesare.
+
+## Runda 4 - Lexicon si glosar
+
+Baza: editia 1.2.13. Toate cele 82 URL-uri distincte de Lexicon au fost incercate in rundele de audit; 51 accesibile (24 cu extrase in runda 4, 23 cu text insuficient, 4 cu extrase anterioare), 31 inaccesibile. Nu echivaleaza cu lectura integrala. 172 definitii pastrate, 29 noi, 201 total, reordonate alfabetic. S100-S112, cinci sectiuni extinse, manifest sincronizat. Vezi [raportul rundei 4](hysenlabs-1.3-round4.md) si [traducerea completarilor](hysenlabs-1.3-round4-en.md). Auditul complet al materialelor inaccesibile si lectura aprofundata a textelor insuficiente raman deschise. Traducerea integrala si site-ul bilingv nu sunt finalizate.

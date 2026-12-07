@@ -248,10 +248,71 @@
 
 **[S59] Anthropic (f.d.).** *Stop reasons and fallback.* <https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons> . Deosebirea intre finalizare, apel de unealta, trunchiere, suspendare si refuz. Detaliile sunt specifice API-ului descris.
 
+<a id="s60"></a>
+
+**[S60] Hysen Labs (2026).** *AI Course.* <https://hysenlabs.com/course/00-start> . Material educational secundar; modulele 01-08 si 10-11 consultate la nivel de prezentare, lectii selectate din 09 si din alte module consultate partial. Nu au fost reproduse experimentele.
+
+<a id="s61"></a>
+
+**[S61] PyTorch (f.d.).** *The Fundamentals of Autograd.* <https://docs.pytorch.org/tutorials/beginner/introyt/autogradyt_tutorial.html> . Documentatie despre calculul gradientilor.
+
+<a id="s62"></a>
+
+**[S62] Sennrich, R., Haddow, B. si Birch, A. (2016).** *Neural Machine Translation of Rare Words with Subword Units.* <https://arxiv.org/abs/1508.07909> . Aplicarea BPE la segmentarea subword.
+
+<a id="s63"></a>
+
+**[S63] Zhao, W. X. et al. (2023; revizuit 2026).** *A Survey of Large Language Models.* <https://arxiv.org/abs/2303.18223> . Sinteza despre antrenare, adaptare si evaluare.
+
+<a id="s64"></a>
+
+**[S64] Holtzman, A. et al. (2020).** *The Curious Case of Neural Text Degeneration.* <https://arxiv.org/abs/1904.09751> . Nucleus sampling si efectele strategiilor de decodare.
+
+<a id="s65"></a>
+
+**[S65] Hu, E. J. et al. (2021).** *LoRA: Low-Rank Adaptation of Large Language Models.* <https://arxiv.org/abs/2106.09685> . Adaptarea prin matrici de rang redus.
+
+<a id="s66"></a>
+
+**[S66] Dettmers, T. et al. (2023).** *QLoRA: Efficient Finetuning of Quantized LLMs.* <https://arxiv.org/abs/2305.14314> . Baza cuantizata inghetata si adaptoare de rang redus.
+
+<a id="s67"></a>
+
+**[S67] Fedus, W., Zoph, B. si Shazeer, N. (2021).** *Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity.* <https://arxiv.org/abs/2101.03961> . Arhitecturi MoE si activare rara.
+
+<a id="s68"></a>
+
+**[S68] Open Source Initiative (2024).** *The Open Source AI Definition 1.0.* <https://opensource.org/ai> . Definitia OSI, distincta de simpla disponibilitate a ponderilor.
+
+<a id="s69"></a>
+
+**[S69] ggml-org (f.d.).** *GGUF format specification.* <https://github.com/ggml-org/ggml/blob/master/docs/gguf.md> . Specificatia formatului de stocare.
+
+<a id="s70"></a>
+
+**[S70] Kwon, W. et al. (2023).** *Efficient Memory Management for Large Language Model Serving with PagedAttention.* <https://arxiv.org/abs/2309.06180> . Managementul memoriei KV si servirea modelelor.
+
+<a id="s71"></a>
+
+**[S71] Dao, T. et al. (2022).** *FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness.* <https://arxiv.org/abs/2205.14135> . Optimizarea traficului de memorie pentru attention.
+
+<a id="s72"></a>
+
+**[S72] Leviathan, Y., Kalman, M. si Matias, Y. (2023).** *Fast Inference from Transformers via Speculative Decoding.* <https://arxiv.org/abs/2211.17192> . Decodarea speculativa exacta.
+
+<a id="s73"></a>
+
+**[S73] Zheng, L. et al. (2023).** *Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena.* <https://arxiv.org/abs/2306.05685> . Biasuri ale evaluatorilor LLM si compararea cu oameni.
+
+<a id="s74"></a>
+
+**[S74] Hysen Labs (2026).** *Agent security.* <https://hysenlabs.com/course/05-agents/08-agent-security> . Experiment educational raportat de autor cu actiuni simulate si confirmare simulata; nereprodus independent.
+
+
 ## Nota privind materialele folosite
 
 Pe langa materialele documentate si citate mai sus, in aceasta lucrare intra si materiale personale, nepublicate, folosite ca parte a contextului. Pentru ele nu oferim nume si surse exacte. Exemplele si instructiunile legate de produse au fost generalizate, iar recomandarile comerciale, preturile promotionale si promisiunile de productivitate nu au fost preluate.
 
 ---
 
-*Sfarsitul editiei 1.2.10. Acest fisier Markdown este sursa editabila a lucrarii; versiunea web si PDF-ul se regenereaza din aceeasi revizie.*
+*Sfarsitul editiei 1.2.11. Acest fisier Markdown este sursa editabila a lucrarii; versiunea web si PDF-ul se regenereaza din aceeasi revizie.*

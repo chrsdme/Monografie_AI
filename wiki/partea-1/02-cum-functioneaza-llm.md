@@ -29,3 +29,31 @@ Faptul ca nu exista un singur raspuns nu face greseala imposibila. O analiza de 
 Cercetarea in AI e mult mai veche decat chatboturile de azi. Pentru arhitecturile de limbaj moderne, un reper este lucrarea *Attention Is All You Need* din 2017, care a introdus arhitectura Transformer si a influentat profund modelele de limbaj de dupa [S01](../anexe/bibliografie.md#s01). Asta nu inseamna ca AI a inceput atunci. Inseamna ca momentul explica o parte din accelerarea de dupa.
 
 **De retinut:** "probabilistic" nu inseamna "la intamplare". Inseamna ca modelul estimeaza si alege iesiri, iar calitatea trebuie judecata dupa sarcina, context si verificari externe.
+
+## 2.6. Cum invata o retea neuronala
+
+O retea neuronala este o functie parametrizata. In antrenare, ea produce predictii, o functie de pierdere masoara abaterea fata de obiectiv, iar un algoritm de optimizare ajusteaza parametrii. Pentru un exemplu simplu, folosim y = wx + b. Daca x = 2, valoarea tinta este 6, w = 1 si b = 0, predictia este 2. Pierderea patratica este 16. Derivata pierderii fata de w este -16, iar fata de b este -8. Un pas de gradient descent cu rata de invatare 0.1 duce la w = 2.6 si b = 0.8. Pentru acest exemplu, noua predictie este 6. Acesta este un calcul ilustrativ cu un singur exemplu, nu dovada ca modelul generalizeaza.
+
+In retelele cu mai multe straturi, backpropagation calculeaza gradientii prin regula lantului; optimizatorul ii foloseste pentru actualizarea parametrilor. Cele doua operatii nu sunt sinonime. Un set separat de validare ajuta la detectarea overfitting-ului: reteaua poate invata foarte bine exemplele de antrenare fara sa se descurce la exemple noi. Un set de test pastrat separat este util pentru evaluarea finala. [S60](../anexe/bibliografie.md#s60), [S61](../anexe/bibliografie.md#s61).
+
+## 2.7. De la tokenizare la Transformer
+
+Un tokenizer cu Byte Pair Encoding (BPE) construieste unitati prin imbinarea iterativa a perechilor frecvente. Varianta byte-level porneste de la octeti; BPE nu este obligatoriu byte-level si nici singura metoda de tokenizare. Vocabularul si regulile de segmentare difera intre modele. [S62](../anexe/bibliografie.md#s62).
+
+In Transformer, attention combina reprezentarile in functie de compatibilitatea dintre interogari (Q) si chei (K), folosind valorile (V). Forma clasica este softmax(QK^T / sqrt(d_k)) V. Multi-head attention permite mai multe proiectii in paralel; informatia de pozitie face diferenta dintre ordini de tokeni. Intr-un decoder autoregresiv, masca cauzala impiedica accesul la tokenii viitori in antrenarea predictiei urmatorului token. Nu toate modelele Transformer sunt decodere autoregresive. [S01](../anexe/bibliografie.md#s01).
+
+In timpul pretraining-ului, modelul poate primi ca tinta tokenul urmator dintr-o secventa de antrenare. Cross-entropy penalizeaza probabilitatea scazuta atribuita tintei. Pentru modele autoregresive, perplexity este exponentiala pierderii medii logaritmice pe token, cu logaritm natural. Este utila la comparatii controlate, dar valori obtinute cu tokenizatoare sau distributii de date diferite nu sunt direct comparabile. Perplexitatea mica nu implica factualitate, securitate sau utilitate agentica. [S60](../anexe/bibliografie.md#s60), [S63](../anexe/bibliografie.md#s63).
+
+## 2.8. Cum selectam tokenul urmator
+
+Modelul produce scoruri numite logits. Softmax le transforma intr-o distributie de probabilitate. Pentru temperatura T > 0, putem aplica softmax(logits / T). O temperatura mica accentueaza diferentele dintre scoruri, una mare le reduce. Greedy decoding selecteaza candidatul cu probabilitate maxima; top-k limiteaza candidatii la k, iar top-p pastreaza o multime de candidati cu masa cumulata cel putin p. Parametrii exacti si ordinea filtrelor depind de motorul de inferenta.
+
+Exemplu propriu: pentru candidati A, B, C cu probabilitati 0.6, 0.3, 0.1, top-k=2 elimina C. Dupa renormalizare, A are probabilitatea 2/3 si B 1/3. Cu top-p=0.8, primii doi candidati sunt suficienti. Temperatura zero nu garanteaza reproducibilitate bit-cu-bit pe toate platformele: implementarea, hardware-ul si versiunea serviciului conteaza. [S64](../anexe/bibliografie.md#s64).
+
+## 2.9. Fine-tuning, LoRA si QLoRA
+
+Fine-tuning modifica parametri pe baza unor date si a unui obiectiv de antrenare. Este o optiune pentru adaptarea unui comportament, dar nu un substitut automat pentru acces la documentatie actuala. Inaintea lui, merita evaluate instructiunile, exemplele si RAG.
+
+LoRA ingheata matricea de baza W si antreneaza o corectie de rang mic, de forma BA, de obicei cu un factor de scalare. Pentru W de dimensiune 4096 x 4096 si rang r=8, matricele A si B contin impreuna 65.536 parametri, comparativ cu 16.777.216 in W (aproximativ 0.39%). Calculul se refera la o singura matrice adaptata, nu la totalul modelului sau la consumul integral de memorie. QLoRA foloseste o baza cuantizata inghetata si adaptoare LoRA antrenabile. Efectele asupra calitatii se masoara pe seturi separate, inclusiv sarcini vechi, pentru a observa regresiile. [S65](../anexe/bibliografie.md#s65), [S66](../anexe/bibliografie.md#s66).
+
+Mixture of Experts (MoE) foloseste rutare interna catre anumite subretele de experti, de regula pentru fiecare token. Nu inseamna mai multi agenti care negociaza sarcini. Parametrii activati la un pas si numarul total de parametri sunt marimi distincte; memoria necesara nu poate fi dedusa doar din parametrii activi. [S67](../anexe/bibliografie.md#s67).

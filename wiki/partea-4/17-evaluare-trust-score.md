@@ -93,3 +93,9 @@ Un **studiu de ablatie** inseamna sa eliminam sau sa modificam controlat o compo
 **Exemplu de fals pozitiv:** un test cauta cuvantul `shipped` intr-un raspuns si il marcheaza ca reusita. Dar si propozitia `The order is not shipped` contine cuvantul respectiv. Pentru un status de comanda, comparam valoarea structurata cu sistemul de evidenta, nu simpla prezenta a unui sir de caractere.
 
 **De retinut:** un scor bun trebuie sa reziste la intrebarea "Ce anume a fost testat, pe ce date, prin ce criteriu si ce explicatii alternative au ramas?".
+
+## 17.12. Modelul ca evaluator: cum verificam verificatorul
+
+Un LLM-as-a-judge poate compara raspunsuri cu o rubrica, dar produce si el erori. Evaluatorul poate favoriza raspunsuri mai lungi, anumite pozitii intr-o comparatie sau stiluri apropiate de propriile rezultate. Calibrarea cere exemple etichetate independent de oameni, separarea setului de reglare de cel de test, inversarea ordinii in comparatii si raportarea dezacordurilor. [S73](../anexe/bibliografie.md#s73).
+
+Exemplu ilustrativ: daca evaluatorul si omul sunt de acord la 90 din 100 de cazuri, acordul brut este 90%, nu precizia universala a evaluatorului. Daca doar doua exemple reprezinta erori grave si ambele sunt ratate, acordul brut ascunde esecul critic. Raportam rezultatele pe categorii si pastram verificari deterministe pentru cerinte verificabile in cod.

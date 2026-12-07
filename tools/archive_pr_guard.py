@@ -248,9 +248,14 @@ def _archive_only_report(changed_paths, before_master, after_master, repo=None,
         root = pathlib.Path(repo)
         metadata_path = root / "docs/.publication.json"
         archive_path = root / f"docs/{STEM}_{current_edition}.pdf" if current_edition else None
+        # A newly declared edition has no archive yet; its current mirror may
+        # still contain the previous edition. This is not an archive-only merge.
+        archive_bytes = None
         try:
             metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
-            archive_bytes = archive_path.read_bytes() if archive_path else b""
+            archive_bytes = archive_path.read_bytes() if archive_path else None
+            if archive_bytes is None:
+                raise ValueError("No current edition archive")
             archive_hash = hashlib.sha256(archive_bytes).hexdigest()
             metadata_ok = (archive_path is not None and isinstance(metadata, dict) and
                            metadata.get("edition") == current_edition and
@@ -263,7 +268,7 @@ def _archive_only_report(changed_paths, before_master, after_master, repo=None,
             if not metadata_ok:
                 report["rejection_reasons"].append(
                     "publication metadata does not verify the current archived PDF")
-        except (OSError, json.JSONDecodeError) as exc:
+        except (OSError, ValueError, TypeError) as exc:
             report["checks"]["metadata_and_pdf_hash"] = {"passed": False, "error": str(exc)}
             report["rejection_reasons"].append("publication metadata or archived PDF is missing/invalid")
 
@@ -296,7 +301,7 @@ def _archive_only_report(changed_paths, before_master, after_master, repo=None,
                 mirror_bytes = (root / relative).read_bytes()
                 mirror_results[relative] = {
                     "exists": True, "sha256": hashlib.sha256(mirror_bytes).hexdigest(),
-                    "matches_archive": bool(archive_path and mirror_bytes == archive_bytes)}
+                    "matches_archive": archive_bytes is not None and mirror_bytes == archive_bytes}
             except OSError:
                 mirror_results[relative] = {"exists": False, "matches_archive": False}
         report["pdf_copies"] = mirror_results

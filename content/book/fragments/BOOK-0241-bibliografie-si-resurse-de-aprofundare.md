@@ -210,4 +210,30 @@
 
 **[S99] AGENTS.md (f.d.).** *AGENTS.md.* https://agents.md/ . Format de instructiuni pentru agenti de coding. Consultat la 7 decembrie 2026.
 
+**[S100] Open Source Initiative (f.d.).** *The Open Source Definition.* https://opensource.org/osd . Drepturile necesare pentru licentele open source software. Consultat la 7 decembrie 2026.
+
+**[S101] Apache Software Foundation (2004).** *Apache License, Version 2.0.* https://www.apache.org/licenses/LICENSE-2.0 . Textul licentei, sectiunile 3, 4 si 6. Consultat la 7 decembrie 2026.
+
+**[S102] Free Software Foundation (2007).** *GNU Affero General Public License version 3.* https://opensource.org/license/agpl-3.0 . Textul licentei reprodus de OSI, inclusiv sectiunea 13. Consultat la 7 decembrie 2026.
+
+**[S103] Hinton, G., Vinyals, O. si Dean, J. (2015).** *Distilling the Knowledge in a Neural Network.* https://arxiv.org/abs/1503.02531 . Lucrare fundamentala despre distilare. Consultat la 7 decembrie 2026.
+
+**[S104] Ho, J., Jain, A. si Abbeel, P. (2020).** *Denoising Diffusion Probabilistic Models.* https://arxiv.org/abs/2006.11239 . Modelare generativa prin difuzie si denoising. Consultat la 7 decembrie 2026.
+
+**[S105] ONNX (f.d.).** *Introduction to ONNX.* https://onnx.ai/onnx/intro/ . Format de reprezentare si interoperabilitate. Consultat la 7 decembrie 2026.
+
+**[S106] Hugging Face (f.d.).** *Evaluation metrics for ASR.* https://huggingface.co/learn/audio-course/chapter5/evaluation . WER si evaluarea transcrierii. Consultat la 7 decembrie 2026.
+
+**[S107] Hugging Face (f.d.).** *Unit 6: From text to speech.* https://huggingface.co/learn/audio-course/chapter6/introduction . Sinteza vorbirii, utilizari si consimtamant. Consultat la 7 decembrie 2026.
+
+**[S108] pgvector (f.d.).** *pgvector: Vector similarity search for Postgres.* https://github.com/pgvector/pgvector . Cautare exacta si aproximativa; documentatie de produs. Consultat la 7 decembrie 2026.
+
+**[S109] Hysen Labs (2026).** *What is a Permissive license?* https://hysenlabs.com/learn/permissive-license . Material secundar; interpretat cu textul licentei. Consultat la 7 decembrie 2026.
+
+**[S110] Hysen Labs (2026).** *What is a Copyleft license?* https://hysenlabs.com/learn/copyleft . Material secundar; afirmatiile despre AGPL sunt delimitate prin textul licentei. Consultat la 7 decembrie 2026.
+
+**[S111] Hysen Labs (2026).** *What is a Source-available license?* https://hysenlabs.com/learn/source-available-license . Material secundar; criteriile open source verificate separat. Consultat la 7 decembrie 2026.
+
+**[S112] Hysen Labs (2026).** *What is Self-hosting?* https://hysenlabs.com/learn/self-hosting . Responsabilitatile operationale; self-hosting nu presupune detinerea fizica a serverului. Consultat la 7 decembrie 2026.
+
 

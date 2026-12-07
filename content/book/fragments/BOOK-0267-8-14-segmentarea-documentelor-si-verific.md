@@ -10,4 +10,6 @@ Un bi-encoder poate calcula in avans vectorii documentelor, apoi ii compara cu v
 
 Indexul trebuie reconstruit sau actualizat cand se schimba documentele, regulile de segmentare, modelul de embedding sau reprezentarea vectorilor. Un vector calculat cu alt model ori alta configuratie nu se reutilizeaza automat.
 
+O baza de date vectoriala poate pastra embeddinguri impreuna cu metadate si permite cautarea dupa similaritate. Un index ANN (approximate nearest neighbour) poate reduce timpul de cautare in schimbul unui compromis privind recuperarea vecinilor reali. Exista si cautare exacta, utila ca referinta. De exemplu, pgvector permite cautare exacta si indexuri aproximative HNSW si IVFFlat in PostgreSQL. Alegerea indexului depinde de volum, memorie, filtre si obiectivele masurate de latenta si recall. Filtrele de autorizare trebuie sa fie obligatorii indiferent de algoritm. Versiunea modelului de embedding si functia de distanta fac parte din contractul indexului; schimbarea modelului necesita de regula reindexare sau o strategie explicita de migrare. [S108].
+
 

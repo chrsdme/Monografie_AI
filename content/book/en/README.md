@@ -13,3 +13,14 @@ This directory is an unpublished English translation of the canonical Romanian S
 ## Next batches
 
 Translate the remaining Romanian fragments in canonical order, preserving examples, code, tables, citations, figures and technical meaning. Track each in manifest.json. English site and PDF generation must fail closed if a required translation is absent or stale; no silent Romanian fallback on English pages. English is intended as the default website root, with Romanian under /ro/ and an accessible equivalent-page language selector.
+
+## Translation validation commands
+
+```sh
+python tools/bilingual.py --repo . status
+python tools/bilingual.py --repo . check
+python tools/bilingual.py --repo . assemble --output monograph-en.md
+python -m unittest discover -s tests -p 'test_bilingual.py' -v
+```
+
+The status command permits missing entries during translation but rejects stale or inconsistent registered files. Check and assemble require complete coverage and reviewed status; `--allow-draft` permits complete local draft previews only. Assembly writes under `.studio-local` and never changes the Romanian master. The six fixture tests cover partial/draft handling, missing and unknown IDs, stale source, altered translation and citation loss, output path escape and source conflict. These tests were run locally with all six passing against the exact committed script and test bytes, verified by SHA-256. No full production build or CI is claimed for this draft branch.

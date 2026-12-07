@@ -141,7 +141,7 @@ def link_citations(text, prefix):
         return f"[{sid}]({prefix}#{sid.lower()})"
 
     def rep(m):
-        ids = re.findall(r"S\d\d", m.group(1))
+        ids = re.findall(r"S[0-9]{2,}", m.group(1))
         return "[" + ", ".join(f"[{i}]({prefix}#{i.lower()})" for i in ids) + "]"
 
     out = []
@@ -149,20 +149,20 @@ def link_citations(text, prefix):
         if ln.startswith("**[S"):
             out.append(ln)
             continue
-        ln = re.sub(r"\[(S\d\d(?:, S\d\d)*)\](?!\()", lambda m: _cite(m, prefix), ln)
+        ln = re.sub(r"\[(S[0-9]{2,}(?:, S[0-9]{2,})*)\](?!\()", lambda m: _cite(m, prefix), ln)
         out.append(ln)
     return "\n".join(out)
 
 
 def _cite(m, prefix):
-    ids = re.findall(r"S\d\d", m.group(1))
+    ids = re.findall(r"S[0-9]{2,}", m.group(1))
     return ", ".join(f"[{i}]({prefix}#{i.lower()})" for i in ids) if len(ids) > 1 else f"[{ids[0]}]({prefix}#{ids[0].lower()})"
 
 
 def add_bib_anchors(text):
     out = []
     for ln in text.split("\n"):
-        m = re.match(r"^\*\*\[(S\d\d)\]", ln)
+        m = re.match(r"^\*\*\[(S[0-9]{2,})\]", ln)
         if m:
             out.append(f'<a id="{m.group(1).lower()}"></a>')
             out.append("")
@@ -397,12 +397,12 @@ def publish_download_pdf(repo, generated_pdf):
 
 
 def _norm_section(t):
-    t = re.sub(r"\[(S\d\d)\]\([^)]*\)", r"[\1]", t)
+    t = re.sub(r"\[(S[0-9]{2,})\]\([^)]*\)", r"[\1]", t)
     t = re.sub(r"!\[([^\]]*)\]\([^)]*/([^/)]+)\)", r"![\1](\2)", t)
     # Merge entire citation runs, including groups of four or more sources.
-    t = re.sub(r"\[S\d\d(?:, S\d\d)*\](?:, \[S\d\d(?:, S\d\d)*\])+",
+    t = re.sub(r"\[S[0-9]{2,}(?:, S[0-9]{2,})*\](?:, \[S[0-9]{2,}(?:, S[0-9]{2,})*\])+",
                lambda m: m.group(0).replace("], [", ", "), t)
-    t = re.sub(r'<a id="s\d\d"></a>', "", t)
+    t = re.sub(r'<a id="s[0-9]{2,}"></a>', "", t)
     t = re.sub(r"<(https?://[^>]+)>", r"\1", t)
     return re.sub(r"\s+", " ", t).strip()
 

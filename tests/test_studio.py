@@ -36,6 +36,49 @@ class StudioTests(unittest.TestCase):
         self.assertEqual(build_tool._norm_section("[S01], text [S02]"),
                          "[S01], text [S02]")
 
+    def test_source_ids_cross_digit_boundaries(self):
+        ids = ("S01", "S99", "S100", "S101", "S1000")
+        source = "Evidence [" + ", ".join(ids) + "]."
+        for prefix in ("../anexe/bibliografie.md", ""):
+            linked = build_tool.link_citations(source, prefix)
+            for sid in ids:
+                self.assertIn(f"[{sid}]({prefix}#{sid.lower()})", linked)
+            self.assertEqual(build_tool._norm_section(linked), source)
+            self.assertEqual(build_tool.link_citations(linked, prefix), linked)
+        for sid in ids:
+            entry = f"**[{sid}] Author.** Title."
+            anchored = build_tool.add_bib_anchors(entry)
+            self.assertIn(f'<a id="{sid.lower()}"></a>', anchored)
+            self.assertEqual(build_tool._norm_section(anchored), entry)
+        self.assertNotEqual(build_tool._norm_section("[S100]"),
+                            build_tool._norm_section("[S10]"))
+
+    def test_lint_checks_full_source_identifiers(self):
+        spec = importlib.util.spec_from_file_location("lint_tool", ROOT / "tools/lint.py")
+        lint_tool = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(lint_tool)
+        ids = [f"S{n:02d}" for n in range(1, 102)]
+        bibliography = "\n".join(f"**[{sid}] Author.** Title." for sid in ids)
+        citation = "[" + ", ".join(ids) + "]"
+
+        def check(entries, claim):
+            errors = []
+            actual, cited = lint_tool.check_citations(entries, [(1, claim)], 2, errors.append)
+            return errors, actual, cited
+
+        errors, actual, cited = check(bibliography, citation)
+        self.assertEqual(errors, [])
+        self.assertEqual(actual, ids)
+        self.assertEqual(cited, set(ids))
+        errors, _, _ = check(bibliography, citation + " [S1000]")
+        self.assertTrue(any("citare S1000 fara" in error for error in errors))
+        errors, _, _ = check(bibliography.replace("**[S100]", "**[S0100]"), citation)
+        self.assertTrue(any("Bibliografia nu este continua" in error for error in errors))
+        errors, _, _ = check(bibliography, citation.replace(", S100,", ","))
+        self.assertTrue(any("necitate" in error and "S100" in error for error in errors))
+        errors, _, _ = check(bibliography + "\n**[S101] Duplicate.**", citation)
+        self.assertTrue(any("Bibliografia nu este continua" in error for error in errors))
+
     def test_split_preserves_crlf_and_heading_inside_fence(self):
         raw = (b'---\r\nedition: "1.2.4"\r\n---\r\n'
                b'# Monografie\r\n'

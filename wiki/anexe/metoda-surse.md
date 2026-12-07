@@ -17,11 +17,11 @@ O varianta aplicata la securitate porneste de la un buletin oficial, trece print
 
 - **Titlu:** De la conversatia cu AI la sisteme agentice verificabile.
 - **Autor:** chrsdme.
-- **Editia curenta:** 1.2.15, 7 decembrie 2026 (editia precedenta: 1.2.14).
+- **Editia curenta:** 1.3.1, 7 decembrie 2026 (editia precedenta: 1.3.0).
 - **Licenta:** MIT. Reutilizarea trebuie sa respecte conditiile licentei din depozit.
 - **Versiunea web:** https://chrsdme.github.io/Monografie_AI/
 - **Sursa editabila:** https://github.com/chrsdme/Monografie_AI
-- **Citare recomandata:** chrsdme (2026), *De la conversatia cu AI la sisteme agentice verificabile*, editia 1.2.15, 7 decembrie 2026, https://chrsdme.github.io/Monografie_AI/.
+- **Citare recomandata:** chrsdme (2026), *De la conversatia cu AI la sisteme agentice verificabile*, editia 1.3.1, 7 decembrie 2026, https://chrsdme.github.io/Monografie_AI/.
 
 Fisierul Markdown este sursa unica. Pagina web si PDF-ul se genereaza din aceeasi revizie, ca sa afiseze aceeasi editie si aceeasi data.
 
@@ -193,5 +193,21 @@ Aceasta sectiune descrie modificarile introduse dupa editia 1.1. E.2 pastreaza s
 
 - **Origine:** commitul `c0198182da78`; mesaj: feat(i18n): complete English manuscript draft and bilingual validation.
 - Continutul monografiei: modificari ale sursei Markdown canonice.
+- Publicare si verificari: modificari ale instrumentelor si pipeline-ului.
+- **Nota:** aceasta lista este generata din fisierele modificate; detaliile editoriale se verifica in diff-ul commitului indicat.
+
+
+## E.20. Modificari de la editia 1.2.15 la 1.3.0
+
+- **Origine:** commitul `b8dc2de8974d`; mesaj: test(i18n): verify bilingual metadata, mobile/desktop navigation and immutable English PDF archives.
+- Continutul monografiei: modificari ale sursei Markdown canonice.
+- Documentatia web: pagini sau legaturi actualizate.
+- Publicare si verificari: modificari ale instrumentelor si pipeline-ului.
+- **Nota:** aceasta lista este generata din fisierele modificate; detaliile editoriale se verifica in diff-ul commitului indicat.
+
+
+## E.21. Modificari de la editia 1.3.0 la 1.3.1
+
+- **Origine:** commitul `3f1f41fdb28b`; mesaj: Fix first bilingual publication preflight.
 - Publicare si verificari: modificari ale instrumentelor si pipeline-ului.
 - **Nota:** aceasta lista este generata din fisierele modificate; detaliile editoriale se verifica in diff-ul commitului indicat.

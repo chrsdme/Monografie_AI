@@ -2,9 +2,9 @@
 title: "De la conversatia cu AI la sisteme agentice verificabile"
 subtitle: "O introducere graduala in modele, context, instrumente, memorie, harness, agenti, orchestrare si evaluare"
 author: "chrsdme"
-edition: "1.3.0"
-previous_edition: "1.2.15"
-changelog_anchor: "e20-modificari-de-la-editia-1215-la-130"
+edition: "1.3.1"
+previous_edition: "1.3.0"
+changelog_anchor: "e21-modificari-de-la-editia-130-la-131"
 date: "7 decembrie 2026"
 lang: ro
 license: "MIT"
@@ -16,7 +16,7 @@ source: "https://github.com/chrsdme/Monografie_AI"
 
 **O introducere graduala in modele, context, instrumente, memorie, harness, agenti, orchestrare si evaluare**
 
-*Editia 1.3.0 | 7 decembrie 2026 | Autor: chrsdme | Licenta: MIT*
+*Editia 1.3.1 | 7 decembrie 2026 | Autor: chrsdme | Licenta: MIT*
 
 *Versiunea web: https://chrsdme.github.io/Monografie_AI/ | Sursa: https://github.com/chrsdme/Monografie_AI*
 
@@ -40,7 +40,7 @@ Poti sari la un capitol, dar ordinea e gandita pentru invatare. Nu are rost sa t
 
 **Conventii.** Cand spunem *model*, ne referim la componenta care produce predictii sau genereaza continut. *Aplicatia* este produsul care il pune la dispozitie. *Agentul* este o configuratie executabila care urmareste un obiectiv prin actiuni si feedback. Un *sistem agentic* include si infrastructura din jurul agentului. Figurile sunt numerotate in ordinea in care apar (Figura 1 pana la Figura 8), iar fiecare are o legenda sub ea.
 
-**Ce este nou fata de editia 1.2.15.** Modificarile sunt descrise in Anexa E.20; vezi istoricul E.20 pentru provenienta commitului si domeniile afectate.
+**Ce este nou fata de editia 1.3.0.** Modificarile sunt descrise in Anexa E.21; vezi istoricul E.21 pentru provenienta commitului si domeniile afectate.
 
 
 ## Cuprins
@@ -2579,11 +2579,11 @@ O varianta aplicata la securitate porneste de la un buletin oficial, trece print
 
 - **Titlu:** De la conversatia cu AI la sisteme agentice verificabile.
 - **Autor:** chrsdme.
-- **Editia curenta:** 1.3.0, 7 decembrie 2026 (editia precedenta: 1.2.15).
+- **Editia curenta:** 1.3.1, 7 decembrie 2026 (editia precedenta: 1.3.0).
 - **Licenta:** MIT. Reutilizarea trebuie sa respecte conditiile licentei din depozit.
 - **Versiunea web:** https://chrsdme.github.io/Monografie_AI/
 - **Sursa editabila:** https://github.com/chrsdme/Monografie_AI
-- **Citare recomandata:** chrsdme (2026), *De la conversatia cu AI la sisteme agentice verificabile*, editia 1.3.0, 7 decembrie 2026, https://chrsdme.github.io/Monografie_AI/.
+- **Citare recomandata:** chrsdme (2026), *De la conversatia cu AI la sisteme agentice verificabile*, editia 1.3.1, 7 decembrie 2026, https://chrsdme.github.io/Monografie_AI/.
 
 Fisierul Markdown este sursa unica. Pagina web si PDF-ul se genereaza din aceeasi revizie, ca sa afiseze aceeasi editie si aceeasi data.
 
@@ -2764,6 +2764,13 @@ Aceasta sectiune descrie modificarile introduse dupa editia 1.1. E.2 pastreaza s
 - **Origine:** commitul `b8dc2de8974d`; mesaj: test(i18n): verify bilingual metadata, mobile/desktop navigation and immutable English PDF archives.
 - Continutul monografiei: modificari ale sursei Markdown canonice.
 - Documentatia web: pagini sau legaturi actualizate.
+- Publicare si verificari: modificari ale instrumentelor si pipeline-ului.
+- **Nota:** aceasta lista este generata din fisierele modificate; detaliile editoriale se verifica in diff-ul commitului indicat.
+
+
+## E.21. Modificari de la editia 1.3.0 la 1.3.1
+
+- **Origine:** commitul `3f1f41fdb28b`; mesaj: Fix first bilingual publication preflight.
 - Publicare si verificari: modificari ale instrumentelor si pipeline-ului.
 - **Nota:** aceasta lista este generata din fisierele modificate; detaliile editoriale se verifica in diff-ul commitului indicat.
 
@@ -3012,4 +3019,4 @@ Pe langa materialele documentate si citate mai sus, in aceasta lucrare intra si 
 
 ---
 
-*Sfarsitul editiei 1.3.0. Acest fisier Markdown este sursa editabila a lucrarii; versiunea web si PDF-ul se regenereaza din aceeasi revizie.*
+*Sfarsitul editiei 1.3.1. Acest fisier Markdown este sursa editabila a lucrarii; versiunea web si PDF-ul se regenereaza din aceeasi revizie.*

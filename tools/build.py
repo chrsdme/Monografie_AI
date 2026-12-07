@@ -538,11 +538,30 @@ nav#TOC a .pg { flex: none; font-variant-numeric: tabular-nums; }
 """
 
 
+def outline_key(text):
+    """Ignore rendering whitespace, discretionary hyphenation and invisible marks."""
+    text = html.unescape(re.sub(r"<[^>]+>", "", text)).casefold()
+    return re.sub(r"[\s\u00ad\u200b\u200c\u200d\ufeff-]+", "", text)
+
+
+def match_outline_key(key, keys):
+    if key in keys:
+        return key
+    # Chromium may truncate the last line of a wrapped heading. Only a
+    # substantial, unambiguous prefix can identify the same heading.
+    candidates = [k for k in keys if min(len(k), len(key)) >= 24
+                  and (k.startswith(key) or key.startswith(k))]
+    return candidates[0] if len(candidates) == 1 else None
+
+
 def build_pdf(repo, md_path, out_pdf):
     from playwright.sync_api import sync_playwright
 
     text, fm, body = read_master(md_path)
-    body = re.sub(r"## Cuprins\n+<!-- TOC:START -->.*?<!-- TOC:END -->\n?", "", body, flags=re.S)
+    body = re.sub(r"## (?:Cuprins|Table of contents)\n+<!-- TOC:START -->.*?<!-- TOC:END -->\n?", "", body, flags=re.S)
+    lang = fm.get("lang", "ro")
+    english = lang == "en"
+    labels = ("Author", "Edition", "Licence", "Web edition", "Source") if english else ("Autor", "Editia", "Licenta", "Versiunea web", "Sursa")
     # scoate blocul de coperta (titlul, subtitlul si liniile italice de editie)
     lines = body.split("\n")
     out = []
@@ -551,7 +570,7 @@ def build_pdf(repo, md_path, out_pdf):
         if not skipped_h1 and ln.startswith("# ") and not ln.startswith("# Partea"):
             skipped_h1 = True
             continue
-        if ln.startswith("**O introducere graduala") or ln.startswith("*Editia ") or ln.startswith("*Versiunea web:"):
+        if ln.startswith(("**O introducere graduala", "*Editia ", "*Versiunea web:", "**A progressive introduction", "*Edition ", "*Web edition:")):
             continue
         out.append(ln)
     body = "\n".join(out)
@@ -561,22 +580,28 @@ def build_pdf(repo, md_path, out_pdf):
     tmp = pathlib.Path(tempfile.mkdtemp(prefix="monografie_pdf_"))
     md_tmp = tmp / "corp.md"
     md_tmp.write_text(body, encoding="utf-8")
-    (tmp / "print.css").write_text(PDF_CSS, encoding="utf-8")
+    css = PDF_CSS
+    if english:
+        css = css.replace("content: 'Cuprins'", "content: 'Table of contents'")
+        css += "\nh1, h2, h3, h4, nav#TOC { hyphens: none; }\n"
+    (tmp / "print.css").write_text(css, encoding="utf-8")
+    draft_notice = '<p><b>Unpublished translation preview</b></p>' if fm.get("preview") == "true" else ""
     cover = f"""<div class="cover"><div class="band"></div>
+{draft_notice}
 <h1 class="cover-title" style="break-before:avoid">{html.escape(fm.get('title', ''))}</h1>
 <div class="sub">{html.escape(fm.get('subtitle', ''))}</div>
-<div class="meta"><b>Autor:</b> {html.escape(fm.get('author', ''))}<br>
-<b>Editia:</b> {html.escape(fm.get('edition', ''))}, {html.escape(fm.get('date', ''))}<br>
-<b>Licenta:</b> {html.escape(fm.get('license', ''))}<br>
-<b>Versiunea web:</b> {html.escape(fm.get('wiki', ''))}<br>
-<b>Sursa:</b> {html.escape(fm.get('source', ''))}</div></div>"""
+<div class="meta"><b>{labels[0]}:</b> {html.escape(fm.get('author', ''))}<br>
+<b>{labels[1]}:</b> {html.escape(fm.get('edition', ''))}, {html.escape(fm.get('date', ''))}<br>
+<b>{labels[2]}:</b> {html.escape(fm.get('license', ''))}<br>
+<b>{labels[3]}:</b> {html.escape(fm.get('wiki', ''))}<br>
+<b>{labels[4]}:</b> {html.escape(fm.get('source', ''))}</div></div>"""
     (tmp / "cover.html").write_text(cover, encoding="utf-8")
     html_out = tmp / "carte.html"
     cmd = [
         "pandoc", str(md_tmp), "-f", "markdown-implicit_figures-smart+pipe_tables+raw_html+fenced_code_blocks",
         "-t", "html5", "-s", "--toc", "--toc-depth=2", "--embed-resources",
         f"--resource-path={repo}", "--css", str(tmp / "print.css"), "-B", str(tmp / "cover.html"),
-        "--metadata", f"pagetitle={fm.get('title', '')}", "--metadata", "lang=ro",
+        "--metadata", f"pagetitle={fm.get('title', '')}", "--metadata", f"lang={lang}",
         "--metadata", f"author-meta={fm.get('author', '')}", "-o", str(html_out),
     ]
     subprocess.run(cmd, check=True)
@@ -613,7 +638,7 @@ def build_pdf(repo, md_path, out_pdf):
             footer = ('<div style="font-size:8pt;width:100%;text-align:center;color:#42536d;font-family:Inter,sans-serif">'
                       '<span class="pageNumber"></span> / <span class="totalPages"></span></div>')
             header = ('<div style="font-size:7.5pt;width:100%;padding:0 18mm;color:#8a97a8;font-family:Inter,sans-serif">'
-                      f'{html.escape(fm.get("title", ""))} | editia {html.escape(fm.get("edition", ""))}</div>')
+                      f'{html.escape(fm.get("title", ""))} | {"edition" if english else "editia"} {html.escape(fm.get("edition", ""))}</div>')
             kw = dict(path=str(target), format="A4", print_background=True, display_header_footer=True,
                       header_template=header, footer_template=footer, prefer_css_page_size=True,
                       margin={"top": "22mm", "bottom": "22mm", "left": "18mm", "right": "18mm"})
@@ -643,7 +668,7 @@ def build_pdf(repo, md_path, out_pdf):
         outlines = {}
 
         def key_for(s):
-            return re.sub(r"\s+", "", norm(s))
+            return outline_key(s)
 
         def walk(items):
             for item in items:
@@ -659,31 +684,36 @@ def build_pdf(repo, md_path, out_pdf):
         pages = {}
         for hid, label in entries:
             key = key_for(label)
-            idx = used.get(key, 0)
-            candidates = outlines.get(key, [])
+            matched = match_outline_key(key, outlines)
+            if matched is None:
+                print(f"PDF outline unresolved: {label!r}; candidates: "
+                      f"{[k for k in outlines if k[:12] == key[:12]]}")
+                continue
+            idx = used.get(matched, 0)
+            candidates = outlines[matched]
             if idx < len(candidates):
                 pages[hid] = str(candidates[idx])
-                used[key] = idx + 1
+                used[matched] = idx + 1
         return pages, len(reader.pages)
 
     pages, total = find_pages(first)
     missing = [l for h, l in entries if h not in pages]
     render(decorate(pages), out_pdf)
-    fix_outline(out_pdf, page)
+    fix_outline(out_pdf, page, fm.get("title", ""), fm.get("author", ""))
     # verificare: aceleasi pagini dupa a doua trecere
     pages2, total2 = find_pages(out_pdf)
     stable = pages2 == pages
     return {"pagini": total2, "intrari_cuprins": len(entries), "fara_pagina": missing, "numere_stabile": stable}
 
 
-def fix_outline(pdf_path, page_html):
+def fix_outline(pdf_path, page_html, title="De la conversatia cu AI la sisteme agentice verificabile", author="chrsdme"):
     """Chromium pierde spatiile la randurile frante in marcaje; refacem titlurile din HTML."""
     from pypdf import PdfReader, PdfWriter
     heads = re.findall(r"<h[1-3][^>]*>(.*?)</h[1-3]>", page_html, flags=re.S)
     table = {}
     for h in heads:
         t = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", h))).strip()
-        table[re.sub(r"\s+", "", t)] = t
+        table[outline_key(t)] = t
     r = PdfReader(str(pdf_path))
     w = PdfWriter(clone_from=r)
 
@@ -693,18 +723,13 @@ def fix_outline(pdf_path, page_html):
             if isinstance(it, list):
                 walk(it, last)
             else:
-                key = re.sub(r"\s+", "", it.title)
-                title = table.get(key, it.title)
-                if key not in table:
-                    for k, v in table.items():
-                        if k.startswith(key):
-                            title = v
-                            break
-                last = w.add_outline_item(title, r.get_destination_page_number(it), parent=parent)
+                key = match_outline_key(outline_key(it.title), table)
+                outline_title = table[key] if key is not None else it.title
+                last = w.add_outline_item(outline_title, r.get_destination_page_number(it), parent=parent)
 
     w._root_object.pop("/Outlines", None)
     walk(r.outline, None)
-    w.add_metadata({"/Title": "De la conversatia cu AI la sisteme agentice verificabile", "/Author": "chrsdme"})
+    w.add_metadata({"/Title": title, "/Author": author})
     with open(pdf_path, "wb") as f:
         w.write(f)
 

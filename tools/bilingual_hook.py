@@ -1,0 +1,58 @@
+"""MkDocs preview hook: same-page language controls and locale metadata."""
+import html
+import posixpath
+import re
+from urllib.parse import urlencode
+
+ROOT = "https://chrsdme.github.io/Monografie_AI/"
+FORM = "https://tally.so/r/rDyV1M"
+FLAGS = {
+    "en": '<svg viewBox="0 0 60 30" width="22" height="11" aria-hidden="true"><path fill="#012169" d="M0 0h60v30H0z"/><path stroke="#fff" stroke-width="6" d="m0 0 60 30M60 0 0 30"/><path stroke="#C8102E" stroke-width="2" d="m0 0 60 30M60 0 0 30"/><path stroke="#fff" stroke-width="10" d="M30 0v30M0 15h60"/><path stroke="#C8102E" stroke-width="6" d="M30 0v30M0 15h60"/></svg>',
+    "ro": '<svg viewBox="0 0 30 20" width="18" height="12" aria-hidden="true"><path fill="#002B7F" d="M0 0h10v20H0z"/><path fill="#FCD116" d="M10 0h10v20H10z"/><path fill="#CE1126" d="M20 0h10v20H20z"/></svg>',
+}
+
+
+def on_page_markdown(markdown, page, config, files):
+    lang = config["extra"]["preview_locale"]
+    if page.file.src_uri == "contribuie.md":
+        return markdown
+    url = config["site_url"] + page.url
+    link = FORM + "?" + urlencode({"page": url})
+    message = ("**Have a suggestion for this page?** [Send a correction or proposal]"
+               if lang == "en" else "**Ai o sugestie pentru aceasta pagina?** [Trimite o corectura sau o propunere]")
+    suffix = ("No GitHub account is required. Suggestions are reviewed before publication."
+              if lang == "en" else "Nu este necesar un cont GitHub. Sugestiile sunt verificate inainte de publicare.")
+    return markdown.rstrip() + "\n\n---\n\n" + message + f"({link})" + '{: target="_blank" rel="noopener noreferrer" }' + "\n\n" + suffix + "\n"
+
+
+def on_post_page(output, page, config):
+    lang = config["extra"]["preview_locale"]
+    route = page.url.lstrip("/")
+    current = ("ro/" if lang == "ro" else "") + route
+    links = []
+    for code, label in (("en", "English"), ("ro", "Romana")):
+        target = ("ro/" if code == "ro" else "") + route
+        href = posixpath.relpath(target or ".", current or ".") + "/"
+        active = ' aria-current="page"' if code == lang else ""
+        links.append(f'<a class="locale-link" href="{html.escape(href)}" hreflang="{code}" lang="{code}" aria-label="{label}"{active}>{FLAGS[code]}<span>{code.upper()}</span></a>')
+    selector = '<div class="locale-switch" role="group" aria-label="Language / Limba">' + "".join(links) + "</div>"
+    pattern = r'(<nav\b[^>]*class="[^"]*\bmd-header__inner\b[^"]*"[^>]*>.*?)(</nav>)'
+    output, count = re.subn(pattern, lambda m: m[1] + selector + m[2], output, count=1, flags=re.S)
+    if count != 1:
+        raise ValueError("Material header not found")
+    head = (
+        '<meta name="robots" content="noindex, nofollow">'
+        + "".join(f'<link rel="alternate" hreflang="{code}" href="{html.escape(ROOT + prefix + route)}">'
+                   for code, prefix in (("en", ""), ("ro", "ro/"), ("x-default", "")))
+        + '<style>.locale-switch{display:flex;align-items:center;gap:.2rem;flex-shrink:0;margin-left:.3rem}'
+          '.locale-link{display:flex;align-items:center;gap:.2rem;padding:.25rem;color:inherit;font-size:.65rem}'
+          '.locale-link[aria-current=page]{outline:1px solid currentColor;border-radius:.2rem}'
+          '.locale-link:focus-visible{outline:2px solid currentColor}'
+          '@media(max-width:35rem){.locale-link{padding:.15rem;gap:.12rem}.locale-link svg{width:15px}.locale-switch{margin-left:0}}</style>'
+    )
+    banner = ("Unpublished translation preview" if lang == "en" else "Previzualizare bilingva nepublicata")
+    script = '<script>document.addEventListener("click",function(e){const a=e.target.closest(".locale-link");if(a&&location.hash)a.hash=location.hash;});</script>'
+    # Prominent label on the preview, without changing production templates.
+    notice = f'<div role="note" style="padding:.2rem;text-align:center;font-size:.65rem;background:#f1c97c;color:#162339">{banner}</div>'
+    output = re.sub(r'(<header\b[^>]*>)', lambda m: m[1] + notice, output, count=1)
+    return output.replace("</head>", head + "</head>", 1).replace("</body>", script + "</body>", 1)

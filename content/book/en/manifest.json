@@ -1498,6 +1498,12 @@
       "translation_sha256": "db04e205e53d757ede8db05e4a3e40c4f7df33b816dd1acd6129393ea5441c42",
       "status": "draft",
       "path": "fragments/BOOK-0209.md"
+    },
+    "BOOK-0241": {
+      "source_sha256": "3b9eaf7c0cd12aaa830b0936cc56aa3202afcb7ecddd1571f7a04e8632320a95",
+      "translation_sha256": "85bd00d6d8a1a5ec2b933b70701f0f233c3102fc6d5843939ae0577110995e70",
+      "status": "draft",
+      "path": "fragments/BOOK-0241.md"
     }
   }
 }

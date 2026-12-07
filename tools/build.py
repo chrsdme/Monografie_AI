@@ -538,6 +538,22 @@ nav#TOC a .pg { flex: none; font-variant-numeric: tabular-nums; }
 """
 
 
+def outline_key(text):
+    """Ignore rendering whitespace, discretionary hyphenation and invisible marks."""
+    text = html.unescape(re.sub(r"<[^>]+>", "", text)).casefold()
+    return re.sub(r"[\s\u00ad\u200b\u200c\u200d\ufeff-]+", "", text)
+
+
+def match_outline_key(key, keys):
+    if key in keys:
+        return key
+    # Chromium may truncate the last line of a wrapped heading. Only a
+    # substantial, unambiguous prefix can identify the same heading.
+    candidates = [k for k in keys if min(len(k), len(key)) >= 24
+                  and (k.startswith(key) or key.startswith(k))]
+    return candidates[0] if len(candidates) == 1 else None
+
+
 def build_pdf(repo, md_path, out_pdf):
     from playwright.sync_api import sync_playwright
 
@@ -564,8 +580,14 @@ def build_pdf(repo, md_path, out_pdf):
     tmp = pathlib.Path(tempfile.mkdtemp(prefix="monografie_pdf_"))
     md_tmp = tmp / "corp.md"
     md_tmp.write_text(body, encoding="utf-8")
-    (tmp / "print.css").write_text(PDF_CSS, encoding="utf-8")
+    css = PDF_CSS
+    if english:
+        css = css.replace("content: 'Cuprins'", "content: 'Table of contents'")
+        css += "\nh1, h2, h3, h4, nav#TOC { hyphens: none; }\n"
+    (tmp / "print.css").write_text(css, encoding="utf-8")
+    draft_notice = '<p><b>Unpublished translation preview</b></p>' if fm.get("preview") == "true" else ""
     cover = f"""<div class="cover"><div class="band"></div>
+{draft_notice}
 <h1 class="cover-title" style="break-before:avoid">{html.escape(fm.get('title', ''))}</h1>
 <div class="sub">{html.escape(fm.get('subtitle', ''))}</div>
 <div class="meta"><b>{labels[0]}:</b> {html.escape(fm.get('author', ''))}<br>
@@ -646,7 +668,7 @@ def build_pdf(repo, md_path, out_pdf):
         outlines = {}
 
         def key_for(s):
-            return re.sub(r"\s+", "", norm(s))
+            return outline_key(s)
 
         def walk(items):
             for item in items:
@@ -662,11 +684,16 @@ def build_pdf(repo, md_path, out_pdf):
         pages = {}
         for hid, label in entries:
             key = key_for(label)
-            idx = used.get(key, 0)
-            candidates = outlines.get(key, [])
+            matched = match_outline_key(key, outlines)
+            if matched is None:
+                print(f"PDF outline unresolved: {label!r}; candidates: "
+                      f"{[k for k in outlines if k[:12] == key[:12]]}")
+                continue
+            idx = used.get(matched, 0)
+            candidates = outlines[matched]
             if idx < len(candidates):
                 pages[hid] = str(candidates[idx])
-                used[key] = idx + 1
+                used[matched] = idx + 1
         return pages, len(reader.pages)
 
     pages, total = find_pages(first)
@@ -686,7 +713,7 @@ def fix_outline(pdf_path, page_html, title="De la conversatia cu AI la sisteme a
     table = {}
     for h in heads:
         t = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", h))).strip()
-        table[re.sub(r"\s+", "", t)] = t
+        table[outline_key(t)] = t
     r = PdfReader(str(pdf_path))
     w = PdfWriter(clone_from=r)
 
@@ -696,14 +723,9 @@ def fix_outline(pdf_path, page_html, title="De la conversatia cu AI la sisteme a
             if isinstance(it, list):
                 walk(it, last)
             else:
-                key = re.sub(r"\s+", "", it.title)
-                title = table.get(key, it.title)
-                if key not in table:
-                    for k, v in table.items():
-                        if k.startswith(key):
-                            title = v
-                            break
-                last = w.add_outline_item(title, r.get_destination_page_number(it), parent=parent)
+                key = match_outline_key(outline_key(it.title), table)
+                outline_title = table[key] if key is not None else it.title
+                last = w.add_outline_item(outline_title, r.get_destination_page_number(it), parent=parent)
 
     w._root_object.pop("/Outlines", None)
     walk(r.outline, None)

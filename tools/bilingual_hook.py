@@ -52,4 +52,7 @@ def on_post_page(output, page, config):
     )
     banner = ("Unpublished translation preview" if lang == "en" else "Previzualizare bilingva nepublicata")
     script = '<script>document.addEventListener("click",function(e){const a=e.target.closest(".locale-link");if(a&&location.hash)a.hash=location.hash;});</script>'
-    return output.replace("</head>", head + "</head>", 1).replace("</body>", script + "</body>", 1).replace(selector, selector + f'<span hidden>{banner}</span>', 1)
+    # Prominent label on the preview, without changing production templates.
+    notice = f'<div role="note" style="padding:.2rem;text-align:center;font-size:.65rem;background:#f1c97c;color:#162339">{banner}</div>'
+    output = re.sub(r'(<header\b[^>]*>)', lambda m: m[1] + notice, output, count=1)
+    return output.replace("</head>", head + "</head>", 1).replace("</body>", script + "</body>", 1)

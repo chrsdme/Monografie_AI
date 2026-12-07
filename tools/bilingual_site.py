@@ -253,7 +253,7 @@ def main():
     en_md = en_stage / EN_PDF.replace(".pdf", ".md")
     # Explicit Romanian compatibility IDs make the original internal links
     # resolvable within the English PDF, without an external browser.
-    write(en_md, en_text)
+    write(en_md, en_text.replace("lang: en\n", 'lang: en\npreview: "true"\n', 1))
     for stage, md, name in ((ro_stage, ro_md, RO_PDF), (en_stage, en_md, EN_PDF)):
         pdf = stage / name
         result = build.build_pdf(stage, md, pdf)

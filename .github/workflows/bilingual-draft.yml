@@ -50,12 +50,27 @@ jobs:
           sudo apt-get install -y pandoc
           python -m pip install -r requirements.txt -r tools/requirements.txt
           python -m playwright install --with-deps chromium
+      - name: Test PDF outline matching
+        run: python -m unittest discover -s tests -p 'test_pdf_outline.py' -v
       - name: Build isolated bilingual website and PDF previews
         run: python tools/bilingual_site.py --repo .
       - name: Upload bilingual preview
+        if: success()
         uses: actions/upload-artifact@v4
         with:
           name: bilingual-site-draft
           retention-days: 7
           if-no-files-found: error
           path: .studio-local/bilingual-preview/site/
+      - name: Upload rendered diagnostic files if preview fails
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bilingual-preview-diagnostics
+          retention-days: 7
+          if-no-files-found: warn
+          path: |
+            .studio-local/bilingual-preview/en-source/*.pdf
+            .studio-local/bilingual-preview/en-source/*.md
+            .studio-local/bilingual-preview/en-source/wiki/
+            .studio-local/bilingual-preview/site/

@@ -56,6 +56,8 @@ Ia un singur model Qwen accesibil prin API. Instanta `Research-R1` intreaba ce c
 
 Cand doi dezvoltatori AI modifica aceleasi fisiere, apar conflicte. De aceea folosim spatii de lucru separate, ramuri de versiune, reguli de integrare si teste pe rezultatul combinat. Daca sase instante scriu fiecare cod corect in izolare, rezultatul integrat poate totusi sa nu mearga. Evaluarea sistemului trebuie sa includa si pasul acesta.
 
+Concurenta trebuie limitata la fiecare resursa, nu doar la numarul de agenti. Un worker poate folosi la randul sau mai multe fire de executie in biblioteca de calcul, iar mai multe procese pot multiplica numarul lor. Daca toate cererile de embedding sau reranking concureaza pentru acelasi CPU, creste riscul de suprasolicitare si cozi lungi. Masuram utilizarea, latenta si debitul inainte de a alege limite de fire, semafoare, batching sau un serviciu de inferenta separat. Un lock care serializeaza accesul intr-o implementare poate rezolva o problema locala, dar nu este o solutie universala pentru orice masina. [S80](../anexe/bibliografie.md#s80).
+
 ## 14.8. De ce 20 de agenti pot fi mai slabi decat trei clase bine gandite
 
 Fiecare transfer cere informatii, verificarea contractului si uneori o conversatie in plus. Daca creezi un agent pentru citirea fiecarui log si altul pentru fiecare comanda de test, inmultesti punctele de sincronizare. La o sarcina simpla, costul coordonarii poate depasi costul muncii. O bucla interna de implementare si testare e adesea mai ieftina decat sase transferuri intre roluri separate artificial.

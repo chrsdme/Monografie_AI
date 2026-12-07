@@ -32,6 +32,10 @@ Credentialele se stocheaza si se ofera prin mecanisme dedicate, cu durata si per
 
 Unele guardrails doar avertizeaza, altele blocheaza executia. Trebuie sa stii exact ce efect au. Daca o regula spune "cere aprobare", verifica ca unealta sa nu ruleze pana cand aprobarea nu e inregistrata in sistem.
 
+Filtrele de iesire sunt mai dificile in streaming. Daca o valoare sensibila este impartita intre doua fragmente, verificarea fiecarui fragment separat o poate rata. Putem valida iesirea inainte de publicare sau retine portiuni suficient de mari pentru regulile de detectie, cu o limita de memorie si timeout. Nici filtrarea pe randuri, nici expresiile regulate nu garanteaza identificarea tuturor secretelor; nu folosim date sensibile in context daca nu sunt necesare si autorizate. [S82](../anexe/bibliografie.md#s82).
+
+Intr-un serviciu web, browserul nu trebuie sa poata decide ce mesaje au rol de sistem ori ce rezultate de unealta sunt autentice. Aplicatia serverului reconstruieste mesajele privilegiate si valideaza rolurile, lungimile si identitatea sesiunii. Clasificatorul de intentie poate respinge cereri in afara domeniului, dar autorizarea actiunilor ramane separata. Un demo local cu un filtru de intrare si unul de iesire nu este automat pregatit pentru internet: sunt necesare autentificare, limite de consum, izolare si verificari de securitate. [S83](../anexe/bibliografie.md#s83), [S09](../anexe/bibliografie.md#s09).
+
 ## 18.6. Autonomie proportionala cu riscul
 
 Poti lasa un agent sa scrie o ciorna fara aprobare. Poti lasa executarea testelor intr-un mediu izolat. Pentru trimiterea de mesaje catre clienti, stergerea unor date sau modificarea productiei, pragurile trebuie sa fie mai stricte. Autonomia este un drept operational acordat pentru un anumit domeniu, nu o trasatura abstracta a modelului.

@@ -11,6 +11,8 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 import yaml
+import xml.etree.ElementTree as ET
+import archive_en
 from markdown.extensions.toc import slugify
 import bilingual
 import build
@@ -105,7 +107,7 @@ def local_links(text, rel, known):
     return re.sub(r"\]\((" + re.escape(ROOT_URL) + r"[^)\s]+)\)", replace, text)
 
 
-def build_english_sources(repo, en_dir, records):
+def build_english_sources(repo, en_dir, records, publish=False):
     book = repo / bilingual.BOOK
     manifest = json.loads((book / "manifest.json").read_text(encoding="utf-8"))
     pages, current = {}, None
@@ -179,7 +181,7 @@ def build_english_sources(repo, en_dir, records):
         ("Editia curenta", "Current edition"), ("EDITIA CURENTA", "CURRENT EDITION"),
         ("Editia ", "Edition "), ("Autor:", "Author:"), ("Licenta:", "Licence:"),
         ("Ce s-a schimbat fata de editia", "Changes since edition"),
-        ("Descarca PDF-ul curent", "Download draft PDF"),
+        ("Descarca PDF-ul curent", "Download current PDF" if publish else "Download draft PDF"),
         ("Arhiva editiilor PDF", "PDF edition archive"), ("Sursa pe GitHub", "Source on GitHub"),
         (RO_PDF, EN_PDF),
         (fm["changelog_anchor"], build.read_master(repo / build.DEFAULT_MD)[1]["changelog_anchor"]),
@@ -192,7 +194,7 @@ def build_english_sources(repo, en_dir, records):
     return pdf, titles
 
 
-def configure(repo, work, lang, docs, site, titles):
+def configure(repo, work, lang, docs, site, titles, publish=False):
     config = yaml.safe_load((repo / "mkdocs.yml").read_text(encoding="utf-8"))
     config.update(docs_dir=str(docs), site_dir=str(site),
         site_url=ROOT_URL + ("ro/" if lang == "ro" else ""))
@@ -201,7 +203,7 @@ def configure(repo, work, lang, docs, site, titles):
     config["theme"]["features"] = [x for x in config["theme"]["features"] if x != "navigation.instant"]
     config["plugins"] = [{"search": {"lang": lang}}]
     config["hooks"] = [str(repo / "tools/bilingual_hook.py")]
-    config["extra"] = {"preview_locale": lang}
+    config.setdefault("extra", {}).update(preview_locale=lang, publication_mode=publish)
     if lang == "en":
         config["site_name"] = "From AI conversation to verifiable agentic systems"
         config["site_description"] = "Educational documentation about AI models, context, RAG, harnesses, agents, orchestration and evaluation."
@@ -226,9 +228,14 @@ def configure(repo, work, lang, docs, site, titles):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo", type=Path, default=Path("."))
+    parser.add_argument("--publish", action="store_true", help="Build production layout, never deploy directly")
+    parser.add_argument("--archive", action="store_true", help="Persist the English PDF in the main release job")
+    parser.add_argument("--ro-pdf", type=Path, help="Use the verified archived Romanian PDF")
     args = parser.parse_args()
+    if args.archive and (not args.publish or not args.ro_pdf):
+        parser.error("--archive requires --publish and --ro-pdf")
     repo = args.repo.resolve()
-    report, records = bilingual.inspect(repo)
+    report, records = bilingual.inspect(repo, release_overlay=True)
     if report["errors"] or report["missing"]:
         raise ValueError("Translation incomplete: " + json.dumps(report))
     work = repo / ".studio-local/bilingual-preview"
@@ -249,37 +256,72 @@ def main():
     ro_md = ro_stage / build.DEFAULT_MD
     shutil.copyfile(repo / build.DEFAULT_MD, ro_md)
     build.build_wiki(ro_stage, ro_md, {})
-    en_text, titles = build_english_sources(repo, en_docs, records)
+    en_text, titles = build_english_sources(repo, en_docs, records, args.publish)
     en_md = en_stage / EN_PDF.replace(".pdf", ".md")
     # Explicit Romanian compatibility IDs make the original internal links
     # resolvable within the English PDF, without an external browser.
-    write(en_md, en_text.replace("lang: en\n", 'lang: en\npreview: "true"\n', 1))
+    notice = ("**Translation status:** structurally validated English translation; independent editorial review is pending."
+              if report["draft"] else "**Translation status:** reviewed English translation.")
+    en_text = re.sub(r"(?m)^(## Editorial note[^\n]*\n)", lambda m: m[1] + "\n" + notice + "\n", en_text, count=1)
+    en_text = en_text.replace("lang: en\n", 'lang: en\ntranslation_status: "' +
+                              ("provisional" if report["draft"] else "reviewed") + '"\n', 1)
+    write(en_md, en_text if args.publish else en_text.replace("lang: en\n", 'lang: en\npreview: "true"\n', 1))
     for stage, md, name in ((ro_stage, ro_md, RO_PDF), (en_stage, en_md, EN_PDF)):
         pdf = stage / name
-        result = build.build_pdf(stage, md, pdf)
-        if result["fara_pagina"] or not result["numere_stabile"]:
-            raise ValueError("Unstable PDF table of contents: " + str(result))
+        if stage == ro_stage and args.ro_pdf:
+            metadata = json.loads((repo / "docs/.publication.json").read_text(encoding="utf-8"))
+            data = args.ro_pdf.resolve().read_bytes()
+            if archive_en.digest(data) != metadata["pdf_sha256"] or metadata["edition"] != build.read_master(md)[1]["edition"]:
+                raise ValueError("RO archive does not match the current release")
+            pdf.write_bytes(data)
+        else:
+            result = build.build_pdf(stage, md, pdf)
+            if result["fara_pagina"] or not result["numere_stabile"]:
+                raise ValueError("Unstable PDF table of contents: " + str(result))
+        fm = build.read_master(md)[1]
+        archive_en.verify_pdf(pdf, fm["title"], fm["edition"], stage == en_stage)
+        if stage == en_stage and args.archive:
+            archive_en.archive(repo, pdf, fm["edition"], archive_en.fingerprint(md, stage / build.FIG_SRC_DIR))
+            archive_en.verify_pdf(pdf, fm["title"], fm["edition"], True)
         download = stage / "wiki/downloads"
         download.mkdir(exist_ok=True)
         shutil.copyfile(pdf, download / name)
     # Convert historical absolute RO article/chapter URLs to same-locale links.
     ro_known = {p.relative_to(ro_docs).as_posix() for p in ro_docs.rglob("*.md")}
     for p in ro_docs.rglob("*.md"):
-        write(p, local_links(p.read_text(encoding="utf-8"), p.relative_to(ro_docs).as_posix(), ro_known))
+        text = local_links(p.read_text(encoding="utf-8"), p.relative_to(ro_docs).as_posix(), ro_known)
+        if p.name == "contribuie.md":
+            text = text.replace("Monografie_AI%2Fcontribuie%2F", "Monografie_AI%2Fro%2Fcontribuie%2F")
+        write(p, text)
     # The legacy public PDF URL remains valid on the EN root.
     shutil.copyfile(ro_stage / RO_PDF, en_docs / "downloads" / RO_PDF)
     en_known = {p.relative_to(en_docs).as_posix() for p in en_docs.rglob("*.md")}
     if ro_known != en_known:
         raise ValueError(f"Page parity failed: RO-only={ro_known-en_known}; EN-only={en_known-ro_known}")
     site = work / "site"
-    configure(repo, work, "en", en_docs, site, titles)
-    configure(repo, work, "ro", ro_docs, work / "ro-site", {})
+    configure(repo, work, "en", en_docs, site, titles, args.publish)
+    configure(repo, work, "ro", ro_docs, work / "ro-site", {}, args.publish)
     shutil.move(str(work / "ro-site"), str(site / "ro"))
+    # Root sitemap indexes both locale builds. Keep /ro/sitemap.xml too.
+    ns = "http://www.sitemaps.org/schemas/sitemap/0.9"
+    root = ET.parse(site / "sitemap.xml")
+    local = ET.parse(site / "ro/sitemap.xml")
+    for url in local.getroot():
+        root.getroot().append(url)
+    ET.register_namespace("", ns)
+    root.write(site / "sitemap.xml", encoding="utf-8", xml_declaration=True)
+    # MkDocs emits a gzipped sitemap as well.
+    import gzip
+    (site / "sitemap.xml.gz").write_bytes(gzip.compress((site / "sitemap.xml").read_bytes(), mtime=0))
     pages, checked, errors = audit(site)
     if errors:
         raise ValueError("Bilingual HTML link audit: " + json.dumps(errors[:50]))
     print(f"PASS: {len(en_known)} paired Markdown pages; {pages} HTML pages; {checked} local links")
-    print("DRAFT PREVIEW ONLY: no production deployment or archival performed.")
+    from check_bilingual_site import audit_metadata, audit_browser
+    audit_metadata(site, build.read_master(ro_md)[1]["edition"])
+    audit_browser(site, work / "screenshots")
+    print("Production layout built; deployment is handled only by the Pages workflow." if args.publish
+          else "DRAFT PREVIEW ONLY: no production deployment or archival performed.")
 
 
 if __name__ == "__main__":

@@ -96,6 +96,12 @@ jobs:
           archive_args=(--repo .)
           if [ "$ARCHIVE_ONLY" = "true" ]; then archive_args+=(--reuse-existing); fi
           python tools/archive_pdf.py "${archive_args[@]}"
+      - name: Build bilingual Pages site and archive English edition
+        run: |
+          python tools/bilingual_site.py --repo . --publish --archive --ro-pdf docs/Monografie_AI_De_la_Chat_la_Sisteme_Agentice.pdf
+          rm -rf site
+          mv .studio-local/bilingual-preview/site site
+          python tools/check_site_links.py --site site
       - name: Stage verified release files as artifact
         if: steps.archive.outputs.needed == 'true' && github.event_name == 'push'
         uses: actions/upload-artifact@v4
@@ -108,6 +114,8 @@ jobs:
             Monografie_AI_De_la_Chat_la_Sisteme_Agentice.md
             docs/README.md
             docs/.publication.json
+            docs/.publication-en.json
+            docs/Monograph_AI_From_Chat_to_Agentic_Systems_EN*.pdf
             docs/Monografie_AI_De_la_Chat_la_Sisteme_Agentice*.pdf
             wiki/**/*.md
             content/book/manifest.json

@@ -586,6 +586,8 @@ def build_pdf(repo, md_path, out_pdf):
         css += "\nh1, h2, h3, h4, nav#TOC { hyphens: none; }\n"
     (tmp / "print.css").write_text(css, encoding="utf-8")
     draft_notice = '<p><b>Unpublished translation preview</b></p>' if fm.get("preview") == "true" else ""
+    if fm.get("translation_status") == "provisional":
+        draft_notice += '<p><b>English translation:</b> structurally validated; independent editorial review pending.</p>'
     cover = f"""<div class="cover"><div class="band"></div>
 {draft_notice}
 <h1 class="cover-title" style="break-before:avoid">{html.escape(fm.get('title', ''))}</h1>

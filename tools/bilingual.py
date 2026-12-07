@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import re
 import sys
+import subprocess
 
 BOOK = Path('content/book')
 MASTER = 'Monografie_AI_De_la_Chat_la_Sisteme_Agentice.md'
@@ -52,7 +53,7 @@ def structural_errors(ro, en, level):
     return problems
 
 
-def inspect(repo):
+def inspect(repo, *, release_overlay=False):
     book = repo / BOOK
     en_root = book / 'en'
     manifest = json.loads((book / 'manifest.json').read_text(encoding='utf-8'))
@@ -74,10 +75,24 @@ def inspect(repo):
     ro_bytes = b''.join(data for _, data in source.values())
     if digest(ro_bytes) != manifest['last_generated_sha256'] or ro_bytes != (repo / MASTER).read_bytes():
         raise ValueError('Romanian master and canonical fragments disagree')
+    if release_overlay:
+        import bilingual_release as projection
+        release_fields = projection.release_fields(ro_bytes.decode('utf-8'))
     errors = [f'{sid}: unknown source ID' for sid in sorted(set(records) - set(source))]
     missing, draft, reviewed, valid = [], [], [], {}
     for sid, (item, ro_data) in source.items():
         if sid not in records:
+            if release_overlay and item.get('title_at_migration') == 'Release changelog':
+                try:
+                    data = projection.generated_history(item, ro_data)
+                    problems = structural_errors(ro_data.decode(), data.decode(), item['heading_level'])
+                    if problems:
+                        raise ValueError('; '.join(problems))
+                    valid[sid] = data
+                    draft.append(sid)
+                    continue
+                except (ValueError, KeyError, IndexError) as exc:
+                    errors.append(f'{sid}: {exc}')
             missing.append(sid)
             continue
         record = records[sid]
@@ -90,10 +105,16 @@ def inspect(repo):
             continue
         data = path.read_bytes()
         problems = []
-        if digest(ro_data) != record.get('source_sha256'):
-            problems.append('Romanian source changed; retranslate or review the diff')
         if digest(data) != record.get('translation_sha256'):
             problems.append('English file changed; update registry only after review')
+        if digest(ro_data) != record.get('source_sha256'):
+            if release_overlay and not problems:
+                try:
+                    data = projection.project(repo, registry, item, ro_data, data, record, release_fields)
+                except (ValueError, KeyError, OSError, subprocess.CalledProcessError) as exc:
+                    problems.append(f'Release projection refused: {exc}')
+            else:
+                problems.append('Romanian source changed; retranslate or review the diff')
         if not data.strip():
             problems.append('empty translation')
         problems += structural_errors(ro_data.decode('utf-8'), data.decode('utf-8'), item['heading_level'])
@@ -111,10 +132,11 @@ def main(argv=None):
     parser.add_argument('--repo', type=Path, default=Path('.'))
     parser.add_argument('command', choices=('status', 'check', 'assemble'))
     parser.add_argument('--allow-draft', action='store_true', help='Permit complete draft previews, never publication')
+    parser.add_argument('--release-overlay', action='store_true', help='Project verified generated release metadata only')
     parser.add_argument('--output', type=Path, help='Preview output relative to .studio-local')
     args = parser.parse_args(argv)
     try:
-        report, valid = inspect(args.repo.resolve())
+        report, valid = inspect(args.repo.resolve(), release_overlay=args.release_overlay)
         print(json.dumps(report, indent=2))
         if report['errors']:
             return 1

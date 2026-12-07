@@ -9,6 +9,7 @@ Data: 2026-12-07. Baza: editia publicata 1.2.10. Propunere de editie: 1.3.0 (nea
 - Manuscrisul RO din aceasta ramura include 11 subsectiuni noi (2.6–2.9, 3.6–3.7, 4.7, 8.14, 17.12, 18.9, 20.7), 18 definitii si S60–S74. Prima integrare, nu audit editorial complet. Nu s-a rulat generatorul, nici testele.
 - Nu s-au reprodus experimentele Hysen Labs. Nu se copieaza cursul si nu se aplica licenta MIT a monografiei materialelor tertilor. Exemplele noi sunt proprii, marcate ilustrativ.
 - Verificari primare: Transformer (S01 existent), BPE (S62), PyTorch/autograd (S61), LoRA (S65), QLoRA (S66), MoE (S67), OSI (S68), GGUF (S69), PagedAttention (S70), FlashAttention (S71), speculative decoding (S72), evaluator LLM (S73). Inainte de release, verificati acoperirea afirmatiilor individuale si ancorele.
+- Traducerea de lucru EN a celor 11 subsectiuni si 18 definitii noi este in `hysenlabs-1.3-en-additions.md`. Verificarea prin recitire GitHub a confirmat fiecare identificator de subsectiune o singura data in RO si EN, 74 identificatori bibliografici unici in RO si blob-ul main neschimbat. Aceasta verificare nu inlocuieste testele de build, paritatea semantica si revizuirea editoriala.
 - Lipsesc inca lectura individuala integrala, reconcilierea fragmentelor Studio, traducerea integrala, Wiki EN, switcher, PDF EN, build-urile si publicarea. Main neschimbat.
 
 ## Corectii de principiu pentru etapa editoriala

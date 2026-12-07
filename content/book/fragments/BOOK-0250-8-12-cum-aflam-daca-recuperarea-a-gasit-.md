@@ -8,3 +8,5 @@ Exemplu ilustrativ: pregatim zece intrebari, fiecare cu un document de referinta
 
 Pentru o prima evaluare: salvam intrebarile, raspunsurile de referinta, documentele asteptate, versiunea colectiei si configuratia cautarii. Dupa fiecare schimbare de chunking, embedding, cautare lexicala sau reranking, repetam aceleasi teste si apoi verificam cateva cazuri noi. Astfel vedem daca schimbarea a imbunatatit recuperarea sau a mutat erorile in alta parte.
 
+Cand cautam o singura dovada pentru fiecare intrebare, hit rate@k este proportia intrebarilor cu cel putin o dovada relevanta in primele k pozitii. Daca exista mai multe dovezi relevante, Recall@k masoara proportia lor recuperata, deci cele doua metrici nu sunt in general echivalente. MRR (Mean Reciprocal Rank) masoara cat de sus apare primul rezultat relevant: calculam media valorilor 1/rang, cu zero cand nu gasim niciun rezultat relevant in intervalul evaluat. Exemplu propriu: pentru patru intrebari, primul rezultat relevant este pe pozitia 1, 2, 5 si absent din top 5. Hit rate@5 = 75%, iar MRR@5 = (1 + 1/2 + 1/5 + 0)/4 = 0,425. MRR nu masoara calitatea tuturor dovezilor recuperate. [S75, S87].
+

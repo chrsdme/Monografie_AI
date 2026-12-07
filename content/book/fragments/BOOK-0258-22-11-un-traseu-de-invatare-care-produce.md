@@ -13,3 +13,5 @@ Pentru fiecare proiect, pastreaza un README cu problema, datele folosite, limite
 
 Capacitatile care raman valabile chiar daca se schimba modelele sunt formularea problemei, programarea de baza, lucrul cu surse, verificarea rezultatelor, comunicarea si intelegerea riscului. Nu rezulta de aici ca o anumita profesie va disparea sau ca un curs garanteaza angajarea.
 
+Un proiect final trebuie sa poata fi reconstruit de altcineva. Pastram versiuni ale dependentelor, date de test autorizate, comenzi exacte, configuratii fara secrete, limite si dovezi de executie. O persoana care nu cunoaste proiectul poate incerca reproducerea folosind numai documentatia. Marcam rezultatele nereproductibile si nu confundam un prototip local cu un serviciu pregatit de productie. [S60].
+

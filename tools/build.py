@@ -542,7 +542,10 @@ def build_pdf(repo, md_path, out_pdf):
     from playwright.sync_api import sync_playwright
 
     text, fm, body = read_master(md_path)
-    body = re.sub(r"## Cuprins\n+<!-- TOC:START -->.*?<!-- TOC:END -->\n?", "", body, flags=re.S)
+    body = re.sub(r"## (?:Cuprins|Table of contents)\n+<!-- TOC:START -->.*?<!-- TOC:END -->\n?", "", body, flags=re.S)
+    lang = fm.get("lang", "ro")
+    english = lang == "en"
+    labels = ("Author", "Edition", "Licence", "Web edition", "Source") if english else ("Autor", "Editia", "Licenta", "Versiunea web", "Sursa")
     # scoate blocul de coperta (titlul, subtitlul si liniile italice de editie)
     lines = body.split("\n")
     out = []
@@ -551,7 +554,7 @@ def build_pdf(repo, md_path, out_pdf):
         if not skipped_h1 and ln.startswith("# ") and not ln.startswith("# Partea"):
             skipped_h1 = True
             continue
-        if ln.startswith("**O introducere graduala") or ln.startswith("*Editia ") or ln.startswith("*Versiunea web:"):
+        if ln.startswith(("**O introducere graduala", "*Editia ", "*Versiunea web:", "**A progressive introduction", "*Edition ", "*Web edition:")):
             continue
         out.append(ln)
     body = "\n".join(out)
@@ -565,18 +568,18 @@ def build_pdf(repo, md_path, out_pdf):
     cover = f"""<div class="cover"><div class="band"></div>
 <h1 class="cover-title" style="break-before:avoid">{html.escape(fm.get('title', ''))}</h1>
 <div class="sub">{html.escape(fm.get('subtitle', ''))}</div>
-<div class="meta"><b>Autor:</b> {html.escape(fm.get('author', ''))}<br>
-<b>Editia:</b> {html.escape(fm.get('edition', ''))}, {html.escape(fm.get('date', ''))}<br>
-<b>Licenta:</b> {html.escape(fm.get('license', ''))}<br>
-<b>Versiunea web:</b> {html.escape(fm.get('wiki', ''))}<br>
-<b>Sursa:</b> {html.escape(fm.get('source', ''))}</div></div>"""
+<div class="meta"><b>{labels[0]}:</b> {html.escape(fm.get('author', ''))}<br>
+<b>{labels[1]}:</b> {html.escape(fm.get('edition', ''))}, {html.escape(fm.get('date', ''))}<br>
+<b>{labels[2]}:</b> {html.escape(fm.get('license', ''))}<br>
+<b>{labels[3]}:</b> {html.escape(fm.get('wiki', ''))}<br>
+<b>{labels[4]}:</b> {html.escape(fm.get('source', ''))}</div></div>"""
     (tmp / "cover.html").write_text(cover, encoding="utf-8")
     html_out = tmp / "carte.html"
     cmd = [
         "pandoc", str(md_tmp), "-f", "markdown-implicit_figures-smart+pipe_tables+raw_html+fenced_code_blocks",
         "-t", "html5", "-s", "--toc", "--toc-depth=2", "--embed-resources",
         f"--resource-path={repo}", "--css", str(tmp / "print.css"), "-B", str(tmp / "cover.html"),
-        "--metadata", f"pagetitle={fm.get('title', '')}", "--metadata", "lang=ro",
+        "--metadata", f"pagetitle={fm.get('title', '')}", "--metadata", f"lang={lang}",
         "--metadata", f"author-meta={fm.get('author', '')}", "-o", str(html_out),
     ]
     subprocess.run(cmd, check=True)
@@ -613,7 +616,7 @@ def build_pdf(repo, md_path, out_pdf):
             footer = ('<div style="font-size:8pt;width:100%;text-align:center;color:#42536d;font-family:Inter,sans-serif">'
                       '<span class="pageNumber"></span> / <span class="totalPages"></span></div>')
             header = ('<div style="font-size:7.5pt;width:100%;padding:0 18mm;color:#8a97a8;font-family:Inter,sans-serif">'
-                      f'{html.escape(fm.get("title", ""))} | editia {html.escape(fm.get("edition", ""))}</div>')
+                      f'{html.escape(fm.get("title", ""))} | {"edition" if english else "editia"} {html.escape(fm.get("edition", ""))}</div>')
             kw = dict(path=str(target), format="A4", print_background=True, display_header_footer=True,
                       header_template=header, footer_template=footer, prefer_css_page_size=True,
                       margin={"top": "22mm", "bottom": "22mm", "left": "18mm", "right": "18mm"})
@@ -669,14 +672,14 @@ def build_pdf(repo, md_path, out_pdf):
     pages, total = find_pages(first)
     missing = [l for h, l in entries if h not in pages]
     render(decorate(pages), out_pdf)
-    fix_outline(out_pdf, page)
+    fix_outline(out_pdf, page, fm.get("title", ""), fm.get("author", ""))
     # verificare: aceleasi pagini dupa a doua trecere
     pages2, total2 = find_pages(out_pdf)
     stable = pages2 == pages
     return {"pagini": total2, "intrari_cuprins": len(entries), "fara_pagina": missing, "numere_stabile": stable}
 
 
-def fix_outline(pdf_path, page_html):
+def fix_outline(pdf_path, page_html, title="De la conversatia cu AI la sisteme agentice verificabile", author="chrsdme"):
     """Chromium pierde spatiile la randurile frante in marcaje; refacem titlurile din HTML."""
     from pypdf import PdfReader, PdfWriter
     heads = re.findall(r"<h[1-3][^>]*>(.*?)</h[1-3]>", page_html, flags=re.S)
@@ -704,7 +707,7 @@ def fix_outline(pdf_path, page_html):
 
     w._root_object.pop("/Outlines", None)
     walk(r.outline, None)
-    w.add_metadata({"/Title": "De la conversatia cu AI la sisteme agentice verificabile", "/Author": "chrsdme"})
+    w.add_metadata({"/Title": title, "/Author": author})
     with open(pdf_path, "wb") as f:
         w.write(f)
 

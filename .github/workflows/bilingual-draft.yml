@@ -8,6 +8,11 @@ on:
       - "Monografie_AI_De_la_Chat_la_Sisteme_Agentice.md"
       - "tools/bilingual.py"
       - "tests/test_bilingual.py"
+      - "tools/bilingual_site.py"
+      - "tools/bilingual_hook.py"
+      - "content/wiki/en/**"
+      - "Monografie_AI_figuri_en/**"
+      - "tools/build.py"
       - ".github/workflows/bilingual-draft.yml"
   workflow_dispatch:
 
@@ -17,7 +22,7 @@ permissions:
 jobs:
   manuscript:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
         with:
@@ -38,3 +43,19 @@ jobs:
           retention-days: 7
           if-no-files-found: error
           path: .studio-local/Monograph_EN.md
+
+      - name: Install preview rendering dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pandoc
+          python -m pip install -r requirements.txt -r tools/requirements.txt
+          python -m playwright install --with-deps chromium
+      - name: Build isolated bilingual website and PDF previews
+        run: python tools/bilingual_site.py --repo .
+      - name: Upload bilingual preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: bilingual-site-draft
+          retention-days: 7
+          if-no-files-found: error
+          path: .studio-local/bilingual-preview/site/

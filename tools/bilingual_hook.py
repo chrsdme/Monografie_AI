@@ -40,8 +40,9 @@ def on_post_page(output, page, config):
     output, count = re.subn(pattern, lambda m: m[1] + selector + m[2], output, count=1, flags=re.S)
     if count != 1:
         raise ValueError("Material header not found")
+    publish = config["extra"].get("publication_mode", False)
     head = (
-        '<meta name="robots" content="noindex, nofollow">'
+        ('' if publish else '<meta name="robots" content="noindex, nofollow">')
         + "".join(f'<link rel="alternate" hreflang="{code}" href="{html.escape(ROOT + prefix + route)}">'
                    for code, prefix in (("en", ""), ("ro", "ro/"), ("x-default", "")))
         + '<style>.locale-switch{display:flex;align-items:center;gap:.2rem;flex-shrink:0;margin-left:.3rem}'
@@ -50,9 +51,14 @@ def on_post_page(output, page, config):
           '.locale-link:focus-visible{outline:2px solid currentColor}'
           '@media(max-width:35rem){.locale-link{padding:.15rem;gap:.12rem}.locale-link svg{width:15px}.locale-switch{margin-left:0}}</style>'
     )
-    banner = ("Unpublished translation preview" if lang == "en" else "Previzualizare bilingva nepublicata")
+    if publish:
+        banner = ("English translation: structurally validated; independent editorial review pending."
+                  if lang == "en" else "")
+    else:
+        banner = ("Unpublished translation preview" if lang == "en" else "Previzualizare bilingva nepublicata")
     script = '<script>document.addEventListener("click",function(e){const a=e.target.closest(".locale-link");if(a&&location.hash)a.hash=location.hash;});</script>'
     # Prominent label on the preview, without changing production templates.
     notice = f'<div role="note" style="padding:.2rem;text-align:center;font-size:.65rem;background:#f1c97c;color:#162339">{banner}</div>'
-    output = re.sub(r'(<header\b[^>]*>)', lambda m: m[1] + notice, output, count=1)
+    if banner:
+        output = re.sub(r'(<header\b[^>]*>)', lambda m: m[1] + notice, output, count=1)
     return output.replace("</head>", head + "</head>", 1).replace("</body>", script + "</body>", 1)

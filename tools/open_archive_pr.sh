@@ -23,6 +23,9 @@ git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 git checkout -b "$branch"
 git add -- "${name}.md" docs/README.md docs/.publication.json \
   "docs/${name}.pdf" "docs/${name}_${version}.pdf"
+if [ -f docs/.publication-en.json ]; then
+  git add -- docs/.publication-en.json "docs/Monograph_AI_From_Chat_to_Agentic_Systems_EN.pdf" "docs/Monograph_AI_From_Chat_to_Agentic_Systems_EN_${version}.pdf"
+fi
 git add -- wiki/index.md wiki/introducere.md
 git add -- ':(glob)wiki/partea-*/*.md' ':(glob)wiki/anexe/*.md'
 if [ -f content/book/manifest.json ]; then

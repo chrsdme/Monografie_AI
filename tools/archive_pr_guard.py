@@ -203,7 +203,9 @@ def _wiki_changes_match_generated(repo, after_master, changed_paths, explain,
 def _archive_only_report(changed_paths, before_master, after_master, repo=None,
                          source_ref=None):
     """Accept only a release persistence diff whose editorial body is unchanged."""
+    en_stem = "Monograph_AI_From_Chat_to_Agentic_Systems_EN"
     allowed_exact = {f"{STEM}.md", "docs/README.md", "docs/.publication.json",
+                     "docs/.publication-en.json", f"docs/{en_stem}.pdf",
                      "wiki/index.md", f"wiki/downloads/{STEM}.pdf",
                      "wiki/introducere.md", f"docs/{STEM}.pdf"}
     allowed_prefix = ("content/book/fragments/",)
@@ -217,7 +219,7 @@ def _archive_only_report(changed_paths, before_master, after_master, repo=None,
         allowed = (path in allowed_exact or path == "content/book/manifest.json" or
                    path.startswith(allowed_prefix) or
                    (path.startswith(("wiki/partea-", "wiki/anexe/")) and path.endswith(".md")) or
-                   re.fullmatch(rf"docs/{re.escape(STEM)}_[0-9]+(?:\.[0-9]+){{1,2}}\.pdf", path))
+                   re.fullmatch(rf"docs/(?:{re.escape(STEM)}|{re.escape(en_stem)})_[0-9]+(?:\.[0-9]+){{1,2}}\.pdf", path))
         if not allowed:
             disallowed.append(path)
     report["checks"]["allowed_paths"] = {"passed": not disallowed,
@@ -264,6 +266,27 @@ def _archive_only_report(changed_paths, before_master, after_master, repo=None,
         except (OSError, json.JSONDecodeError) as exc:
             report["checks"]["metadata_and_pdf_hash"] = {"passed": False, "error": str(exc)}
             report["rejection_reasons"].append("publication metadata or archived PDF is missing/invalid")
+
+        en_paths = [p for p in changed_paths if p == "docs/.publication-en.json" or
+                    p.startswith(f"docs/{en_stem}")]
+        if en_paths:
+            try:
+                en_name = f"{en_stem}_{current_edition}.pdf"
+                expected_paths = {"docs/.publication-en.json", f"docs/{en_stem}.pdf", f"docs/{en_name}"}
+                en_meta = json.loads((root / "docs/.publication-en.json").read_text(encoding="utf-8"))
+                en_pdf = (root / "docs" / en_name).read_bytes()
+                en_ok = (set(en_paths) == expected_paths and en_meta.get("edition") == current_edition
+                         and en_meta.get("archived_pdf") == en_name and len(en_pdf) >= 50_000
+                         and en_meta.get("pdf_sha256") == hashlib.sha256(en_pdf).hexdigest()
+                         and bool(re.fullmatch(r"[0-9a-f]{64}", en_meta.get("source_sha256", "")))
+                         and (root / "docs" / (en_stem + ".pdf")).read_bytes() == en_pdf)
+                if source_ref is not None and git_show(root, source_ref, f"docs/{en_name}", missing_ok=True) is not None:
+                    en_ok = False
+            except (OSError, ValueError, RuntimeError, TypeError):
+                en_ok = False
+            report["checks"]["english_archive"] = {"passed": en_ok}
+            if not en_ok:
+                report["rejection_reasons"].append("English archive pair failed immutable provenance checks")
 
         # The two published current-PDF mirrors must retain the exact archived bytes.
         mirrors = [f"docs/{STEM}.pdf", f"wiki/downloads/{STEM}.pdf"]
@@ -442,6 +465,18 @@ def check(repo, main_ref):
     main_version = edition(git_show(repo, main_ref, f"{STEM}.md").decode("utf-8"))
     archived = git_show(repo, main_ref, path, missing_ok=True)
     decision = classify(candidate_version, main_version, archived, pdf)
+    en_meta = repo / "docs/.publication-en.json"
+    if en_meta.exists():
+        meta = json.loads(en_meta.read_text(encoding="utf-8"))
+        en_path = "docs/" + meta["archived_pdf"]
+        en_candidate = (repo / en_path).read_bytes()
+        if meta["edition"] != candidate_version or meta["pdf_sha256"] != hashlib.sha256(en_candidate).hexdigest():
+            raise ValueError("English archive metadata does not match candidate")
+        en_existing = git_show(repo, main_ref, en_path, missing_ok=True)
+        if en_existing is not None and en_existing != en_candidate:
+            return 20
+        if decision == 10 and en_existing is None:
+            return 20
     if decision == 10:
         print(f"ARCHIVE_GUARD: {candidate_version} already exists on main with identical bytes; no PR needed")
     elif decision == 20:

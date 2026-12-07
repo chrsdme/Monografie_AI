@@ -1,8 +1,8 @@
 # Audit editorial Hysen Labs si migratie EN/RO - lucru in curs
 
-Data: 2026-12-07. Baza: editia publicata 1.2.10. Propunere de editie: 1.3.0 (neaplicata). Audit in lucru; acest document nu atesta finalizarea sau publicarea editiei bilingve.
+Data: 2026-12-07. Baza initiala: editia 1.2.10. Baza curenta: editia 1.2.11, arhivata. Propunere de editie: 1.3.0 (neaplicata). Audit in lucru; acest document nu atesta finalizarea sau publicarea editiei bilingve.
 
-## Stadiu demonstrabil
+## Stadiu demonstrabil (runda initiala, istoric)
 
 - 75 URL-uri de curs (12 module si 63 lectii) si 89 intrari de lexicon, dintre care 82 unice. Total 164 intrari furnizate, 157 unice dupa deduplicare.
 - 11 pagini de prezentare cu text disponibil; modulul 09 fara continut accesibil prin browser. 4 lectii cu extrase substantiale consultate, 24 lectii deschise cu structura disponibila; 4 pagini de lexicon deschise cu text introductiv, agent-harness inaccesibil. Restul sunt inventariate, NU verificate.
@@ -80,32 +80,32 @@ Data: 2026-12-07. Baza: editia publicata 1.2.10. Propunere de editie: 1.3.0 (nea
 | [06-production/05-guardrails](https://hysenlabs.com/course/06-production/05-guardrails) | Extrase consultate, runda 2; vezi raportul dedicat | 16–21 |
 | [06-production/06-project-repobot-v4](https://hysenlabs.com/course/06-production/06-project-repobot-v4) | Extrase consultate, runda 2; vezi raportul dedicat | 16–21 |
 | [07-ai-coding](https://hysenlabs.com/course/07-ai-coding) | Prezentare consultata | 3,15,21,22 |
-| [07-ai-coding/01-tool-forms](https://hysenlabs.com/course/07-ai-coding/01-tool-forms) | Inventariat, necitit individual | 3,15,21,22 |
-| [07-ai-coding/02-context-rules](https://hysenlabs.com/course/07-ai-coding/02-context-rules) | Inventariat, necitit individual | 3,15,21,22 |
-| [07-ai-coding/03-workflow](https://hysenlabs.com/course/07-ai-coding/03-workflow) | Inventariat, necitit individual | 3,15,21,22 |
+| [07-ai-coding/01-tool-forms](https://hysenlabs.com/course/07-ai-coding/01-tool-forms) | Extrase din corp consultate, runda 3; vezi raportul dedicat | 3,15,21,22 |
+| [07-ai-coding/02-context-rules](https://hysenlabs.com/course/07-ai-coding/02-context-rules) | Extrase din corp consultate, runda 3; vezi raportul dedicat | 3,15,21,22 |
+| [07-ai-coding/03-workflow](https://hysenlabs.com/course/07-ai-coding/03-workflow) | Extrase din corp consultate, runda 3; vezi raportul dedicat | 3,15,21,22 |
 | [08-neural-nets](https://hysenlabs.com/course/08-neural-nets) | Prezentare consultata | 1,2 |
-| [08-neural-nets/01-linear-regression](https://hysenlabs.com/course/08-neural-nets/01-linear-regression) | Inventariat, necitit individual | 1,2 |
-| [08-neural-nets/02-gradient-descent](https://hysenlabs.com/course/08-neural-nets/02-gradient-descent) | Inventariat, necitit individual | 1,2 |
+| [08-neural-nets/01-linear-regression](https://hysenlabs.com/course/08-neural-nets/01-linear-regression) | Extrase din corp consultate, runda 3; vezi raportul dedicat | 1,2 |
+| [08-neural-nets/02-gradient-descent](https://hysenlabs.com/course/08-neural-nets/02-gradient-descent) | Extrase din corp consultate, runda 3; vezi raportul dedicat | 1,2 |
 | [08-neural-nets/03-backprop](https://hysenlabs.com/course/08-neural-nets/03-backprop) | Extras consultat | 1,2 |
-| [08-neural-nets/04-pytorch](https://hysenlabs.com/course/08-neural-nets/04-pytorch) | Inventariat, necitit individual | 1,2 |
-| [08-neural-nets/05-digits](https://hysenlabs.com/course/08-neural-nets/05-digits) | Inventariat, necitit individual | 1,2 |
-| [08-neural-nets/06-overfitting](https://hysenlabs.com/course/08-neural-nets/06-overfitting) | Inventariat, necitit individual | 1,2 |
+| [08-neural-nets/04-pytorch](https://hysenlabs.com/course/08-neural-nets/04-pytorch) | Extrase din corp consultate, runda 3; vezi raportul dedicat | 1,2 |
+| [08-neural-nets/05-digits](https://hysenlabs.com/course/08-neural-nets/05-digits) | Extrase din corp consultate, runda 3; vezi raportul dedicat | 1,2 |
+| [08-neural-nets/06-overfitting](https://hysenlabs.com/course/08-neural-nets/06-overfitting) | Extrase din corp consultate, runda 3; vezi raportul dedicat | 1,2 |
 | [09-transformer](https://hysenlabs.com/course/09-transformer) | Blocaj: pagina fara text | 2,4 |
 | [09-transformer/01-bpe](https://hysenlabs.com/course/09-transformer/01-bpe) | Extras consultat | 2,4 |
 | [09-transformer/02-attention](https://hysenlabs.com/course/09-transformer/02-attention) | Pagina deschisa, structura vizibila | 2,4 |
-| [09-transformer/03-heads-positions](https://hysenlabs.com/course/09-transformer/03-heads-positions) | Inventariat, necitit individual | 2,4 |
-| [09-transformer/04-gpt](https://hysenlabs.com/course/09-transformer/04-gpt) | Inventariat, necitit individual | 2,4 |
+| [09-transformer/03-heads-positions](https://hysenlabs.com/course/09-transformer/03-heads-positions) | Extrase din corp consultate, runda 3; vezi raportul dedicat | 2,4 |
+| [09-transformer/04-gpt](https://hysenlabs.com/course/09-transformer/04-gpt) | Extrase din corp consultate, runda 3; vezi raportul dedicat | 2,4 |
 | [09-transformer/05-training](https://hysenlabs.com/course/09-transformer/05-training) | Pagina deschisa, structura vizibila | 2,4 |
 | [09-transformer/06-generation](https://hysenlabs.com/course/09-transformer/06-generation) | Pagina deschisa, structura vizibila | 2,4 |
-| [09-transformer/07-from-gpt-to-llm](https://hysenlabs.com/course/09-transformer/07-from-gpt-to-llm) | Inventariat, necitit individual | 2,4 |
+| [09-transformer/07-from-gpt-to-llm](https://hysenlabs.com/course/09-transformer/07-from-gpt-to-llm) | Extrase din corp consultate, runda 3; vezi raportul dedicat | 2,4 |
 | [10-finetune-deploy](https://hysenlabs.com/course/10-finetune-deploy) | Prezentare consultata | 2,3,20 |
-| [10-finetune-deploy/01-when-to-finetune](https://hysenlabs.com/course/10-finetune-deploy/01-when-to-finetune) | Inventariat, necitit individual | 2,3,20 |
+| [10-finetune-deploy/01-when-to-finetune](https://hysenlabs.com/course/10-finetune-deploy/01-when-to-finetune) | Extrase din corp consultate, runda 3; vezi raportul dedicat | 2,3,20 |
 | [10-finetune-deploy/02-lora](https://hysenlabs.com/course/10-finetune-deploy/02-lora) | Pagina deschisa, structura vizibila | 2,3,20 |
-| [10-finetune-deploy/03-lora-qwen](https://hysenlabs.com/course/10-finetune-deploy/03-lora-qwen) | Inventariat, necitit individual | 2,3,20 |
+| [10-finetune-deploy/03-lora-qwen](https://hysenlabs.com/course/10-finetune-deploy/03-lora-qwen) | Extrase din corp consultate, runda 3; vezi raportul dedicat | 2,3,20 |
 | [10-finetune-deploy/04-ollama-quantization](https://hysenlabs.com/course/10-finetune-deploy/04-ollama-quantization) | Pagina deschisa, structura vizibila | 2,3,20 |
 | [10-finetune-deploy/05-vllm](https://hysenlabs.com/course/10-finetune-deploy/05-vllm) | Pagina deschisa, structura vizibila | 2,3,20 |
 | [11-capstone](https://hysenlabs.com/course/11-capstone) | Prezentare consultata | 21,22 |
-| [11-capstone/01-project](https://hysenlabs.com/course/11-capstone/01-project) | Inventariat, necitit individual | 21,22 |
+| [11-capstone/01-project](https://hysenlabs.com/course/11-capstone/01-project) | Extrase din corp consultate, runda 3; vezi raportul dedicat | 21,22 |
 
 ## Inventar lexicon
 
@@ -207,3 +207,7 @@ Data: 2026-12-07. Baza: editia publicata 1.2.10. Propunere de editie: 1.3.0 (nea
 ## Runda 2 - 7 decembrie 2026
 
 PR #42 a fost integrat; publicarea a esuat din cauza divergentei Studio. Reconcilierea este pregatita separat in PR #43. Pe ramura editoriala derivata din reconciliere, au fost consultate extrase din toate cele 27 de lectii din modulele 03–06, inclusiv pasaje din corpul lectiilor, nu doar titlurile. Nu sunt declarate citite integral si nu au fost reproduse experimentele. Pentru decizia pe fiecare sursa, consultarile primare si limite, vezi [raportul rundei 2](hysenlabs-1.3-round2.md). Integrarea: 12 extensii in sectiuni existente, studiul de caz 21.11, 8 definitii, S75–S92; traducerea EN de lucru este in `hysenlabs-1.3-round2-en.md`. Statistica de la inceputul documentului descrie runda initiala, nu totalul curent. Mai raman verificarea individuala a restului materialelor, traducerea integrala, site-ul bilingv si build-urile.
+
+## Runda 3 - starea curenta
+
+PR-urile #43 si #44 sunt integrate, publicarea 1.2.11 a reusit. Runda 2 si runda 3 sunt integrate intr-o ramura editoriala derivata din main la commitul `22feb7e34bd3`. Changelog-ul BOOK-0271 este pastrat, studiul de caz 21.11 foloseste BOOK-0272. Sunt consultate extrase din corpul a 14 lectii suplimentare din modulele 07-11. Cele sase sectiuni extinse, 11 definitii noi si S93-S99 sunt sincronizate cu Studio. Total fata de baza initiala: 12 subsectiuni noi, 18 extensii ale sectiunilor (unele in subsectiuni deja adaugate), 37 definitii adaugate, 99 referinte bibliografice si 272 fragmente. Generatorul actual accepta identificatori cu doua cifre; sursele urmatoare necesita extinderea si testarea parserului, fara renumerotarea referintelor existente. Vezi [raportul rundei 3](hysenlabs-1.3-round3.md) si [traducerea de lucru](hysenlabs-1.3-round3-en.md). Lectura integrala, auditul lexiconului, traducerea integrala si site-ul bilingv nu sunt finalizate. Verificarile CI ale acestei ramuri raman necesare.

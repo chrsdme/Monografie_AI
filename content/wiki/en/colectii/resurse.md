@@ -20,7 +20,7 @@ Files are stored in the repository's `resurse/` folder. Explore the other [exper
 
 ## Lexicons and dictionaries
 
-**[AI agents lexicon - Ovidiu Boticiu](https://ovidiuboticiu.github.io/lexiconul-agentilor-ai/index.html)** - 361 bilingual EN-RO entries, with practical explanations, search and internal links, as recorded on the Romanian resource page. An independent external resource; CC BY-NC 4.0 content, with no reuse licence for code. We do not reproduce definitions or code or treat all entries as independently validated. See the monograph glossary for the separately dated consultation of the second edition.
+**[AI agents lexicon, second edition - Ovidiu Boticiu](https://ovidiuboticiu.github.io/lexicon-ai/)** - 409 bilingual EN-RO terms, 21 scenarios and 5 learning paths, according to the [author's README](https://github.com/ovidiuboticiu/lexicon-ai) consulted on 7 December 2026. An independent external resource; CC BY-NC 4.0 content, with no reuse licence for code. We do not reproduce definitions or code or treat all entries as independently validated. See the monograph glossary for the separately dated consultation of the second edition.
 
 ## Contribute
 

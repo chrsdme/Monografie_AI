@@ -30,7 +30,7 @@ production:
   publish_default_privacy: private
 ```
 
-`fixture` inseamna date de test cunoscute. YouTube Data API permite citirea anumitor metadate publice, dar `captions.download` necesita drept de editare a videoclipului, deci nu ofera transcrierile oricarui creator: [PlaylistItems.list](https://developers.google.com/youtube/v3/docs/playlistItems/list), [Captions.download](https://developers.google.com/youtube/v3/docs/captions/download), [Videos.insert](https://developers.google.com/youtube/v3/docs/videos/insert).
+`fixture` inseamna date de test cunoscute. YouTube Data API permite citirea anumitor metadate publice, dar `captions.download` necesita drept de editare a subtitrarilor videoclipului, deci nu ofera transcrierile oricarui creator: [PlaylistItems.list](https://developers.google.com/youtube/v3/docs/playlistItems/list), [Captions.download](https://developers.google.com/youtube/v3/docs/captions/download), [Videos.insert](https://developers.google.com/youtube/v3/docs/videos/insert).
 
 **Evaluare:** urmarim identificarea clipurilor noi, duplicatele, provenienta surselor, afirmatiile neverificate, originalitatea scenariilor, versiunile aprobate si absenta oricarei publicari neautorizate. Un sistem care produce trei scenarii JSON nu a generat trei videoclipuri MP4.
 

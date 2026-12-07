@@ -20,7 +20,7 @@ Fisierele sunt pastrate in repository, in folderul `resurse/`. Poti explora si c
 
 ## Lexicoane si dictionare
 
-**[Lexiconul agentilor AI - Ovidiu Boticiu](https://ovidiuboticiu.github.io/lexiconul-agentilor-ai/index.html)** - 361 de intrari bilingve EN-RO, cu explicatii practice, cautare si legaturi interne. Resursa externa independenta; continut CC BY-NC 4.0, cod fara licenta de reutilizare. Nu reproducem definitiile sau codul si nu consideram toate intrarile validate independent.
+**[Lexiconul agentilor AI, editia a doua - Ovidiu Boticiu](https://ovidiuboticiu.github.io/lexicon-ai/)** - 409 termeni bilingvi EN-RO, 21 de scenarii si 5 trasee de invatare, conform [README-ului autorului](https://github.com/ovidiuboticiu/lexicon-ai) consultat la 7 decembrie 2026. Resursa externa independenta; continut CC BY-NC 4.0, cod fara licenta de reutilizare. Nu reproducem definitiile sau codul si nu consideram toate intrarile validate independent.
 
 ## Contribuie
 

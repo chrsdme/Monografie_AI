@@ -435,7 +435,7 @@ from pydantic import BaseModel, Field, ValidationError
 
 class Ticket(BaseModel):
     category: Literal["billing", "bug", "feature", "other"]
-    urgency: int = Field(ge=1, le=3)
+    urgency: int = Field(strict=True, ge=1, le=3)
     summary: str = Field(min_length=1, max_length=500)
 
 try:
@@ -444,7 +444,7 @@ except ValidationError:
     ticket = None  # cazul ajunge la corectare sau revizuire
 ```
 
-`raw_model_output` reprezinta textul JSON primit de la model; obtinerea lui nu este implementata in acest fragment. Nici o iesire care trece validarea de schema nu trebuie considerata automat adevarata. De exemplu, programul poate accepta perfect `category="billing"` pentru un mesaj care descrie un defect tehnic. Validarea structurii si validarea **sensului** sunt teste diferite.
+`raw_model_output` reprezinta textul JSON primit de la model; obtinerea lui nu este implementata in acest fragment. Pydantic 2 poate converti implicit anumite valori: fara strict=True, sirul JSON "2" si valoarea true pot fi acceptate ca intregi. Campul urgency din exemplu respinge aceste conversii. Nici o iesire care trece validarea de schema nu trebuie considerata automat adevarata. De exemplu, programul poate accepta perfect `category="billing"` pentru un mesaj care descrie un defect tehnic. Validarea structurii si validarea **sensului** sunt teste diferite.
 
 **De retinut:** un format corect permite integrarea dintre sisteme; un rezultat corect necesita in plus dovezi si verificarea regulilor de afaceri.
 
@@ -563,7 +563,7 @@ RAG este o **metoda de a recupera informatie pentru generare**. Memoria spune **
 
 Un RAG poate gresi in doua locuri diferite, iar daca masori doar raspunsul final nu vei sti in care. Prima greseala: sistemul aduce fragmentele nepotrivite sau incomplete. A doua: fragmentele sunt bune, dar modelul scrie ceva ce ele nu sustin. Sunt probleme cu cauze diferite si cu remedii diferite.
 
-Lucrarea RAGAS (Es, James, Espinosa Anke si Schockaert, prezentata la EACL 2024) propune evaluarea fara referinte scrise de om pe trei dimensiuni: cat de bine gaseste sistemul pasajele relevante, cat de fidel le foloseste modelul si cat de buna e generarea in sine [S27]. Documentatia actuala a bibliotecii foloseste nume de metrici pe care le vei intalni in practica: *Context Precision*, *Context Recall*, *Faithfulness* si *Response Relevancy* [S27]. Numele difera putin fata de cele din lucrare, asa ca verifica intotdeauna definitia din versiunea de documentatie pe care o folosesti.
+Lucrarea RAGAS (Es, James, Espinosa Anke si Schockaert, prezentata la EACL 2024) propune evaluarea fara referinte scrise de om pe trei dimensiuni: cat de bine gaseste sistemul pasajele relevante, cat de fidel le foloseste modelul si cat de buna e generarea in sine [S27]. Documentatia actuala a bibliotecii foloseste nume de metrici pe care le vei intalni in practica: *Context Precision*, *Context Recall*, *Faithfulness* si *Response Relevancy* [S27]. Numele si cerintele difera fata de cele din lucrarea initiala. De exemplu, variantele actuale de Context Recall folosesc un raspuns de referinta, contexte de referinta sau identificatori de referinta. Faithfulness masoara sustinerea raspunsului de catre contextul recuperat, nu adevarul independent al acelui context. Verifica definitia si datele necesare in versiunea documentatiei pe care o folosesti.
 
 O regula practica: porneste cu un set mic de intrebari reale (30-50 sunt un inceput rezonabil), adauga pentru fiecare fragmentul care ar trebui sa fie gasit si raspunsul asteptat, apoi masoara separat recuperarea si raspunsul. Metricile calculate de un alt model sunt un ajutor, nu o hotarare finala. Un judecator automat poate gresi, deci verifica manual un esantion din cazurile semnalate.
 
@@ -1250,9 +1250,9 @@ Mai e o nuanta care scuteste de multe frustrari. Ghidul Anthropic observa ca, pe
 
 Sa zicem ca 90 din 100 de cereri sunt rezolvate corect. Ai o rata observata de 90% pentru setul respectiv de teste. Nu poti concluziona, fara alte informatii, ca agentul va rezolva 90% din toate cererile viitoare. Testele pot fi prea usoare, datele pot semana cu cele folosite la dezvoltare, iar cele zece esecuri pot include un incident grav.
 
-Un rezultat din 100 de observatii are si incertitudine statistica. Un interval Wilson de 95% pentru 90 din 100 merge, aproximativ, de la 82,6% pana la 94,5%. Cu 900 din 1.000, intervalul se strange la 88,0%-91,7%. Mai multe teste dau un interval mai ingust, dar nu rezolva problema testelor nereprezentative. Daca vrei sa compari doua versiuni apropiate ca performanta, ai nevoie de esantioane mai mari si de teste comparabile.
+Un rezultat din 100 de observatii are si incertitudine statistica. Un interval Wilson de 95% pentru 90 din 100 merge, aproximativ, de la 82,6% pana la 94,5%. Cu 900 din 1.000, intervalul se strange la 88,0%-91,7%. Aceste intervale presupun un model binomial cu observatii independente si probabilitate constanta de succes. Mai multe teste independente dau de regula un interval mai ingust, dar nu rezolva problema testelor nereprezentative sau corelate. Daca vrei sa compari doua versiuni apropiate ca performanta, ai nevoie de esantioane mai mari si de teste comparabile.
 
-Pentru sarcinile cu risc mare, o rata medie de succes nu ajunge. Analizeaza separat numarul de incalcari ale limitelor critice, de preferat cu toleranta foarte mica sau zero in testele de acceptare. Si aici statistica avertizeaza: zero esecuri in 200 de teste nu inseamna risc zero. Dupa "regula celor trei", limita superioara a ratei de esec este de circa 3/200, adica 1,5%, la un nivel de incredere de 95%.
+Pentru sarcinile cu risc mare, o rata medie de succes nu ajunge. Analizeaza separat numarul de incalcari ale limitelor critice, de preferat cu toleranta foarte mica sau zero in testele de acceptare. Si aici statistica avertizeaza: zero esecuri in 200 de teste nu inseamna risc zero. Dupa "regula celor trei", limita superioara a ratei de esec este de circa 3/200, adica 1,5%, la un nivel de incredere de 95%, presupunand incercari Bernoulli independente, cu aceeasi probabilitate de esec. Fara aceasta ipoteza, limita nu se aplica automat.
 
 O nuanta in plus vine din felul in care un agent se comporta la repetare. Ghidul Anthropic distinge `pass@k` (cel putin una din k incercari reuseste) de `pass^k` (toate cele k incercari reusesc) si arata ca cele doua spun lucruri foarte diferite pe masura ce k creste [S33]. Pentru un agent care trebuie sa fie de incredere de fiecare data, a doua masura e mai apropiata de realitate.
 
@@ -1471,11 +1471,11 @@ Batching permite procesarea mai multor cereri impreuna, dar poate schimba latent
 
 # Partea V. Doua proiecte, de la prima intrebare la un sistem complet
 
-Teoria se verifica abia cand o pui pe un caz. In aceasta parte urmarim doua proiecte construite treptat, doua exemple mai scurte, apoi invatam sa citim critic un caz real din presa, cel care vine cu cifre mari si cu foarte putine explicatii. Ultimul capitol te ajuta sa pornesti propriul tau sistem, pas cu pas.
+Teoria se verifica abia cand o pui pe un caz. In aceasta parte urmarim doua proiecte construite treptat, exemple suplimentare si un proiect educational raportat de o sursa externa. Invatam si sa citim critic doua cazuri publice cu cifre mari si metodologie incompleta. Ultimul capitol te ajuta sa pornesti propriul tau sistem, pas cu pas.
 
 ## 21. Studii de caz: factura si aplicatia web
 
-Primele patru studii sunt **simulari didactice**, nu sisteme implementate si masurate in cadrul acestei lucrari. Ne intereseaza sa intelegem de ce alegem o anumita arhitectura, ce rezultate vrem sa verificam si ce se schimba atunci cand dam mai multa autonomie. Parcurgem aceleasi trepte: chat, documente, unelte, workflow si, numai daca exista motive, orchestrare intre agenti. Ultima sectiune a capitolului (21.6) este diferita: discuta cazuri publice reale.
+Primele patru studii sunt **simulari didactice**, nu sisteme implementate si masurate in cadrul acestei lucrari. Ne intereseaza sa intelegem de ce alegem o anumita arhitectura, ce rezultate vrem sa verificam si ce se schimba atunci cand dam mai multa autonomie. Parcurgem aceleasi trepte: chat, documente, unelte, workflow si, numai daca exista motive, orchestrare intre agenti. Sectiunea 21.6 discuta cazuri publice reale. Studiile E-G sunt exemple didactice suplimentare, iar studiul H analizeaza un proiect educational raportat de autorul cursului, fara reproducerea independenta a rezultatelor.
 
 ### 21.1. Cazul A: procesarea facturilor unei firme mici
 
@@ -1578,9 +1578,9 @@ Din perspectiva increderii, sunt trei intrebari diferite: **a citit corect textu
 
 Pana aici am lucrat cu simulari. In realitate, o sa intalnesti comunicate de presa si pagini de proiect care spun lucruri ca "costuri reduse cu 66%". Nu le tratam nici ca minciuni, nici ca dovezi. Le citim cu un set de intrebari. Doua cazuri publice recente ne servesc drept exercitiu. Nu le validam independent: aratam doar ce spun sursele si ce lipseste din ele.
 
-**Exemplul 1: Raleigh (Carolina de Nord).** Pe 8 octombrie 2026, ServiceNow a publicat un comunicat cu titlul "Raleigh, North Carolina, reduces IT service desk costs by 66% with ServiceNow AI agents" [S34]. Comunicatul spune ca biroul de asistenta IT al orasului are patru oameni si deserveste 4.400 de angajati ai primariei. Cifra de 66% este atribuita redirectionarii timpului personalului. Alte cifre din text: o rata de deviere de 98% pentru agentul de autoservire Ral-E, 98% dintre rezumatele de incidente generate de AI acceptate fara modificari si aproape jumatate dintre cererile de suport IT rezolvate autonom, cu o tinta de 85%. Directorul de informatica al orasului, Mark Wittenburg, spune: "We're introducing AI deliberately, building trust step by step and keeping our people in the loop."
+**Exemplul 1: Raleigh (Carolina de Nord).** Pe 8 octombrie 2026, ServiceNow a publicat un comunicat despre agentii AI din Raleigh [S34]. La verificarea din 7 decembrie 2026, versiunea Investor Relations mentioneaza reducerea cu 66% in titlu si in text; versiunea Newsroom, cu aceeasi data, nu mai include procentul. Motivul diferentei nu este precizat in paginile consultate. Comunicatul spune ca biroul de asistenta IT al orasului are patru oameni si deserveste 4.400 de angajati ai primariei. Versiunea Investor Relations atribuie cifra de 66% redirectionarii timpului personalului. Este o afirmatie a furnizorului, nu o reducere financiara confirmata independent. Alte cifre din text: o rata de deviere de 98% pentru agentul de autoservire Ral-E, 98% dintre rezumatele de incidente generate de AI acceptate fara modificari si aproape jumatate dintre cererile de suport IT rezolvate autonom, cu o tinta de 85%. Directorul de informatica al orasului, Mark Wittenburg, spune: "We're introducing AI deliberately, building trust step by step and keeping our people in the loop."
 
-Ce lipseste: comunicatul nu indica perioada de masurare, nu spune fata de ce s-a calculat scaderea de 66% si nu explica ce intra la "costuri". Nu apar sume in bani. Iar "aproape jumatate" este un rezultat, pe cand 85% este o tinta. Fraza despre incredere si oameni in bucla e, in schimb, o buna descriere a abordarii graduale din aceasta carte.
+Ce lipseste: versiunea care indica procentul nu precizeaza perioada de masurare, nu spune fata de ce s-a calculat scaderea de 66% si nu explica ce intra la "costuri". Nu apar sume in bani. Iar "aproape jumatate" este un rezultat, pe cand 85% este o tinta. Declaratia despre incredere si implicarea oamenilor ilustreaza abordarea graduala din aceasta carte.
 
 **Exemplul 2: Cordoba (Argentina).** Pe 21 septembrie 2026, baza de date OECD.AI a adaugat o initiativa a provinciei Cordoba, "AI for resilient digital government services", despre un sistem de operare asistat de AI pentru infrastructura cloud a administratiei [S30]. Pagina vorbeste despre peste 3,8 milioane de locuitori deserviti si despre un MVP care a tratat "more than 25 incidents with over 90% success", cu timpul de diagnostic redus de la aproximativ o ora la sub trei minute. Rezultatele par raportate de proiect insusi, iar pagina nu spune ca au fost verificate independent.
 
@@ -1771,7 +1771,7 @@ production:
   publish_default_privacy: private
 ```
 
-`fixture` inseamna date de test cunoscute. YouTube Data API permite citirea anumitor metadate publice, dar `captions.download` necesita drept de editare a videoclipului, deci nu ofera transcrierile oricarui creator: [PlaylistItems.list](https://developers.google.com/youtube/v3/docs/playlistItems/list), [Captions.download](https://developers.google.com/youtube/v3/docs/captions/download), [Videos.insert](https://developers.google.com/youtube/v3/docs/videos/insert).
+`fixture` inseamna date de test cunoscute. YouTube Data API permite citirea anumitor metadate publice, dar `captions.download` necesita drept de editare a subtitrarilor videoclipului, deci nu ofera transcrierile oricarui creator: [PlaylistItems.list](https://developers.google.com/youtube/v3/docs/playlistItems/list), [Captions.download](https://developers.google.com/youtube/v3/docs/captions/download), [Videos.insert](https://developers.google.com/youtube/v3/docs/videos/insert).
 
 **Evaluare:** urmarim identificarea clipurilor noi, duplicatele, provenienta surselor, afirmatiile neverificate, originalitatea scenariilor, versiunile aprobate si absenta oricarei publicari neautorizate. Un sistem care produce trei scenarii JSON nu a generat trei videoclipuri MP4.
 
@@ -2557,7 +2557,7 @@ Decizie: doar ciorne si clasificare, fara trimitere automata
 Reevaluare: dupa remedierea esecurilor si pe un set nou
 ```
 
-Raportul nu demonstreaza ca rata de eroare din productie va fi identica. Il poti folosi totusi pentru o decizie informata: agentul ramane asistiv pana cand erorile considerate inacceptabile sunt remediate. Observa si formularea "0 observate in setul testat", nu "0 in general". Dupa regula celor trei din sectiunea 17.5, zero esecuri in 200 de cazuri inseamna o limita superioara de circa 1,5%, nu risc zero.
+Raportul nu demonstreaza ca rata de eroare din productie va fi identica. Il poti folosi totusi pentru o decizie informata: agentul ramane asistiv pana cand erorile considerate inacceptabile sunt remediate. Observa si formularea "0 observate in setul testat", nu "0 in general". Dupa regula celor trei din sectiunea 17.5, zero esecuri in 200 de incercari independente, cu probabilitate constanta de esec, inseamna o limita superioara de circa 1,5% la un nivel de incredere de 95%, nu risc zero. Daca testele sunt corelate, aceasta estimare nu este automat valabila.
 
 
 # Anexa D. Metoda de studiu si utilizarea responsabila a surselor
@@ -2830,7 +2830,7 @@ Aceasta sectiune descrie modificarile introduse dupa editia 1.1. E.2 pastreaza s
 
 **[S26] Edge, D. et al. (2024).** *From Local to Global: A Graph RAG Approach to Query-Focused Summarization.* arXiv:2404.16130. https://arxiv.org/abs/2404.16130 . Abordarea GraphRAG pentru intrebari care acopera colectii mari de documente.
 
-**[S27] Es, S., James, J., Espinosa Anke, L. si Schockaert, S. (2024).** *RAGAs: Automated Evaluation of Retrieval Augmented Generation.* EACL 2024, System Demonstrations, pp. 150-158. https://aclanthology.org/2024.eacl-demo.16/ . Preprint din 2023 (arXiv:2309.15217). Documentatia bibliotecii, cu numele actuale ale metricilor: https://docs.ragas.io/en/stable/ .
+**[S27] Es, S., James, J., Espinosa Anke, L. si Schockaert, S. (2024).** *RAGAs: Automated Evaluation of Retrieval Augmented Generation.* EACL 2024, System Demonstrations, pp. 150-158. https://aclanthology.org/2024.eacl-demo.16/ . Preprint din 2023 (arXiv:2309.15217). Documentatia bibliotecii, cu numele actuale ale metricilor: https://docs.ragas.io/en/stable/ . Cerintele Context Recall: https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/context_recall/ .
 
 **[S28] Anthropic (2024).** *Introducing computer use, a new Claude 3.5 Sonnet, and Claude 3.5 Haiku.* 22 octombrie. https://www.anthropic.com/news/3-5-models-and-computer-use . Prezentarea capacitatii computer use, descrisa initial ca experimentala.
 
@@ -2844,7 +2844,7 @@ Aceasta sectiune descrie modificarile introduse dupa editia 1.1. E.2 pastreaza s
 
 **[S33] Anthropic (2026).** *Demystifying evals for AI agents.* 9 ianuarie. https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents . Tipuri de evaluatori, evaluari de capabilitate si de regresie, pass@k si pass^k.
 
-**[S34] ServiceNow (2026).** *Raleigh, North Carolina, reduces IT service desk costs by 66% with ServiceNow AI agents.* Comunicat de presa, 8 octombrie. https://newsroom.servicenow.com/press-releases/details/2026/Raleigh-North-Carolina-reduces-IT-service-desk-costs-by-66-with-ServiceNow-AI-agents/default.aspx . Comunicat al unui furnizor, in colaborare cu orasul. Cifrele sunt raportate de ei, fara metodologie publicata.
+**[S34] ServiceNow (2026).** *Raleigh, North Carolina, reduces IT service desk costs by 66% with ServiceNow AI agents.* Comunicat de presa, 8 octombrie. https://newsroom.servicenow.com/press-releases/details/2026/Raleigh-North-Carolina-reduces-IT-service-desk-costs-by-66-with-ServiceNow-AI-agents/default.aspx . Versiunea Newsroom nu indica procentul la verificarea din 7 decembrie 2026; versiunea Investor Relations il pastreaza: https://investor.servicenow.com/news/news-details/2026/Raleigh-North-Carolina-reduces-IT-service-desk-costs-by-66-with-ServiceNow-AI-agents/default.aspx . Comunicat al furnizorului, fara metodologie publicata sau validare independenta.
 
 **[S35] OWASP GenAI Security Project (2025).** *OWASP Top 10 for Agentic Applications for 2026.* 9 decembrie. https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/ . Lista dedicata riscurilor sistemelor cu agenti.
 
@@ -2886,7 +2886,7 @@ Aceasta sectiune descrie modificarile introduse dupa editia 1.1. E.2 pastreaza s
 
 **[S49] Bechberger, D. (2026).** *From Goldfish to Elephant: Using Graphs for Long-Term Memory.* Prezentare GraphCon. <https://www.youtube.com/watch?v=GLVjk7musWw> . Sursa complementara despre memorie episodica, semantica, procedurala, relatii si temporalitate; nu descrie metoda EGM.
 
-**[S50] Boticiu, O. (f.d.).** *Lexiconul agentilor AI - dictionar explicat in romana (EN-RO), editia a doua.* https://ovidiuboticiu.github.io/lexicon-ai/ . Dictionar educational complementar, 409 intrari, cinci trasee si 21 de scenarii la consultarea din 2 noiembrie 2026; nu este standard oficial de terminologie.
+**[S50] Boticiu, O. (f.d.).** *Lexiconul agentilor AI - dictionar explicat in romana (EN-RO), editia a doua.* https://ovidiuboticiu.github.io/lexicon-ai/ . Dictionar educational complementar, 409 intrari, cinci trasee si 21 de scenarii la consultarea din 2 noiembrie 2026; nu este standard oficial de terminologie. Numarul intrarilor, traseelor si scenariilor reconfirmat in README la 7 decembrie 2026: https://github.com/ovidiuboticiu/lexicon-ai .
 
 **[S51] Elastic (f.d.).** *Reciprocal rank fusion.* https://www.elastic.co/docs/reference/elasticsearch/rest-apis/reciprocal-rank-fusion . Combinarea clasamentelor rezultate din cautari diferite; exemple de BM25, cautare vectoriala si RRF. Documentatie de produs, nu dovada ca metoda este superioara in orice colectie.
 
@@ -2896,7 +2896,7 @@ Aceasta sectiune descrie modificarile introduse dupa editia 1.1. E.2 pastreaza s
 
 **[S54] Stripe (f.d.).** *Receive Stripe events in your webhook endpoint.* https://docs.stripe.com/webhooks . Evenimente, semnaturi si tratarea livrarii lor; exemplu de furnizor, nu standard universal pentru toate webhook-urile.
 
-**[S55] Pydantic (f.d.).** *Fields - Field constraints.* https://docs.pydantic.dev/latest/concepts/fields/ . Validarea tipurilor si a constrangerilor declarate ale campurilor.
+**[S55] Pydantic (f.d.).** *Fields - Field constraints.* https://docs.pydantic.dev/latest/concepts/fields/ . Validarea tipurilor si a constrangerilor declarate ale campurilor. Conversii implicite si mod strict: https://docs.pydantic.dev/latest/concepts/strict_mode/ .
 
 **[S56] NIST (2024).** Autio, C. et al., *Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile (NIST AI 600-1).* https://doi.org/10.6028/NIST.AI.600-1 . Profil de riscuri pentru AI generativa, complementar cadrului NIST AI RMF citat deja la [S15].
 

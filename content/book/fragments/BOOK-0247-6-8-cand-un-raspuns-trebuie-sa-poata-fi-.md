@@ -14,7 +14,7 @@ from pydantic import BaseModel, Field, ValidationError
 
 class Ticket(BaseModel):
     category: Literal["billing", "bug", "feature", "other"]
-    urgency: int = Field(ge=1, le=3)
+    urgency: int = Field(strict=True, ge=1, le=3)
     summary: str = Field(min_length=1, max_length=500)
 
 try:
@@ -23,7 +23,7 @@ except ValidationError:
     ticket = None  # cazul ajunge la corectare sau revizuire
 ```
 
-`raw_model_output` reprezinta textul JSON primit de la model; obtinerea lui nu este implementata in acest fragment. Nici o iesire care trece validarea de schema nu trebuie considerata automat adevarata. De exemplu, programul poate accepta perfect `category="billing"` pentru un mesaj care descrie un defect tehnic. Validarea structurii si validarea **sensului** sunt teste diferite.
+`raw_model_output` reprezinta textul JSON primit de la model; obtinerea lui nu este implementata in acest fragment. Pydantic 2 poate converti implicit anumite valori: fara strict=True, sirul JSON "2" si valoarea true pot fi acceptate ca intregi. Campul urgency din exemplu respinge aceste conversii. Nici o iesire care trece validarea de schema nu trebuie considerata automat adevarata. De exemplu, programul poate accepta perfect `category="billing"` pentru un mesaj care descrie un defect tehnic. Validarea structurii si validarea **sensului** sunt teste diferite.
 
 **De retinut:** un format corect permite integrarea dintre sisteme; un rezultat corect necesita in plus dovezi si verificarea regulilor de afaceri.
 

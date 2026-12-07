@@ -72,6 +72,36 @@ class ArchiveGuardTests(unittest.TestCase):
             (docs / ".publication.json").write_text("{}", encoding="utf-8")
             self.assertFalse(guard.is_archive_only(legacy_allowed, base, released, repo=root))
 
+    def test_new_declared_edition_with_previous_pdf_mirror(self):
+        """Reproduce the pre-build failure on the first bilingual release."""
+        before = '---\nedition: "1.2.15"\n---\n# Book\n'
+        after = before.replace("1.2.15", "1.3.0")
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            docs = root / "docs"
+            docs.mkdir()
+            pdf = b"%PDF" + b"x" * 52000
+            (docs / f"{guard.STEM}_1.2.15.pdf").write_bytes(pdf)
+            (docs / f"{guard.STEM}.pdf").write_bytes(pdf)
+            metadata = docs / ".publication.json"
+            metadata.write_text(json.dumps({
+                "edition": "1.2.15", "archived_pdf": f"{guard.STEM}_1.2.15.pdf",
+                "pdf_sha256": hashlib.sha256(pdf).hexdigest()}), encoding="utf-8")
+            paths = [f"{guard.STEM}.md", "tools/bilingual_site.py"]
+            for mode in ("previous", "missing", "invalid"):
+                with self.subTest(metadata=mode):
+                    if mode == "missing":
+                        metadata.unlink()
+                    elif mode == "invalid":
+                        metadata.write_text("{invalid", encoding="utf-8")
+                    report = guard._archive_only_report(paths, before, after, repo=root)
+                    self.assertFalse(report["archive_only"])
+                    self.assertFalse(report["checks"]["metadata_and_pdf_hash"]["passed"])
+                    self.assertFalse(report["checks"]["pdf_copies"]["passed"])
+                    self.assertTrue(report["pdf_copies"][f"docs/{guard.STEM}.pdf"]["exists"])
+                    self.assertFalse(report["pdf_copies"][f"docs/{guard.STEM}.pdf"]["matches_archive"])
+                    self.assertEqual((docs / f"{guard.STEM}.pdf").read_bytes(), pdf)
+
     def test_real_pr35_merge_classifies_archive_only_with_explanation(self):
         real_merge = "f7025a6f90aa47bdf203871086cddc3426835962"
         source_merge = "9810b2e408bba6937eb57f2254d2c51e9edfbaf7"

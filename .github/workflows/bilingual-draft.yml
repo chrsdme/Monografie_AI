@@ -9,6 +9,8 @@ on:
       - "tools/bilingual.py"
       - "tools/bilingual_release.py"
       - "tools/archive_en.py"
+      - "tools/archive_pr_guard.py"
+      - "tests/test_archive_pr_guard.py"
       - "tests/test_bilingual.py"
       - "tools/bilingual_site.py"
       - "tools/bilingual_hook.py"
@@ -33,6 +35,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Exercise the real push preflight on the PR merge tree
+        run: |
+          value=$(python tools/archive_pr_guard.py --repo . --main-ref HEAD^ --classify-archive-only)
+          case "$value" in true|false) echo "archive_only=$value";; *) exit 1;; esac
       - name: Test translation validator
         run: python -m unittest discover -s tests -p 'test_bilingual.py' -v
       - name: Test generated release projection

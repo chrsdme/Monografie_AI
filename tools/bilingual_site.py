@@ -156,7 +156,7 @@ def build_english_sources(repo, en_dir, records, publish=False):
             text = build.add_bib_anchors(text)
         elif re.fullmatch(r"partea-\d/index.md", rel):
             part = rel.split("/")[0]
-            text += "\n## Chapters in this part\n\n" + "\n".join(
+            text += "\n## Chapters in this part {#capitolele-acestei-parti}\n\n" + "\n".join(
                 f"- [{titles[p]}]({p.split('/', 1)[1]})"
                 for p in build.CHAP_FILES.values() if p.startswith(part + "/")
             )

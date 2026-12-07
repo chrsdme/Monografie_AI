@@ -29,3 +29,15 @@ Aplicatia sau harness-ul nu trebuie sa fie pe aceeasi masina cu motorul. Un prog
 Cand alegi cum folosesti AI-ul, intreaba-te: **ce date trimit**, **ce operatii vreau sa se execute** si **cine raspunde cand ceva merge prost**. Pentru o intrebare de istorie ajunge un chatbot. Pentru un script care muta fisiere ai nevoie de acces controlat si de jurnal. Pentru o aplicatie care lucreaza cu date sensibile, conteaza termenii serviciului, cat timp se pastreaza datele si restrictiile legale.
 
 Nu atribuim performante absolute unor produse. Capacitatile, planurile si modelele se schimba des. Produsele pe care le dam ca exemplu sunt repere, nu recomandari pe termen lung.
+
+## 3.6. Infrastructura locala: greutati, memorie si servire
+
+Un model open-weight are ponderi disponibile in conditiile licentei sale. Aceasta eticheta nu implica automat libertatea de redistribuire, accesul la datele de antrenare sau conformitatea cu definitia Open Source AI a OSI. Verifica licenta modelului, codului si materialelor separat. [S68](../anexe/bibliografie.md#s68).
+
+Cuantizarea reduce precizia unor reprezentari numerice. Limita teoretica pentru ponderile unui model de 7 miliarde de parametri este 14 GB la 16 biti si 3.5 GB la 4 biti (unitati zecimale). In practica apar metadate, scale de cuantizare, buffere, activari si KV cache. In plus, nu toate tensorele sunt obligatoriu stocate la aceeasi precizie. Un fisier care incape in VRAM nu garanteaza ca modelul poate servi contextul si concurenta dorite.
+
+GGUF este un format de stocare pentru tensori si metadate ale modelelor, nu o metoda de cuantizare. Un server de inferenta incarca modelul si gestioneaza cererile, memoria si planificarea executiei. Ollama si vLLM sunt exemple de instrumente cu obiective operationale diferite; compatibilitatea depinde de model, backend si hardware. CUDA este platforma de calcul paralel NVIDIA, nu o cerinta universala pentru inferenta locala. [S69](../anexe/bibliografie.md#s69), [S70](../anexe/bibliografie.md#s70).
+
+## 3.7. Streaming si finalizarea unei cereri API
+
+Streaming permite aplicatiei sa afiseze fragmente inainte de terminarea generarii. Nu garanteaza reducerea duratei totale. Separam timpul pana la primul token (TTFT) de timpul total si ritmul generarii. Fragmentele pot contine text incomplet, date structurate partiale sau argumente de unealta incomplete. Aplicatia acumuleaza si valideaza mesajul complet inainte de orice actiune externa; nu executa un JSON fragmentar. Daca conexiunea se intrerupe, starea trebuie sa ramana explicit incompleta. Verificam formatul de evenimente, contorizarea tokenilor si semnalele de finalizare in documentatia API-ului folosit. [S59](../anexe/bibliografie.md#s59), [S60](../anexe/bibliografie.md#s60).

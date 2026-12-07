@@ -37,3 +37,11 @@ Un rezumat operational bun contine starea curenta, deciziile aprobate, sursele, 
 Agentul primeste cererea "Identifica facturile neachitate". Nu are nevoie de toate emailurile persoanei din ultimii cinci ani. Are nevoie de perioada, sursa facturilor, registrul platilor, regulile pentru dubluri si permisiunea de a citi documentele. Daca trebuie sa pregateasca o plata, dar nu sa o execute, limita asta trebuie sa fie parte din configuratia uneltelor, nu o simpla promisiune scrisa in text.
 
 **De retinut:** gestionarea contextului e munca de inginerie a sistemului. Nu se rezolva cerandu-i modelului sa "tina minte mai bine".
+
+## 4.7. KV cache si costul contextului
+
+La generarea autoregresiva, KV cache retine tensorii cheie si valoare pentru tokenii deja procesati. Astfel, motorul nu trebuie sa-i recalculeze pentru fiecare token nou. Nu este memorie semantica si nu este acelasi lucru cu un mecanism comercial de facturare pentru prefixe reutilizate.
+
+Pentru o arhitectura standard, o estimare simplificata a memoriei cache pentru o secventa este: 2 x numar_straturi x numar_tokeni x numar_capete_KV x dimensiune_cap x octeti_per_element. De exemplu, 32 de straturi, 4096 de tokeni, 8 capete KV, dimensiune 128 si 2 octeti per element inseamna 536.870.912 octeti (512 MiB). Concurenta, alocarea, ferestrele de attention si formatele cache pot modifica necesarul efectiv.
+
+FlashAttention reduce traficul intre nivelurile de memorie GPU pentru calculul exact al attention-ului (sub rezerva diferentelor de rotunjire numerica). PagedAttention organizeaza memoria KV cache in blocuri pentru a limita fragmentarea si risipa la servire. Sunt optimizari distincte. Speculative decoding foloseste propuneri de tokeni si verificare prin modelul tinta; algoritmul exact poate conserva distributia tinta. Castigul depinde de rata de acceptare si de costul verificarii. [S70](../anexe/bibliografie.md#s70), [S71](../anexe/bibliografie.md#s71), [S72](../anexe/bibliografie.md#s72).

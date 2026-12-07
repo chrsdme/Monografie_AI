@@ -43,3 +43,9 @@ O automatizare poate avea un pret mic pe apel si un cost mare pe rezultat accept
 Un exemplu exclusiv ilustrativ: daca un proces economiseste 12 ore pe saptamana, costul intern al unei ore este 20 de unitati monetare, iar procesul ruleaza 48 de saptamani, valoarea aritmetica a timpului eliberat este `12 x 20 x 48 = 11.520` de unitati monetare pe an. Aceasta **nu este economisire financiara demonstrata**: timpul eliberat poate fi redistribuit, iar mentenanta si verificarea pot adauga costuri.
 
 In raportul pilotului trebuie separate: costurile de infrastructura, costul modelului si al uneltelor, timpul de corectare, timpul de supraveghere si consecintele erorilor. Indicatorul util este adesea **costul pe sarcina acceptata si verificata**, nu doar numarul de tokeni consumati. Un beneficiu economic se afirma numai dupa compararea cu situatia initiala si dupa explicarea ipotezelor.
+
+## 20.7. Masurarea unui serviciu de inferenta
+
+Pentru un serviciu partajat, masuram separat prefill (procesarea intrarii), decode (generarea tokenilor noi), TTFT, ritmul tokenilor si durata completa. Un singur numar de tokeni pe secunda poate ascunde cozi lungi ori performanta slaba la concurenta. Raportam medianele si percentilele de latenta, lungimea intrarii si iesirii, modelul, precizia, hardware-ul si numarul de cereri concurente. Comparam configuratii cu acelasi set de sarcini si verificam calitatea, nu doar viteza. [S70](../anexe/bibliografie.md#s70).
+
+Batching permite procesarea mai multor cereri impreuna, dar poate schimba latenta individuala. Un gateway de modele poate gestiona autentificarea, rutarea, limitele si contorizarea; nu este acelasi lucru cu serverul care efectueaza calculele. Rutarea spre un model mai ieftin trebuie conditionata de rezultatele evaluarii si de limitele de securitate si confidentialitate, nu doar de pretul per token.

@@ -91,6 +91,7 @@ def audit_browser(site, screenshots):
                 page = browser.new_page(viewport={"width": width, "height": 900})
                 page.goto(root + route + "#" + anchor, wait_until="domcontentloaded")
                 assert page.locator(f'[id="{anchor}"]').count() == 1
+                assert page.locator(".md-header > .locale-switch").count() == 1, "Selector must be a direct header child"
                 for lang in ("ro", "en"):
                     link = page.locator(f'.locale-link[hreflang="{lang}"]')
                     assert link.is_visible(), (width, lang)

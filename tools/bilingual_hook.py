@@ -36,8 +36,10 @@ def on_post_page(output, page, config):
         active = ' aria-current="page"' if code == lang else ""
         links.append(f'<a class="locale-link" href="{html.escape(href)}" hreflang="{code}" lang="{code}" aria-label="{label}"{active}>{FLAGS[code]}<span>{code.upper()}</span></a>')
     selector = '<div class="locale-switch" role="group" aria-label="Language / Limba">' + "".join(links) + "</div>"
-    pattern = r'(<nav\b[^>]*class="[^"]*\bmd-header__inner\b[^"]*"[^>]*>.*?)(</nav>)'
-    output, count = re.subn(pattern, lambda m: m[1] + m[2] + selector, output, count=1, flags=re.S)
+    # The Material header contains a nested search-options nav. Inserting
+    # after its first closing nav would place the selector inside search.
+    pattern = r'(<header\b[^>]*class="[^"]*\bmd-header\b[^"]*"[^>]*>.*?)(</header>)'
+    output, count = re.subn(pattern, lambda m: m[1] + selector + m[2], output, count=1, flags=re.S)
     if count != 1:
         raise ValueError("Material header not found")
     publish = config["extra"].get("publication_mode", False)

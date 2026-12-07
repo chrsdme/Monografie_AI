@@ -14,3 +14,5 @@
 
 **Nivelul 6: instante paralele, nu clase noi.** Avem trei clase: Research, Development si QA. Putem porni o instanta Research, sase instante Development si doua QA. Instantele Development lucreaza la autentificare, calendar, baza de date, notificari, frontend si integrare, fiecare cu propria sarcina. Infrastructura de inferenta poate fi partajata, deci noua instante nu inseamna noua modele incarcate. La final, rezultatul integrat trebuie verificat din nou, pentru ca modificari corecte separat pot deveni incompatibile impreuna.
 
+Uneltele de AI coding pot oferi completare in editor, chat, agent integrat in IDE sau agent CLI. Categoriile se suprapun; nu sunt trepte obligatorii de maturitate. Alegem accesul separat de interfata. Pentru schimbari in mai multe fisiere, lucram pe o ramura izolata, inspectam diferenta reala si pastram teste de acceptare care nu sunt rescrise doar pentru ca implementarea nu le trece. Un exit code zero demonstreaza doar ca verificarile executate au trecut, nu securitatea sau completitudinea produsului. [S60].
+

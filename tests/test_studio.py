@@ -23,6 +23,19 @@ class StudioTests(unittest.TestCase):
                        check=True, capture_output=True)
         return root
 
+    def test_wiki_normalizes_long_citation_groups(self):
+        for count in (1, 2, 3, 4, 5, 8, 12):
+            with self.subTest(count=count):
+                ids = [f"S{n:02d}" for n in range(1, count + 1)]
+                source = "Evidence [" + ", ".join(ids) + "]."
+                linked = build_tool.link_citations(source, "../anexe/bibliografie.md")
+                self.assertEqual(build_tool._norm_section(linked),
+                                 build_tool._norm_section(source))
+        self.assertNotEqual(build_tool._norm_section("[S01, S02, S03, S04]"),
+                            build_tool._norm_section("[S01, S02, S04]"))
+        self.assertEqual(build_tool._norm_section("[S01], text [S02]"),
+                         "[S01], text [S02]")
+
     def test_split_preserves_crlf_and_heading_inside_fence(self):
         raw = (b'---\r\nedition: "1.2.4"\r\n---\r\n'
                b'# Monografie\r\n'

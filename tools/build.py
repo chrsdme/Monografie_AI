@@ -399,8 +399,9 @@ def publish_download_pdf(repo, generated_pdf):
 def _norm_section(t):
     t = re.sub(r"\[(S\d\d)\]\([^)]*\)", r"[\1]", t)
     t = re.sub(r"!\[([^\]]*)\]\([^)]*/([^/)]+)\)", r"![\1](\2)", t)
-    for _ in range(5):
-        t = re.sub(r"\], \[(S\d\d)\]", r", \1]", t)
+    # Merge entire citation runs, including groups of four or more sources.
+    t = re.sub(r"\[S\d\d(?:, S\d\d)*\](?:, \[S\d\d(?:, S\d\d)*\])+",
+               lambda m: m.group(0).replace("], [", ", "), t)
     t = re.sub(r'<a id="s\d\d"></a>', "", t)
     t = re.sub(r"<(https?://[^>]+)>", r"\1", t)
     return re.sub(r"\s+", " ", t).strip()

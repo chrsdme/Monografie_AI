@@ -310,4 +310,42 @@ Glosarul este in ordine alfabetica, nu in ordinea aparitiei. Explicatiile comple
 
 **VRAM.** Memorie disponibila acceleratorului grafic pentru ponderi, cache, activari si alte date.
 
+**Bi-encoder.** Arhitectura care transforma separat interogarea si documentul in vectori comparabili.
+
+**Cache de raspuns (response cache).** Stocarea unui rezultat reutilizabil in conditii explicite de identitate, versiune si valabilitate.
+
+**Cross-encoder.** Model care evalueaza impreuna o interogare si un candidat, de exemplu pentru reranking.
+
+**Hit rate@k.** Proportia intrebarilor pentru care cel putin un rezultat relevant apare in primele k pozitii.
+
+**MRR (Mean Reciprocal Rank).** Media inversului pozitiei primului rezultat relevant; zero daca niciun rezultat relevant nu apare in intervalul evaluat.
+
+**Query rewriting.** Reformularea unei interogari de cautare, pastrand intentia, entitatile si restrictiile originale.
+
+**Retry budget.** Limita cumulata de incercari si resurse pentru repetarea controlata a unei operatii.
+
+**Span.** Operatie individuala dintr-un trace, cu identificator, durata si relatie optionala cu operatia parinte.
+
+**Batch.** Grup de exemple procesate la un pas.
+
+**Cross-entropy.** Functie de pierdere care penalizeaza probabilitatea scazuta atribuita tintei.
+
+**DPO (Direct Preference Optimization).** Adaptare pe perechi preferat/respins, fara model de recompensa antrenat separat in formularea standard.
+
+**Dropout.** Regularizare prin mascarea aleatorie a unor activari in timpul antrenarii.
+
+**Early stopping.** Oprire a antrenarii pe baza unui criteriu prestabilit, frecvent pe validare.
+
+**Epoch.** O parcurgere a setului de antrenare.
+
+**LayerNorm.** Normalizare pe dimensiuni selectate, cu transformare afina invatabila optionala.
+
+**MSE (Mean Squared Error).** Media patratelor diferentelor dintre predictii si tinte.
+
+**RoPE (Rotary Position Embedding).** Codificarea pozitiei prin rotatii ale vectorilor query si key.
+
+**SFT (Supervised Fine-Tuning).** Adaptare supravegheata pe exemple.
+
+**Tensor.** Structura numerica multidimensionala, inclusiv scalar, vector si matrice.
+
 

@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Build isolated bilingual previews; never deploy or modify canonical sources."""
 import argparse
-import html
 import json
 import posixpath
 import re
@@ -45,7 +44,7 @@ def anchor(title):
     return slugify(re.sub(r"[\x60*_]", "", title), "-")
 
 
-def paired_headings(ro, en, *, markdown_ids=True):
+def paired_headings(ro, en):
     """Keep historical section IDs identical in both languages."""
     rh, eh = headings(ro), headings(en)
     if len(rh) != len(eh) or [x[1] for x in rh] != [x[1] for x in eh]:
@@ -183,7 +182,7 @@ def build_english_sources(repo, en_dir, records):
         ("Descarca PDF-ul curent", "Download draft PDF"),
         ("Arhiva editiilor PDF", "PDF edition archive"), ("Sursa pe GitHub", "Source on GitHub"),
         (RO_PDF, EN_PDF),
-        (fm["changelog_anchor"], "e18-modificari-de-la-editia-1213-la-1214"),
+        (fm["changelog_anchor"], build.read_master(repo / build.DEFAULT_MD)[1]["changelog_anchor"]),
     ):
         block = block.replace(ro, en)
     write(home, re.sub(r"<!-- MONOGRAFIE:START -->.*?<!-- MONOGRAFIE:END -->",

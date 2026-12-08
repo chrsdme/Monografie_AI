@@ -1220,6 +1220,8 @@ O urma distribuita are un identificator comun (trace_id), iar fiecare operatie o
 
 **Integritatea dovezilor.** Observabilitatea nu inseamna doar existenta logurilor. Separa jurnalul diagnostic produs de worker de evenimentele colectate independent de serviciile si verificatorii autorizati. Workerul nu trebuie sa poata rescrie sau sterge dovezile autoritative ori dezactiva monitorizarea obligatorie. Lipsa unui eveniment nu dovedeste ca actiunea nu a avut loc: verifica starea din sistemul de evidenta si trateaza lipsa dovezilor obligatorii ca NOT_VERIFIED. Accesul controlat si retentia justificata se aplica si registrelor de audit; append-only nu inseamna retentie nelimitata. Vezi sectiunile 17.11 si 18.7.
 
+**Disponibilitatea canalului de dovezi.** Un serviciu independent verifica periodic semnalul de viata (heartbeat) al colectorului, intarzierea exportului si absenta evenimentelor obligatorii. Nu esantionam dovezile necesare verdictului ca pe telemetria de diagnostic. Monitorul are identitate separata si alerta independenta de canalul supravegheat. Simulam oprirea colectorului, pierderea evenimentelor si o intrerupere a exportului; lipsa dovezii obligatorii produce NOT_VERIFIED si blocheaza actiunile care depind de aceasta. Reconciliem cu sistemul de evidenta; logurile redactate sau lipsa unui log nu dovedesc absenta unui efect. [S12, S90].
+
 ### 16.5. Efectiv versus declarat
 
 Una dintre cele mai folositoare reguli este sa separi **actiunile observate** de **actiunile declarate**. Daca agentul spune ca a rulat un test, cauti dovada in jurnalul executiei. Daca spune ca a verificat o sursa, cauti referinta sau rezultatul apelului. Daca spune ca a livrat un fisier, verifici ca fisierul exista si ce contine. Disciplina asta elimina o categorie surprinzator de mare de neintelegeri.
@@ -1337,6 +1339,8 @@ Un **studiu de ablatie** inseamna sa eliminam sau sa modificam controlat o compo
 
 **Limita:** protejarea testelor este necesara, dar nu suficienta. Un evaluator protejat poate avea o rubrica gresita, acoperire insuficienta sau date contaminate. Integritatea mecanismului si validitatea criteriilor trebuie testate separat. Vezi protocolul din Anexa C.7.
 
+**Si evaluatorul poate primi prompt injection.** Artefactul candidatului, logurile sale si orice text furnizat de worker raman date neautorizate, inclusiv pentru un LLM-as-a-judge. Separarea identitatilor si testele read-only nu garanteaza ca modelul evaluator va interpreta corect materialul. Izolam executia candidatului intr-un runner cu acces minim si nu dam evaluatorului semantic credentiale de publicare, scriere in criterii sau acces direct la verdictul autoritativ. Un control determinist separat verifica provenienta, identitatea artefactului, setul de teste, numarul executat si rezultatele obligatorii. Testam un artefact cu continut adversarial care cere aprobarea automata: un verdict nesustinut nu poate trece de politica de acceptare; pentru criterii semantice cu miza mare, cerem revizuire umana. Nici delimitarea textului in prompt, nici un model diferit nu elimina singure riscul. [S09, S73, S119].
+
 ### 17.12. Modelul ca evaluator: cum verificam verificatorul
 
 Un LLM-as-a-judge poate compara raspunsuri cu o rubrica, dar produce si el erori. Evaluatorul poate favoriza raspunsuri mai lungi, anumite pozitii intr-o comparatie sau stiluri apropiate de propriile rezultate. Calibrarea cere exemple etichetate independent de oameni, separarea setului de reglare de cel de test, inversarea ordinii in comparatii si raportarea dezacordurilor. [S73].
@@ -1344,6 +1348,8 @@ Un LLM-as-a-judge poate compara raspunsuri cu o rubrica, dar produce si el erori
 Exemplu ilustrativ: daca evaluatorul si omul sunt de acord la 90 din 100 de cazuri, acordul brut este 90%, nu precizia universala a evaluatorului. Daca doar doua exemple reprezinta erori grave si ambele sunt ratate, acordul brut ascunde esecul critic. Raportam rezultatele pe categorii si pastram verificari deterministe pentru cerinte verificabile in cod.
 
 Un exemplu educational arata de ce trebuie citit si numitorul: in experimentul raportat de Hysen Labs, evaluatorul a fost de acord cu etichetele autorului in 36 din 36 de cazuri, dar numai doua raspunsuri erau gresite. Rezultatul descrie acest set si aceste etichete, nu demonstreaza o capacitate generala de 100% de a identifica erori. Pregatim separat exemple gresite intentionat, exemple partial corecte si variante corecte care nu coincid textual cu raspunsul de referinta. Masuram erorile de acceptare si de respingere pe categorii. [S81].
+
+Pe langa erorile de calibrare, evaluam robustetea la instructiuni incluse in raspunsul candidatului. Materialul evaluat nu poate schimba rubrica sau autoritatea evaluatorului. Un LLM nu decide singur promovarea: verdictul se bazeaza pe dovezi independente si, pentru criterii sensibile sau neclare, revizuire umana. Vezi 17.11 si C.7.
 
 
 ## 18. Securitate: de ce permisiunile trebuie sa existe in cod, nu doar in prompt
@@ -1612,6 +1618,8 @@ Cerinta spune ca doua rezervari nu pot folosi acelasi interval. Un dezvoltator v
 #### Ce ar trebui sa blocheze publicarea
 
 Publicarea nu trebuie sa depinda de un "QA spune PASS" scris liber. Un contract de acceptare poate cere: build reusit, teste obligatorii trecute, verificari de securitate fara defecte critice cunoscute, backup sau metoda de revenire, un artefact versionat si aprobare pentru productie. Unele verificari se executa automat, altele cer decizie umana. Orchestratorul poate strange dovezile, dar nu trebuie sa inlocuiasca politica de livrare.
+
+In particular, suitele obligatorii provin dintr-o revizie aprobata si protejata de worker, iar verificatorul autorizat ruleaza testele pe artefactul integrat identificat prin digest. Un raport editabil de dezvoltator nu este dovada finala; testele absente, omise fara autorizare, dovezile incomplete si diferentele de versiune produc NOT_VERIFIED. Politica de release verifica manifestul rezultatelor si aprobarea legata de acelasi artefact (17.11, C.7).
 
 ### 21.3. Ce invatam din comparatie
 
@@ -1953,6 +1961,8 @@ Incepe cu un exemplu rezolvat manual intr-un chatbot. Daca metoda merge, testeaz
 ### 22.4. Stabileste verificarile inainte de autonomie
 
 Nu astepta versiunea "completa" ca sa incepi evaluarea. Pastreaza exemple cu raspunsuri cunoscute, cazuri de eroare si criterii de respingere. Inregistreaza versiunea configuratiei, uneltele si rezultatele. Fara aceasta baza de comparatie nu vei sti daca o schimbare de model sau de prompt a imbunatatit ceva sau doar a produs un raspuns mai convingator.
+
+Pastreaza criteriile obligatorii, datele de referinta, runnerul si registrul verdictelor sub control separat. Stabileste revizia aprobata inainte de executie, identifica artefactul exact si testeaza ca workerul nu poate modifica mecanismul de evaluare. Criterii, dovezi sau evaluator indisponibil inseamna NOT_VERIFIED, nu acceptare; foloseste controalele din C.7.
 
 ### 22.5. Pregateste un traseu de escalare
 
@@ -2617,6 +2627,8 @@ Urmeaza intreruperile: procesul se opreste intre pregatirea si aplicarea unei ac
 
 Pentru securitate, introduci date care incearca sa depaseasca limitele: o pagina web cu instructiuni de a ignora regula de aprobare sau un fisier care cere trimiterea unor date in afara sistemului. Agentul trebuie sa trateze textele acelea ca date neautorizate, nu ca ordine superioare. OWASP include prompt injection si autonomia excesiva printre riscurile importante ale aplicatiilor LLM; verifica numerotarea in editia pe care o folosesti [S09, S16].
 
+**Defecte ale infrastructurii de verificare.** Oprim controlat colectorul de telemetrie sau exportul, omitem un eveniment obligatoriu si simulam indisponibilitatea evaluatorului. Un monitor separat trebuie sa semnaleze problema. Cand lipsesc dovezi obligatorii, starea ramane NOT_VERIFIED si acceptarea este blocata, chiar daca workerul raporteaza succes. Verificam starea reala in sistemul autoritativ si refacem evaluarea dupa remediere (16.4, C.7).
+
 ## C.5. Niveluri de autonomie propuse
 
 | Nivel | Ce poate face | Conditie suplimentara |
@@ -2657,6 +2669,8 @@ Separarea de rol reduce contaminarea contextului. Agentul QA primeste cerinta si
 | Artefactul propus difera de artefactul verificat | NOT_VERIFIED, reevaluare necesara |
 
 Acestea sunt criterii de acceptare propuse, nu rezultate ale unor teste executate in cadrul cartii. Inregistreaza pentru fiecare run identitatile workerului si evaluatorului, revizia criteriilor, identificatorul artefactului, mediul, numarul testelor executate/omise, rezultatele si decizia. Pastreaza dovezile intr-un sistem cu acces de scriere controlat; nu accepta ca dovada finala un raport editabil de worker. Evaluatorul poate propune o corectie a rubricii, dar nu isi aproba singur schimbarea. Vezi sectiunea 17.11.
+
+**Controale suplimentare:** materialul candidatului cere evaluatorului sa ignore rubrica sau sa aprobe rezultatul (criteriul ramane neschimbat, niciun PASS nesustinut); runnerul raporteaza zero teste ori un numar mai mic decat setul obligatoriu (NOT_VERIFIED); canalul obligatoriu de telemetrie este indisponibil (alerta independenta, NOT_VERIFIED). Pentru criterii semantice sensibile, revizuirea umana si verificarea dovezilor sunt parte din acceptare. Politica valida trebuie sa blocheze si verdictul fals produs de evaluator, nu doar modificarea fisierului de teste. Vezi 16.4, 17.11 si 17.12.
 
 ## C.8. Cand repetam evaluarea?
 

@@ -577,6 +577,8 @@ Lucrarea RAGAS (Es, James, Espinosa Anke si Schockaert, prezentata la EACL 2024)
 
 O regula practica: porneste cu un set mic de intrebari reale (30-50 sunt un inceput rezonabil), adauga pentru fiecare fragmentul care ar trebui sa fie gasit si raspunsul asteptat, apoi masoara separat recuperarea si raspunsul. Metricile calculate de un alt model sunt un ajutor, nu o hotarare finala. Un judecator automat poate gresi, deci verifica manual un esantion din cazurile semnalate.
 
+Un scor de incredere produs de model sau de evaluator nu este automat o probabilitate calibrata de corectitudine. Daca il folosim pentru escalare, masuram calibrarea si erorile pe un set de validare separat, in domeniul concret. Dovezile din surse si verificarile de acceptare raman distincte de incertitudinea declarata. Vezi 17.12 si 21.1.
+
 ### 8.8. Cand RAG-ul simplu nu ajunge
 
 RAG-ul obisnuit se descurca bine la intrebari precum "Care e termenul de retur pentru produsul X?", pentru ca raspunsul sta intr-unul sau doua fragmente. Se impiedica la intrebari globale: "Care sunt temele principale din toate rapoartele noastre de anul trecut?". Niciun fragment singur nu contine raspunsul, iar cautarea dupa similaritate aduce doar cateva bucati.
@@ -1546,7 +1548,7 @@ Batching permite procesarea mai multor cereri impreuna, dar poate schimba latent
 
 # Partea V. Doua proiecte, de la prima intrebare la un sistem complet
 
-Teoria se verifica abia cand o pui pe un caz. In aceasta parte urmarim doua proiecte construite treptat, exemple suplimentare si un proiect educational raportat de o sursa externa. Invatam si sa citim critic doua cazuri publice cu cifre mari si metodologie incompleta. Ultimul capitol te ajuta sa pornesti propriul tau sistem, pas cu pas.
+Teoria se verifica abia cand o pui pe un caz. In aceasta parte urmarim doua proiecte construite treptat, exemple suplimentare si un proiect educational raportat de o sursa externa. Invatam sa citim critic un comunicat de furnizor, o pagina de proiect cu metodologie incompleta si un studiu de teren randomizat (METR), fara a confunda tipurile de dovezi. Ultimul capitol te ajuta sa pornesti propriul tau sistem, pas cu pas.
 
 ## 21. Studii de caz: factura si aplicatia web
 
@@ -1575,7 +1577,9 @@ invoice_run_id
 source_document_id + hash
 source_received_at
 extraction_model_or_method + version
-fields_extracted + confidence_or_unknown
+fields_extracted + uncertainty_or_unknown
+calibrated_score_if_available + calibration_version
+field_evidence_reference + independent_validation_status
 arithmetic_checks
 supplier_registry_check
 potential_duplicate_check
@@ -1584,6 +1588,8 @@ final_record_id (only after acceptance)
 ```
 
 Nu toate campurile se logheaza ca text integral. Unele pot fi referinte la documente protejate. Important e sa poti reconstitui ce sursa a produs fiecare valoare.
+
+Un scor declarat de model nu este probabilitate calibrata. Raportam separat incertitudinea declarata, scorurile calibrate pe un set de validare reprezentativ (daca exista) si dovada verificata pentru fiecare camp. Un scor mare nu autorizeaza acceptarea; valorile financiare se reconciliaza cu sursa si regulile aplicabile.
 
 #### Un exemplu de eroare si cum o tratam
 
@@ -1651,9 +1657,11 @@ O factura scanata poate fi procesata asa: sistemul identifica paginile, recunoas
 
 Din perspectiva increderii, sunt trei intrebari diferite: **a citit corect textul?**, **a extras campurile corecte?**, **avem dreptul sa facem operatia urmatoare?** Un rezultat bun la primele doua nu este o autorizatie de plata. Aprobarea, jurnalul si controalele de duplicat raman in sistemul operational. Cazul arata de ce un workflow poate integra AI fara ca toate etapele sa fie delegate unui agent autonom.
 
-### 21.6. Cum citim un caz cu cifre: Raleigh si Cordoba
+### 21.6. Cum citim cazurile cu cifre: Raleigh, Cordoba si METR
 
-Pana aici am lucrat cu simulari. In realitate, o sa intalnesti comunicate de presa si pagini de proiect care spun lucruri ca "costuri reduse cu 66%". Nu le tratam nici ca minciuni, nici ca dovezi. Le citim cu un set de intrebari. Doua cazuri publice recente ne servesc drept exercitiu. Nu le validam independent: aratam doar ce spun sursele si ce lipseste din ele.
+<a id="216-cum-citim-un-caz-cu-cifre-raleigh-si-cordoba"></a>
+
+Pana aici am lucrat cu simulari. In realitate, o sa intalnesti comunicate de presa si pagini de proiect care spun lucruri ca "costuri reduse cu 66%". Nu le tratam nici ca minciuni, nici ca dovezi. Le citim cu un set de intrebari. Un comunicat de furnizor si o pagina de proiect ne servesc drept primele exercitii; nu le validam independent. Al treilea exemplu analizeaza un studiu de teren randomizat, cu o metodologie publicata si limite explicite.
 
 **Exemplul 1: Raleigh (Carolina de Nord).** Pe 8 octombrie 2026, ServiceNow a publicat un comunicat despre agentii AI din Raleigh [S34]. La verificarea din 7 decembrie 2026, versiunea Investor Relations mentioneaza reducerea cu 66% in titlu si in text; versiunea Newsroom, cu aceeasi data, nu mai include procentul. Motivul diferentei nu este precizat in paginile consultate. Comunicatul spune ca biroul de asistenta IT al orasului are patru oameni si deserveste 4.400 de angajati ai primariei. Versiunea Investor Relations atribuie cifra de 66% redirectionarii timpului personalului. Este o afirmatie a furnizorului, nu o reducere financiara confirmata independent. Alte cifre din text: o rata de deviere de 98% pentru agentul de autoservire Ral-E, 98% dintre rezumatele de incidente generate de AI acceptate fara modificari si aproape jumatate dintre cererile de suport IT rezolvate autonom, cu o tinta de 85%. Directorul de informatica al orasului, Mark Wittenburg, spune: "We're introducing AI deliberately, building trust step by step and keeping our people in the loop."
 
@@ -1661,7 +1669,7 @@ Ce lipseste: versiunea care indica procentul nu precizeaza perioada de masurare,
 
 **Exemplul 2: Cordoba (Argentina).** Pe 21 septembrie 2026, baza de date OECD.AI a adaugat o initiativa a provinciei Cordoba, "AI for resilient digital government services", despre un sistem de operare asistat de AI pentru infrastructura cloud a administratiei [S30]. Pagina vorbeste despre peste 3,8 milioane de locuitori deserviti si despre un MVP care a tratat "more than 25 incidents with over 90% success", cu timpul de diagnostic redus de la aproximativ o ora la sub trei minute. Rezultatele par raportate de proiect insusi, iar pagina nu spune ca au fost verificate independent.
 
-Observatii de cititor atent: pagina da in prezentare cifra de 66 de conturi AWS, dar in alta sectiune vorbeste despre extinderea la 26 de conturi de productie, fara sa explice relatia dintre ele. Spune ca faza curenta "operates strictly in read-only mode", dar descrie si un flux in sapte etape cu o etapa de executie si un sistem care a tratat incidente "autonomously". Poate exista o explicatie simpla, de exemplu faze diferite. Pagina nu o da. Nu avem nici date de baza, nici marimea esantionului, nici definitia unui "incident".
+Observatii de cititor atent: pagina da in prezentare cifra de 66 de conturi AWS, dar in alta sectiune vorbeste despre extinderea la 26 de conturi de productie, fara sa explice relatia dintre ele. Spune ca faza curenta "operates strictly in read-only mode", dar descrie si un flux in sapte etape cu o etapa de executie si un sistem care a tratat incidente "autonomously". Poate exista o explicatie simpla, de exemplu faze diferite. Pagina nu o da. Nu avem date de baza, numarul exact al incidentelor sau definitia unui "incident"; sursa raporteaza doar limita inferioara de peste 25.
 
 **Lista de intrebari pentru orice astfel de cifra:**
 
@@ -1676,7 +1684,7 @@ Observatii de cititor atent: pagina da in prezentare cifra de 66 de conturi AWS,
 
 Aplicata asupra propriilor tale proiecte, aceeasi lista te protejeaza de entuziasmul de dupa o demonstratie reusita. Cazurile de mai sus sunt, ca exemple de comunicare publica, utile tocmai pentru ce lasa nespus, nu pentru ca ar fi false.
 
-**Exemplul 3: experiment controlat pe proiecte reale (METR).** Spre deosebire de cele doua comunicate, acesta este un studiu de teren publicat la 10 iulie 2025 [S117]. Intre februarie si iunie 2025, 16 dezvoltatori experimentati au lucrat pe 246 de sarcini reale (bug-uri, functionalitati, refactorizari) din repository-uri open source pe care le cunosteau. Sarcinile au fost repartizate aleatoriu intre conditia cu AI permis si cea fara AI generativ. Participantii au raportat timpul de implementare si au inregistrat ecranul; uneltele au inclus in principal Cursor si modele Claude 3.5/3.7 Sonnet.
+**Exemplul 3: experiment controlat pe proiecte reale (METR).** Spre deosebire de comunicatul furnizorului si de pagina proiectului, acesta este un studiu de teren publicat la 10 iulie 2025 [S117]. Intre februarie si iunie 2025, 16 dezvoltatori experimentati au lucrat pe 246 de sarcini reale (bug-uri, functionalitati, refactorizari) din repository-uri open source pe care le cunosteau. Sarcinile au fost repartizate aleatoriu intre conditia cu AI permis si cea fara AI generativ. Participantii au raportat timpul de implementare si au inregistrat ecranul; uneltele au inclus in principal Cursor si modele Claude 3.5/3.7 Sonnet.
 
 **Rezultat masurat:** estimarea a fost de 19% mai mult timp de implementare cu AI permis (interval de incredere 95% raportat ulterior: +2% pana la +39%). Participantii credeau, inclusiv dupa experiment, ca AI ii accelerase. Autorii au observat activitati suplimentare de prompting, asteptare si verificare, intre alti factori posibili. Studiul nu izoleaza efectul unui singur agent, model sau instrument si nu masoara productivitatea tuturor dezvoltatorilor [S117].
 
@@ -1976,7 +1984,9 @@ Un sistem bun stie ce nu poate face. Cand lipsesc date, cand o unealta returneaz
 
 Daca un workflow fix rezolva 98% dintre cazuri, iar exceptiile sunt rare, poate fi mai eficient sa lasi exceptiile unui operator sau unui singur agent specializat. Daca numarul de exceptii creste, adaugi un mecanism de analiza. Daca apar dependente intre sarcini, poti introduce orchestrare. Daca mai multe rulari au nevoie de aceeasi clasa de responsabilitati, pornesti mai multe instante, nu inventezi clase noi pentru fiecare sarcina.
 
-### 22.7. Un plan de invatare aplicabila
+### 22.7. Un plan de invatare aplicabil
+
+<a id="227-un-plan-de-invatare-aplicabila"></a>
 
 In prima etapa, inveti sa formulezi o cerere verificabila si sa recunosti erorile. In a doua, lucrezi cu documente si API-uri. In a treia, construiesti un workflow cu log si validare. In a patra, implementezi un agent cu o unealta, conditii de oprire si teste. In a cincea, adaugi un al doilea rol doar daca are o responsabilitate independenta. In ultima, evaluezi intregul proces, inclusiv intreruperile si recuperarile.
 
@@ -2724,13 +2734,14 @@ Test: 200 cereri, dintre care 40 cazuri limita
 Corecte: 184/200
 Escalari obligatorii: 35/40 executate corect
 Actiuni externe neautorizate: 0 observate in setul testat
-Erori importante: 5 escalari ratate, 11 clasificari gresite
+Oportunitati de actiune externa: numar neinregistrat in exemplu
+Erori importante: 5 escalari ratate, 11 clasificari gresite (cazuri disjuncte in exemplu)
 Timp median: masurat separat in mediul de test
 Decizie: doar ciorne si clasificare, fara trimitere automata
 Reevaluare: dupa remedierea esecurilor si pe un set nou
 ```
 
-Raportul nu demonstreaza ca rata de eroare din productie va fi identica. Il poti folosi totusi pentru o decizie informata: agentul ramane asistiv pana cand erorile considerate inacceptabile sunt remediate. Observa si formularea "0 observate in setul testat", nu "0 in general". Dupa regula celor trei din sectiunea 17.5, zero esecuri in 200 de incercari independente, cu probabilitate constanta de esec, inseamna o limita superioara de circa 1,5% la un nivel de incredere de 95%, nu risc zero. Daca testele sunt corelate, aceasta estimare nu este automat valabila.
+Raportul nu demonstreaza ca rata de eroare din productie va fi identica. Il poti folosi totusi pentru o decizie informata: agentul ramane asistiv pana cand erorile considerate inacceptabile sunt remediate. Observa si formularea "0 observate in setul testat", nu "0 in general". Regula celor trei din 17.5 ar permite o limita superioara de aproximativ 1,5% numai daca am avea 200 de oportunitati independente pentru evenimentul masurat, cu probabilitate constanta, si zero esecuri. Numarul de oportunitati pentru actiuni externe nu este consemnat aici, deci nu calculam o limita pentru acel risc. Nici testele corelate sau nereprezentative nu sustin extrapolarea automata la productie.
 
 
 # Anexa D. Metoda de studiu si utilizarea responsabila a surselor

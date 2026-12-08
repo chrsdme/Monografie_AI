@@ -24,13 +24,17 @@ source: "https://github.com/chrsdme/Monografie_AI"
 
 ## Nota editoriala
 
-Aceasta lucrare nu cere experienta de programare si nu face reclama niciunei platforme. Poti folosi un chatbot in browser, o aplicatie instalata, o linie de comanda sau un sistem construit prin API. Principiile raman aceleasi. Se schimba doar interfetele, permisiunile, costurile si uneltele la indemana.
+Pentru traseul introductiv nu ai nevoie de experienta de programare; sectiunile de implementare presupun insa cunostinte elementare de cod, HTTP, JSON si uneori matematica. Lucrarea nu face reclama niciunei platforme. Poti folosi un chatbot in browser, o aplicatie instalata, o linie de comanda sau un sistem construit prin API. Principiile raman aceleasi. Se schimba doar interfetele, permisiunile, costurile si uneltele la indemana.
 
-Textul este scris intentionat fara diacritice, in romana de zi cu zi. Termenii englezesti raman acolo unde o traducere i-ar face greu de recunoscut in documentatie. Fiecare este explicat la prima aparitie si reluat in glosar. Exemplele de sisteme si rezultatele de test sunt ilustrative: nu sunt rapoarte despre o implementare reala, iar acolo unde ceva este simulare, o spunem. Afirmatiile istorice si tehnice trimit la surse care pot fi verificate, marcate cu [S01], [S02] si asa mai departe, iar lista lor completa se afla la final.
+Textul este scris intentionat fara diacritice, in romana de zi cu zi. Termenii englezesti raman acolo unde o traducere i-ar face greu de recunoscut in documentatie. Fiecare este explicat la prima aparitie si reluat in glosar. Exemplele didactice sunt ilustrative; unde prezentam un studiu empiric extern, precizam sursa si limitele. Afirmatiile istorice si tehnice trimit la surse care pot fi verificate, marcate cu [S01], [S02] si asa mai departe, iar lista lor completa se afla la final.
 
 Nu vrem sa prezentam AI-ul ca pe un angajat perfect si nici ca pe un pericol inevitabil. Ne intereseaza ce poate face, ce nu poate dovedi singur si cum construim mecanisme care transforma o demonstratie reusita intr-un proces pe care te poti baza.
 
 Pe langa materialele documentate si citate, in aceasta lucrare au intrat si materiale personale, nepublicate, folosite doar ca parte de context. Pentru ele nu oferim nume sau surse exacte.
+
+**Traseu pentru incepatori.** Citeste capitolele 1-5 pentru concepte, fara obligatia de a reproduce formulele de attention din capitolul 2. Continua cu 6.1-6.7, 9, 12, 17.1-17.3, 18.1-18.3 si exemplele din capitolul 21. Daca un termen e nou, foloseste [glosarul din Anexa A](https://chrsdme.github.io/Monografie_AI/anexe/glosar/). Revino la detaliile matematice cand ai nevoie de ele.
+
+**Traseu pentru constructori (Builder).** Dupa fundamente, parcurge capitolele 6-15 pentru proiectare, 16-20 pentru operare si verificare, apoi 21-22 pentru aplicatii. Capitolul 22 presupune ca poti citi exemple de cod si intelegi apelurile API. Incepe cu o unealta read-only si un test de acceptare. Anexele B si C ofera sabloane si un protocol de evaluare.
 
 ## Cum se citeste aceasta carte
 
@@ -490,6 +494,8 @@ Pe 9 decembrie 2025, Anthropic a donat MCP catre Agentic AI Foundation, un fond 
 Specificatia evolueaza. Versiunea de protocol 2026-07-28 marcheaza, de exemplu, mecanismele *sampling* si *logging* ca depreciate [S07]. Pentru un sistem real, verifica versiunea pe care o implementezi.
 
 MCP nu este nici obligatoriu. O functie Python apelata direct poate fi cea mai simpla unealta pentru un proiect mic. Protocolul isi arata valoarea cand ai nevoie de interoperabilitate intre aplicatii si servicii.
+
+**MCP versus A2A.** MCP conecteaza aplicatia AI la unelte si surse de context. A2A (Agent2Agent) standardizeaza interactiunea dintre agenti implementati independent: descoperire, mesaje, stari ale sarcinilor si artefacte. Protocoalele sunt complementare. Un agent de facturare poate folosi MCP pentru a citi o factura si A2A pentru a cere unui agent contabil sa o verifice. Niciunul nu inlocuieste autorizarea sau verificarea rezultatului. Vezi [sectiunea 14.5](https://chrsdme.github.io/Monografie_AI/partea-3/14-orchestrare/#145-modele-de-coordonare) [S113].
 
 ### 7.5. Unelte care doar citesc si unelte care schimba lumea
 
@@ -1039,6 +1045,10 @@ Tiparele acestea sunt prezentate si in ghidul Anthropic despre agenti eficienti,
 
 Cand agentii vin de la furnizori diferiti, apare nevoia unui limbaj comun intre ei. Protocolul **A2A** (*Agent2Agent*), dezvoltat initial de Google si gazduit acum de Linux Foundation, urmareste sa standardizeze comunicarea intre agenti, iar versiunea 1.0 este prima sa specificatie stabila [S37]. Ca la orice standard, avantajul real apare cand cel putin doua sisteme diferite il implementeaza si il testezi in mediul tau.
 
+**Cum arata o interactiune A2A.** Un Agent Card descrie identitatea, interfetele, capabilitatile si cerintele de securitate ale agentului. Clientul transmite un mesaj autorizat. Serverul poate raspunde direct printr-un Message sau poate crea un Task cu identificator, stare si eventuale artefacte (rezultate). Clientul poate consulta starea sau primi actualizari, in functie de capabilitatile negociate. Specificatia defineste inclusiv operatii de anulare; verifica versiunea si suportul implementarii [S113].
+
+Exemplu didactic: agentul A cere agentului B sa verifice o factura si transmite doar datele autorizate. B returneaza rezultatul si dovezile. Daca raspunsul se pierde, A consulta starea folosind identificatorul disponibil, nu presupune ca sarcina nu a rulat. Un Agent Card declara capabilitati, nu certifica increderea, iar un Task finalizat nu dovedeste corectitudinea facturii. Orchestratorul ramane responsabil pentru autorizare, bugete, reconciliere si acceptare. Pentru agenti din acelasi proces, apelurile locale sau o coada pot fi mai simple. Vezi si sectiunea 7.4.
+
 ### 14.6. Acelasi model, mai multi agenti
 
 Un serviciu de inferenta poate raspunde cererilor pentru Research, Development si QA. Fiecare configuratie trimite modelului instructiuni si contexte diferite. **Nu pornim neaparat trei copii ale greutatilor modelului.** Serviciul poate programa cererile in serie, poate face batching sau le poate procesa concurent, in limitele infrastructurii.
@@ -1116,6 +1126,8 @@ Task Packet -> Worker (context nou)
 ### 15.1. De ce au aparut denumiri diferite
 
 Pe masura ce aplicatiile cu LLM-uri au trecut de la un singur raspuns la procese care dureaza, atentia inginerilor s-a mutat spre probleme mai largi. Intai am optimizat cererea. Apoi ne-am intrebat ce context trebuie trimis. Apoi ce mediu ii dam modelului, cum controlam actiunile si cum verificam ciclurile repetate. Termenii **prompt engineering**, **context engineering**, **harness engineering** si **loop engineering** descriu niveluri care se suprapun partial. Nu sunt patru etape istorice oficiale prin care trece fiecare proiect.
+
+Unde intra **Intent Engineering**? In aceasta lucrare il tratam ca pe o preocupare transversala care preceda si informeaza cele patru discipline: stabileste problema, rezultatul dorit, constrangerile si dovezile necesare pentru acceptare. Intent nu este exclus din arhitectura, iar clasificarea din capitol nu este o taxonomie universala. De exemplu, obiectivul nu este "modifica formularul", ci "previne rezervarile duble fara a respinge rezervarile valide"; promptul formuleaza sarcina, contextul include regulile si testele, harness-ul controleaza modificarile, iar bucla se opreste pe baza dovezilor sau a unei limite explicite. Vezi [sectiunea 6.7](https://chrsdme.github.io/Monografie_AI/partea-2/06-prompturi-instructiuni-briefuri/#67-intent-engineering-de-la-cerere-la-obiectiv-verificabil) si Anexa B.8 [S42, S43].
 
 ### 15.2. Prompt engineering
 

@@ -336,8 +336,8 @@
       "path": "fragments/BOOK-0052.md"
     },
     "BOOK-0053": {
-      "source_sha256": "f8a0d51b71014a2609c62302e8d855b4770893b63964b926b6b2c152d6641eaf",
-      "translation_sha256": "30d59fcb3779e734999bdbdab5150471ec0306a7c941a42b137999c0dc187a53",
+      "source_sha256": "716177c72290567f390b00a99b8d3873a8d7ecf8eb607fcd0f0b812020bc63a1",
+      "translation_sha256": "216ac921e377f00876c69f19284cdfc5fcd0692b81621e171f09726108ae2b77",
       "status": "draft",
       "path": "fragments/BOOK-0053.md"
     },
@@ -762,8 +762,8 @@
       "path": "fragments/BOOK-0117.md"
     },
     "BOOK-0118": {
-      "source_sha256": "528764a3ef3c729695042e52dfaa55d8e66d681241f981cb754c1b47230d53ad",
-      "translation_sha256": "15852d43d9bd97b953f38cb2fbbd4b8bfa3eac0dc5ebae8353f05e152af49581",
+      "source_sha256": "cf42b982868bc851d2c9a673d1877d02cd5bf3545ef382a646f413233375a4d7",
+      "translation_sha256": "063d5a4615c1ef9188a7b0f4cd059bb1b700bcb1378412ea3407d6ba0d838d3f",
       "status": "draft",
       "path": "fragments/BOOK-0118.md"
     },
@@ -816,8 +816,8 @@
       "path": "fragments/BOOK-0126.md"
     },
     "BOOK-0127": {
-      "source_sha256": "3b9575fb2fbce4a1055f9b651880fc6998f28a9237305285c0aff169fb19bd03",
-      "translation_sha256": "d7482ab61fc10ec2ed7b5ecd26c1feaa0102a4ce5c954076538f68d320e07c80",
+      "source_sha256": "388f6b68d186ed7c79d3203c287068ca593fab7262b1ff0ab0386300130a3db4",
+      "translation_sha256": "96c4de673e085170da9116e24b312f9e7f6d5e8071aef3e4017ecbef2d579597",
       "status": "draft",
       "path": "fragments/BOOK-0127.md"
     },
@@ -1518,8 +1518,8 @@
       "path": "fragments/BOOK-0002.md"
     },
     "BOOK-0003": {
-      "source_sha256": "6287bd8175b8d8a4ed37390e2484cc13554cb57203bdfb1bd426e89d5ca6f787",
-      "translation_sha256": "d99b69d86373e3ed4cef09ec5dd1ac07ff42f10b56b3827a3822c3fb8ffb2972",
+      "source_sha256": "fb0032f90f3fa9b30828c5cba29a880ef51a58515d7f91faae25d7565e60fffb",
+      "translation_sha256": "7324096118c1b6c7548b544ebd109e2713d25762575019901eb716b46a905cab",
       "status": "draft",
       "path": "fragments/BOOK-0003.md"
     },

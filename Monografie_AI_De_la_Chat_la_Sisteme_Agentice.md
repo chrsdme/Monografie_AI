@@ -1206,6 +1206,10 @@ Logurile trebuie sa si poata fi corelate. Daca o cerere trece prin trei servicii
 
 O urma distribuita are un identificator comun (trace_id), iar fiecare operatie observabila are un span_id; operatiile copil pot indica span-ul parinte. In executia paralela, duratele span-urilor se pot suprapune: suma lor nu este durata observata de utilizator. Pentru investigatii salvam starea finala, tipul erorii, versiunea modelului si a configuratiei, consumul raportat si indicatori de timp. Nu inregistram automat toate argumentele si rezultatele in clar. Telemetria trebuie filtrata inainte de export, cu reguli de acces si pastrare. [S12, S90].
 
+**Redactarea telemetriei.** Porneste de la o lista de campuri permise, nu de la colectarea integrala a prompturilor. In aplicatie, inainte de persistare si export, elimina secretele, antetele de autentificare, continutul documentelor si identificatorii personali care nu sunt necesari; regulile din colector reprezinta un al doilea strat. OpenTelemetry Collector ofera procesoare de filtrare, transformare si redactare [S116]. Verifica separat loguri, span-uri, evenimente, atribute si erori, inclusiv text liber. Foloseste date sintetice si verifica daca destinatia de telemetrie sau logurile de eroare primesc valorile originale. Un hash sau identificator pseudonimizat nu garanteaza anonimizarea.
+
+**Retentie.** Stabileste pentru fiecare categorie scopul, proprietarul, durata, mecanismul de expirare si exceptiile. Un prototip ar putea propune, spre exemplu, 7 zile pentru trace-uri redactate, 30 de zile pentru metadate operationale si 90 de zile pentru agregate realmente anonime. Acestea sunt exemple de proiectare, nu termene legale; continutul brut poate avea retentie zero daca nu este necesar. Verifica periodic expirarea in stocarea principala, exporturi si servicii externe. Vezi sectiunea 18.7 pentru stergerea datelor si derivatelor [S114, S115].
+
 ### 16.5. Efectiv versus declarat
 
 Una dintre cele mai folositoare reguli este sa separi **actiunile observate** de **actiunile declarate**. Daca agentul spune ca a rulat un test, cauti dovada in jurnalul executiei. Daca spune ca a verificat o sursa, cauti referinta sau rezultatul apelului. Daca spune ca a livrat un fisier, verifici ca fisierul exista si ce contine. Disciplina asta elimina o categorie surprinzator de mare de neintelegeri.
@@ -1362,6 +1366,20 @@ Poti lasa un agent sa scrie o ciorna fara aprobare. Poti lasa executarea testelo
 Daca sistemul tau se adreseaza utilizatorilor din Uniunea Europeana, Regulamentul (UE) 2024/1689 privind inteligenta artificiala (AI Act) este relevant. Calendarul lui s-a modificat de curand, deci ia in calcul doar surse oficiale. In linii mari: regulamentul a intrat in vigoare la 1 august 2024, interdictiile se aplica din 2 februarie 2025, obligatiile pentru modelele de uz general din 2 august 2025, iar regulile de transparenta de la articolul 50 si aplicarea lor de catre autoritati din 2 august 2026 [S31]. Pachetul "AI Omnibus", intrat in vigoare la 27 iulie 2026, a mutat termenele pentru anumite sisteme cu risc ridicat: la 2 decembrie 2027 pentru cele din Anexa III si la 2 august 2028 pentru cele din Anexa I [S32].
 
 Aceasta sectiune este o orientare, nu consultanta juridica. Pentru un produs real, verifica textul in vigoare si, la nevoie, cere avizul unui jurist. Si un sfat de metoda: leaga fiecare cerinta legala de un control tehnic pe care il poti arata (jurnal, aprobare, evaluare), ca sa poti demonstra ce ai facut, nu doar ce ai intentionat.
+
+**Date personale: de la colectare la stergere.** Protectia datelor este distincta de AI Act. Pentru date personale supuse GDPR in UE, articolele 5 si 17 trateaza limitarea stocarii si dreptul la stergere, cu conditii si exceptii [S118]. In UK, ghidurile ICO explica faptul ca nu exista o durata universala de retentie si ca datele din backup trebuie puse in afara utilizarii atunci cand stergerea imediata nu este fezabila [S114, S115]. Defineste scopul si temeiul prelucrarii, minimizeaza datele trimise modelului si documenteaza furnizorii si destinatarii, inclusiv politicile lor de retentie si stergere.
+
+Un document personal poate genera text OCR, fragmente, embeddings, indexuri vectoriale si lexicale, rezumate, memorie de agent, cache, trace-uri, exporturi, replici si backup-uri. Stergerea originalului nu dovedeste ca derivatii au disparut. Leaga obiectele prin identificatori de provenienta (document, subiect si tenant, cu acces controlat); nu presupune ca vectorii nu mai sunt date personale.
+
+**Flux de stergere verificabil (model de proiectare):**
+
+1. Autentifica solicitantul, verifica dreptul si domeniul cererii, apoi suspenda utilizarea datelor vizate pentru a preveni reaparitia lor in indexuri.
+2. Inventariaza obiectele prin provenienta; sterge sau restrange accesul conform temeiului aplicabil in stocarea sursa, derivate, memorie, indexuri, cache, loguri si exporturi. Actualizeaza replicile si cere actiunea necesara furnizorilor, unde se aplica.
+3. Invalideaza cache-urile si reindexeaza daca motorul nu garanteaza eliminarea efectiva. Verifica procesele asincrone: o sarcina veche nu trebuie sa recreeze datele sterse.
+4. Pentru backup-uri care nu pot fi modificate selectiv, limiteaza accesul si utilizarea pana la expirare, documenteaza termenul si aplica din nou registrul minimal de stergeri inainte de restaurarea serviciului in productie. Testeaza procedura printr-o restaurare izolata. Nu confunda aceasta masura cu stergerea fizica imediata.
+5. Inregistreaza stari distincte: solicitare primita, date active sterse, actiuni externe in asteptare, backup in afara utilizarii sau expirat, exceptie legala ori esec. Pastreaza numai dovezile necesare, cu retentie proprie. Nu declara "sters peste tot" fara dovezi pentru fiecare destinatie.
+
+**Test de acceptare:** foloseste o persoana fictiva si un document cu identificator unic, executa ingestie, recuperare, logare si backup de test, apoi stergere. Verifica imposibilitatea recuperarii in cautare lexicala/vectoriala, memorie, cache si exporturi si lipsa reaparitiei dupa restaurare. Un rezultat negativ al unei singure cautari nu dovedeste eliminarea fizica. Daca datele au fost folosite la antrenarea unui model, stergerea din RAG nu le elimina automat din ponderi; solicita evaluare separata. Acest flux este ilustrativ, nu o certificare de conformitate.
 
 ### 18.8. Separarea datelor cand aceeasi aplicatie deserveste mai multi clienti
 
@@ -1610,6 +1628,14 @@ Observatii de cititor atent: pagina da in prezentare cifra de 66 de conturi AWS,
 8. **Exista o a doua sursa?** Fara ea, retii cifra ca "afirmata de", nu ca "dovedita".
 
 Aplicata asupra propriilor tale proiecte, aceeasi lista te protejeaza de entuziasmul de dupa o demonstratie reusita. Cazurile de mai sus sunt, ca exemple de comunicare publica, utile tocmai pentru ce lasa nespus, nu pentru ca ar fi false.
+
+**Exemplul 3: experiment controlat pe proiecte reale (METR).** Spre deosebire de cele doua comunicate, acesta este un studiu de teren publicat la 10 iulie 2025 [S117]. Intre februarie si iunie 2025, 16 dezvoltatori experimentati au lucrat pe 246 de sarcini reale (bug-uri, functionalitati, refactorizari) din repository-uri open source pe care le cunosteau. Sarcinile au fost repartizate aleatoriu intre conditia cu AI permis si cea fara AI generativ. Participantii au raportat timpul de implementare si au inregistrat ecranul; uneltele au inclus in principal Cursor si modele Claude 3.5/3.7 Sonnet.
+
+**Rezultat masurat:** estimarea a fost de 19% mai mult timp de implementare cu AI permis (interval de incredere 95% raportat ulterior: +2% pana la +39%). Participantii credeau, inclusiv dupa experiment, ca AI ii accelerase. Autorii au observat activitati suplimentare de prompting, asteptare si verificare, intre alti factori posibili. Studiul nu izoleaza efectul unui singur agent, model sau instrument si nu masoara productivitatea tuturor dezvoltatorilor [S117].
+
+**Ce a mers prost in masurarea ulterioara:** la 24 februarie 2026, METR a explicat ca al doilea experiment avea probleme de selectie (dezvoltatori sau sarcini care evitau conditia fara AI), schimbarea remuneratiei si dificultati de masurare a timpului cand ruleaza mai multi agenti simultan. Datele sugerau o posibila accelerare, dar autorii au apreciat ca nu permit o estimare fiabila a efectului curent [S117]. Rezultatul din 2025 este o observatie istorica, nu o estimare pentru modelele de astazi.
+
+**Lectie pentru arhitectura:** inregistreaza timpul total pana la acceptare, inclusiv asteptare, verificare, corectii si reexecutare; compara sarcini reprezentative si calitatea rezultatelor, nu doar tokeni sau numarul de agenti. Raporteaza separat esecurile si cazurile omise. Acesta este un studiu extern masurat, nu o executie proprie a monografiei si nici o demonstrare a unui sistem complet autonom.
 
 ### 21.7. Studiul de caz E: acelasi retur prin trei arhitecturi
 
@@ -3033,6 +3059,18 @@ Aceasta sectiune descrie modificarile introduse dupa editia 1.1. E.2 pastreaza s
 **[S111] Hysen Labs (2026).** *What is a Source-available license?* https://hysenlabs.com/learn/source-available-license . Material secundar; criteriile open source verificate separat. Consultat la 7 decembrie 2026.
 
 **[S112] Hysen Labs (2026).** *What is Self-hosting?* https://hysenlabs.com/learn/self-hosting . Responsabilitatile operationale; self-hosting nu presupune detinerea fizica a serverului. Consultat la 7 decembrie 2026.
+
+**[S113] A2A Protocol (f.d.).** *Protocol specification.* https://a2a-protocol.org/latest/specification/ . Agent Card, mesaje, sarcini, artefacte, securitate si interoperabilitate. Consultat la 8 decembrie 2026.
+
+**[S114] Information Commissioner's Office (f.d.).** *Principle (e): Storage limitation.* https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/storage-limitation/ . Retentie justificata in UK GDPR; consultat la 8 decembrie 2026.
+
+**[S115] Information Commissioner's Office (f.d.).** *Right to erasure.* https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/individual-rights/right-to-erasure/ . Conditii, exceptii si backup-uri; consultat la 8 decembrie 2026.
+
+**[S116] OpenTelemetry (f.d.).** *Handling sensitive data.* https://opentelemetry.io/docs/security/handling-sensitive-data/ . Minimizare si procesarea telemetriei sensibile; consultat la 8 decembrie 2026.
+
+**[S117] Becker, J., Rush, N., Barnes, B. si Rein, D. (2025).** *Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity.* https://arxiv.org/abs/2507.09089 . Studiu de teren randomizat; raportul din 10 iulie 2025: https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/ . Actualizarea metodologica din 24 februarie 2026: https://metr.org/blog/2026-02-24-uplift-update/ . Consultate la 8 decembrie 2026.
+
+**[S118] Uniunea Europeana (2016).** *Regulamentul (UE) 2016/679 (GDPR).* https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng/ . Articolele 5, 17 si 19; consultat la 8 decembrie 2026.
 
 
 ## Nota privind materialele folosite

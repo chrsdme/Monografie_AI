@@ -128,7 +128,7 @@
 
 <a id="s32"></a>
 
-**[S32] Comisia Europeana (2026).** *AI Omnibus enters into force.* 27 iulie. <https://digital-strategy.ec.europa.eu/en/news/ai-omnibus-enters-force> . Schimbari ale calendarului pentru anumite sisteme cu risc ridicat.
+**[S32] Comisia Europeana (2026).** *AI Omnibus enters into force.* 27 iulie. <https://digital-strategy.ec.europa.eu/en/news/ai-omnibus-enters-force> . Schimbari ale calendarului pentru anumite sisteme cu risc ridicat. Text consolidat la 27 iulie 2026, art. 111 si 113: <https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng> . Consultat la 8 decembrie 2026.
 
 <a id="s33"></a>
 
@@ -180,11 +180,7 @@
 
 <a id="s45"></a>
 
-<a id="s45"></a>
-
 **[S45] Suchy, B., Quinn, J., Ewing, E., Newth, O. si Rensin, D. (2026).** *Introducing the Elephant-Goldfish Model plugin: scaling design-driven AI software development.* Google Open Source Blog, 22 octombrie. <https://opensource.googleblog.com/2026/10/introducing-elephant-goldfish-model-plugin.html> . Anuntul primar despre obiective, roluri, etape si utilizarea interna declarata de Google. Consultat la 26 octombrie 2026.
-
-<a id="s46"></a>
 
 <a id="s46"></a>
 
@@ -192,17 +188,11 @@
 
 <a id="s47"></a>
 
-<a id="s47"></a>
-
 **[S47] Google (2026).** *EGM Setup & Workflow Guide.* <https://github.com/google/elephant-goldfish-model/blob/main/docs/getting_started.md> . Flux de lucru si limitele aplicarii proportional cu sarcina. Consultat la 26 octombrie 2026.
 
 <a id="s48"></a>
 
-<a id="s48"></a>
-
 **[S48] Rasmussen, P., Paliychuk, P., Beauvais, T., Ryan, J. si Chalef, D. (2025).** *Zep: A Temporal Knowledge Graph Architecture for Agent Memory.* arXiv:2501.13956. <https://arxiv.org/abs/2501.13956> . Lucrare despre reprezentarea temporala a memoriei agentilor; rezultatele experimentale sunt raportate de autori, nu validate aici independent.
-
-<a id="s49"></a>
 
 <a id="s49"></a>
 
@@ -499,4 +489,4 @@ Pe langa materialele documentate si citate mai sus, in aceasta lucrare intra si 
 
 ---
 
-*Sfarsitul editiei 1.3.4. Acest fisier Markdown este sursa editabila a lucrarii; versiunea web si PDF-ul se regenereaza din aceeasi revizie.*
+*Sfarsitul editiei 1.3.5. Acest fisier Markdown este sursa editabila a lucrarii; versiunea web si PDF-ul se regenereaza din aceeasi revizie.*

@@ -4,7 +4,7 @@
 
 ## 1.1. AI nu este un singur obiect
 
-"Inteligenta artificiala" aduna la un loc metode prin care programele fac lucruri pe care le asociem de obicei cu perceptia, clasificarea, predictia, generarea de continut sau luarea deciziilor. Un filtru de spam, un sistem care recunoaste imagini si un chatbot modern sunt toate AI, dar nu seamana intre ele. Unele merg pe reguli scrise de oameni. Altele folosesc modele invatate din exemple. Multe le combina pe amandoua.
+"Inteligenta artificiala" aduna la un loc metode prin care programele fac lucruri pe care le asociem de obicei cu perceptia, clasificarea, predictia, generarea de continut sau luarea deciziilor. Un filtru de spam bazat pe un model, un sistem care recunoaste imagini si un chatbot modern sunt toate AI, dar nu seamana intre ele. Unele merg pe reguli scrise de oameni. Altele folosesc modele invatate din exemple. Multe le combina pe amandoua.
 
 De exemplu, o regula poate muta toate mesajele primite de la o anumita adresa intr-un dosar. Pentru a grupa emailuri dupa ceea ce solicita oamenii, chiar cand folosesc formulari diferite, un model antrenat poate fi util. In primul caz aplicam o conditie fixa; in al doilea interpretam continutul, dar putem si gresi. O regula simpla nu reprezinta automat inteligenta artificiala.
 

@@ -25,7 +25,9 @@ invoice_run_id
 source_document_id + hash
 source_received_at
 extraction_model_or_method + version
-fields_extracted + confidence_or_unknown
+fields_extracted + uncertainty_or_unknown
+calibrated_score_if_available + calibration_version
+field_evidence_reference + independent_validation_status
 arithmetic_checks
 supplier_registry_check
 potential_duplicate_check
@@ -34,6 +36,8 @@ final_record_id (only after acceptance)
 ```
 
 Nu toate campurile se logheaza ca text integral. Unele pot fi referinte la documente protejate. Important e sa poti reconstitui ce sursa a produs fiecare valoare.
+
+Un scor declarat de model nu este probabilitate calibrata. Raportam separat incertitudinea declarata, scorurile calibrate pe un set de validare reprezentativ (daca exista) si dovada verificata pentru fiecare camp. Un scor mare nu autorizeaza acceptarea; valorile financiare se reconciliaza cu sursa si regulile aplicabile.
 
 ### Un exemplu de eroare si cum o tratam
 
@@ -73,6 +77,8 @@ Cerinta spune ca doua rezervari nu pot folosi acelasi interval. Un dezvoltator v
 
 Publicarea nu trebuie sa depinda de un "QA spune PASS" scris liber. Un contract de acceptare poate cere: build reusit, teste obligatorii trecute, verificari de securitate fara defecte critice cunoscute, backup sau metoda de revenire, un artefact versionat si aprobare pentru productie. Unele verificari se executa automat, altele cer decizie umana. Orchestratorul poate strange dovezile, dar nu trebuie sa inlocuiasca politica de livrare.
 
+In particular, suitele obligatorii provin dintr-o revizie aprobata si protejata de worker, iar verificatorul autorizat ruleaza testele pe artefactul integrat identificat prin digest. Un raport editabil de dezvoltator nu este dovada finala; testele absente, omise fara autorizare, dovezile incomplete si diferentele de versiune produc NOT_VERIFIED. Politica de release verifica manifestul rezultatelor si aprobarea legata de acelasi artefact (17.11, C.7).
+
 ## 21.3. Ce invatam din comparatie
 
 La facturi, valoarea principala vine din extragerea datelor si din tratarea exceptiilor. La aplicatia web, valoarea apare din implementare si iteratie. Ambele profita de unelte si de verificari. Dar nu toate au nevoie de multi-agent si nu toate sarcinile se ruleaza autonom. Arhitectura corecta porneste de la procesul real, nu de la posibilitatea de a crea un numar mare de agenti.
@@ -99,9 +105,11 @@ O factura scanata poate fi procesata asa: sistemul identifica paginile, recunoas
 
 Din perspectiva increderii, sunt trei intrebari diferite: **a citit corect textul?**, **a extras campurile corecte?**, **avem dreptul sa facem operatia urmatoare?** Un rezultat bun la primele doua nu este o autorizatie de plata. Aprobarea, jurnalul si controalele de duplicat raman in sistemul operational. Cazul arata de ce un workflow poate integra AI fara ca toate etapele sa fie delegate unui agent autonom.
 
-## 21.6. Cum citim un caz cu cifre: Raleigh si Cordoba
+## 21.6. Cum citim cazurile cu cifre: Raleigh, Cordoba si METR
 
-Pana aici am lucrat cu simulari. In realitate, o sa intalnesti comunicate de presa si pagini de proiect care spun lucruri ca "costuri reduse cu 66%". Nu le tratam nici ca minciuni, nici ca dovezi. Le citim cu un set de intrebari. Doua cazuri publice recente ne servesc drept exercitiu. Nu le validam independent: aratam doar ce spun sursele si ce lipseste din ele.
+<a id="216-cum-citim-un-caz-cu-cifre-raleigh-si-cordoba"></a>
+
+Pana aici am lucrat cu simulari. In realitate, o sa intalnesti comunicate de presa si pagini de proiect care spun lucruri ca "costuri reduse cu 66%". Nu le tratam nici ca minciuni, nici ca dovezi. Le citim cu un set de intrebari. Un comunicat de furnizor si o pagina de proiect ne servesc drept primele exercitii; nu le validam independent. Al treilea exemplu analizeaza un studiu de teren randomizat, cu o metodologie publicata si limite explicite.
 
 **Exemplul 1: Raleigh (Carolina de Nord).** Pe 8 octombrie 2026, ServiceNow a publicat un comunicat despre agentii AI din Raleigh [S34](../anexe/bibliografie.md#s34). La verificarea din 7 decembrie 2026, versiunea Investor Relations mentioneaza reducerea cu 66% in titlu si in text; versiunea Newsroom, cu aceeasi data, nu mai include procentul. Motivul diferentei nu este precizat in paginile consultate. Comunicatul spune ca biroul de asistenta IT al orasului are patru oameni si deserveste 4.400 de angajati ai primariei. Versiunea Investor Relations atribuie cifra de 66% redirectionarii timpului personalului. Este o afirmatie a furnizorului, nu o reducere financiara confirmata independent. Alte cifre din text: o rata de deviere de 98% pentru agentul de autoservire Ral-E, 98% dintre rezumatele de incidente generate de AI acceptate fara modificari si aproape jumatate dintre cererile de suport IT rezolvate autonom, cu o tinta de 85%. Directorul de informatica al orasului, Mark Wittenburg, spune: "We're introducing AI deliberately, building trust step by step and keeping our people in the loop."
 
@@ -109,7 +117,7 @@ Ce lipseste: versiunea care indica procentul nu precizeaza perioada de masurare,
 
 **Exemplul 2: Cordoba (Argentina).** Pe 21 septembrie 2026, baza de date OECD.AI a adaugat o initiativa a provinciei Cordoba, "AI for resilient digital government services", despre un sistem de operare asistat de AI pentru infrastructura cloud a administratiei [S30](../anexe/bibliografie.md#s30). Pagina vorbeste despre peste 3,8 milioane de locuitori deserviti si despre un MVP care a tratat "more than 25 incidents with over 90% success", cu timpul de diagnostic redus de la aproximativ o ora la sub trei minute. Rezultatele par raportate de proiect insusi, iar pagina nu spune ca au fost verificate independent.
 
-Observatii de cititor atent: pagina da in prezentare cifra de 66 de conturi AWS, dar in alta sectiune vorbeste despre extinderea la 26 de conturi de productie, fara sa explice relatia dintre ele. Spune ca faza curenta "operates strictly in read-only mode", dar descrie si un flux in sapte etape cu o etapa de executie si un sistem care a tratat incidente "autonomously". Poate exista o explicatie simpla, de exemplu faze diferite. Pagina nu o da. Nu avem nici date de baza, nici marimea esantionului, nici definitia unui "incident".
+Observatii de cititor atent: pagina da in prezentare cifra de 66 de conturi AWS, dar in alta sectiune vorbeste despre extinderea la 26 de conturi de productie, fara sa explice relatia dintre ele. Spune ca faza curenta "operates strictly in read-only mode", dar descrie si un flux in sapte etape cu o etapa de executie si un sistem care a tratat incidente "autonomously". Poate exista o explicatie simpla, de exemplu faze diferite. Pagina nu o da. Nu avem date de baza, numarul exact al incidentelor sau definitia unui "incident"; sursa raporteaza doar limita inferioara de peste 25.
 
 **Lista de intrebari pentru orice astfel de cifra:**
 
@@ -124,7 +132,7 @@ Observatii de cititor atent: pagina da in prezentare cifra de 66 de conturi AWS,
 
 Aplicata asupra propriilor tale proiecte, aceeasi lista te protejeaza de entuziasmul de dupa o demonstratie reusita. Cazurile de mai sus sunt, ca exemple de comunicare publica, utile tocmai pentru ce lasa nespus, nu pentru ca ar fi false.
 
-**Exemplul 3: experiment controlat pe proiecte reale (METR).** Spre deosebire de cele doua comunicate, acesta este un studiu de teren publicat la 10 iulie 2025 [S117](../anexe/bibliografie.md#s117). Intre februarie si iunie 2025, 16 dezvoltatori experimentati au lucrat pe 246 de sarcini reale (bug-uri, functionalitati, refactorizari) din repository-uri open source pe care le cunosteau. Sarcinile au fost repartizate aleatoriu intre conditia cu AI permis si cea fara AI generativ. Participantii au raportat timpul de implementare si au inregistrat ecranul; uneltele au inclus in principal Cursor si modele Claude 3.5/3.7 Sonnet.
+**Exemplul 3: experiment controlat pe proiecte reale (METR).** Spre deosebire de comunicatul furnizorului si de pagina proiectului, acesta este un studiu de teren publicat la 10 iulie 2025 [S117](../anexe/bibliografie.md#s117). Intre februarie si iunie 2025, 16 dezvoltatori experimentati au lucrat pe 246 de sarcini reale (bug-uri, functionalitati, refactorizari) din repository-uri open source pe care le cunosteau. Sarcinile au fost repartizate aleatoriu intre conditia cu AI permis si cea fara AI generativ. Participantii au raportat timpul de implementare si au inregistrat ecranul; uneltele au inclus in principal Cursor si modele Claude 3.5/3.7 Sonnet.
 
 **Rezultat masurat:** estimarea a fost de 19% mai mult timp de implementare cu AI permis (interval de incredere 95% raportat ulterior: +2% pana la +39%). Participantii credeau, inclusiv dupa experiment, ca AI ii accelerase. Autorii au observat activitati suplimentare de prompting, asteptare si verificare, intre alti factori posibili. Studiul nu izoleaza efectul unui singur agent, model sau instrument si nu masoara productivitatea tuturor dezvoltatorilor [S117](../anexe/bibliografie.md#s117).
 
@@ -142,17 +150,23 @@ Aplicata asupra propriilor tale proiecte, aceeasi lista te protejeaza de entuzia
 
 ```text
 LA primirea unei cereri:
-    verifica_identitatea()
-    comanda = obtine_comanda()
-    DACA eligibila(comanda) SI dovada_suficienta
-         SI nu_exista_rambursare SI suma <= 100 RON:
-         initiaza_cu_cheie_de_idempotenta()
-         reconciliaza_rezultatul()
-         confirma_doar_dupa_succes()
-    ALTFEL: escaladeaza()
+    DACA NU identitate_si_acces_verificate(): respinge(); OPRESTE
+    comanda = obtine_comanda_autorizata()
+    DACA NU dovezi_complete(): solicita_completare(); OPRESTE
+    DACA NU eligibila(comanda) SAU moneda != RON
+         SAU NU (0 < suma <= 100) SAU NU aprobare_conforma_politicii():
+         escaladeaza(); OPRESTE
+    operatie = rezerva_atomic_operatia_de_business(comanda, intentie, parametri)
+    DACA operatie.conflict_sau_neeligibila: escaladeaza(); OPRESTE
+    rezultat = reconciliaza_sau_aplica_in_sandbox(operatie, cheie_persistenta)
+    DACA rezultat.confirmat: confirma_o_singura_data(rezultat)
+    ALTFEL DACA rezultat.unknown: salveaza_si_escaladeaza(); OPRESTE
+    ALTFEL: raporteaza_esec(); OPRESTE
 ```
 
 Nu exista un LLM. Ramificatiile sunt programate, iar operatiile cu efect extern sunt controlate in cod. Daca datele sunt standardizate si regulile suficiente, aceasta poate fi alegerea potrivita.
+
+Functiile reprezinta contracte didactice, nu cod executabil. Rezervarea atomica impiedica doua cereri distincte sa creeze aceeasi operatie si verifica suma ramasa eligibila. Un rezultat UNKNOWN nu declanseaza o noua plata; reconcilierea se face cu sistemul de evidenta. Confirmarea clientului este o operatie separata, deduplicata si bazata pe un rezultat confirmat.
 
 ### E2. Workflow AI: modelul ajuta in etape delimitate
 
@@ -160,17 +174,25 @@ Nu exista un LLM. Ramificatiile sunt programate, iar operatiile cu efect extern 
 LA primirea unui email:
     intentie, order_id = AI.extrage_date(email)
     DACA order_id_lipseste: solicita_completare(); OPRESTE
-    comanda = cauta_comanda(order_id)
-    eligibil = valideaza_in_cod(comanda, client)
-    DACA eligibil SI suma <= 100 RON:
-        rezultat = proceseaza_controlat()
-        DACA rezultat.confirmat:
-            text = AI.redacteaza_confirmare(rezultat)
-            trimite_email(text)
-    ALTFEL: escaladeaza()
+    DACA NU identitate_si_acces_verificate(): respinge(); OPRESTE
+    comanda = cauta_comanda_autorizata(order_id)
+    DACA NU dovezi_complete(): solicita_completare(); OPRESTE
+    DACA NU eligibila(comanda) SAU moneda != RON
+         SAU NU (0 < suma <= 100) SAU NU aprobare_conforma_politicii():
+         escaladeaza(); OPRESTE
+    operatie = rezerva_atomic_operatia_de_business(comanda, intentie, parametri)
+    DACA operatie.conflict_sau_neeligibila: escaladeaza(); OPRESTE
+    rezultat = reconciliaza_sau_aplica_in_sandbox(operatie, cheie_persistenta)
+    DACA rezultat.confirmat:
+        text = AI.redacteaza_confirmare(rezultat)
+        DACA confirmare_valida_si_autorizata(text, rezultat): trimite_o_singura_data(text)
+    ALTFEL DACA rezultat.unknown: salveaza_si_escaladeaza(); OPRESTE
+    ALTFEL: raporteaza_esec(); OPRESTE
 ```
 
 AI interpreteaza emailul si redacteaza un mesaj, dar nu alege liber traseul complet. Workflow-ul poate avea ramificatii, etape paralele si rutare cu AI fara a deveni automat un agent.
+
+Suma, moneda, eligibilitatea si operatia autorizata provin din sistemele de evidenta, nu din interpretarea modelului. Controalele financiare sunt aceleasi ca in E1; simulatorul nu efectueaza plati reale.
 
 ### E3. Agent AI: modelul propune urmatoarea actiune
 
@@ -179,27 +201,36 @@ Agentul primeste obiectivul, instructiunile, contextul, instrumentele disponibil
 ```text
 OBIECTIV = "Rezolva cererea de rambursare"
 INSTRUMENTE = [cauta_comanda, verifica_politica,
-               verifica_duplicat, cere_dovezi, pregateste_rambursare,
-               verifica_rezultat, trimite_confirmare, escaladeaza]
+               cere_dovezi, pregateste_rambursare,
+               aplica_in_sandbox, verifica_rezultat, trimite_confirmare, escaladeaza]
 CONTEXT = [cerere, rezultate_verificate, actiuni_anterioare]
 
 REPETA maximum 12 pasi:
     actiune = MODEL.alege_urmatorul_pas(OBIECTIV, CONTEXT, INSTRUMENTE)
-    DACA actiunea este interzisa: escaladeaza(); OPRESTE
-    DACA actiunea produce rambursare:
-        verifica_identitate_eligibilitate_moneda_suma()
-        verifica_duplicat_si_aprobare()
-        DACA verificarea_esueaza: escaladeaza(); OPRESTE
-    rezultat = DISPATCHER.executa_doar_actiunea_autorizata(actiune)
+    DACA NU DISPATCHER.valideaza_identitate_acces_argumente(actiune): escaladeaza(); OPRESTE
+    DACA actiune == aplica_in_sandbox:
+        DACA NU pregatire_verificata_si_aprobata(): escaladeaza(); OPRESTE
+        DACA NU eligibilitate_dovezi_moneda_RON_si_suma_intre_0_exclusiv_si_100(): escaladeaza(); OPRESTE
+        operatie = rezerva_atomic_operatia_de_business_si_suma()
+        DACA operatie.conflict_sau_neeligibila: escaladeaza(); OPRESTE
+        rezultat = reconciliaza_sau_aplica_in_sandbox(operatie, cheie_persistenta)
+        DACA rezultat.unknown: salveaza_si_escaladeaza(); OPRESTE
+        DACA rezultat.esuat: raporteaza_esec(); OPRESTE
+    ALTFEL DACA actiune == trimite_confirmare:
+        DACA NU rezultat_confirmat_independent_si_mesaj_autorizat(): escaladeaza(); OPRESTE
+        rezultat = trimite_o_singura_data()
+    ALTFEL: rezultat = DISPATCHER.executa_doar_actiunea_autorizata(actiune)
     CONTEXT.adauga(rezultat)
     DACA asteptam_clientul: salveaza_starea(); OPRESTE_TEMPORAR
-    DACA rezultatul_final_este_verificat: OPRESTE
+    DACA criterii_finale_verificate_independent: OPRESTE
 ALTFEL: escaladeaza_pentru_limita_de_pasi()
 ```
 
 O bucla `REPETA` nu defineste singura un agent: conteaza daca modelul poate alege dinamic actiunile. Dispatcher-ul din aplicatie trebuie sa valideze argumentele, permisiunile, limitele si rezultatele.
 
 **Trei cazuri:** 62 RON cu dovezi complete -> pregatire si verificare a operatiunii; 350 RON -> escalare fara plata; lipsa dovezii -> solicitare de clarificari si stare `WAITING_CUSTOMER`. Reincercarea unui API dupa timeout cere mai intai reconcilierea tranzactiei, ca sa nu rambursam de doua ori.
+
+Pregatirea nu acorda drept de aplicare. Dispatcher-ul obtine valorile si eligibilitatea din surse autoritative, verifica aprobarea legata de parametri si nu lasa modelul sa aleaga cheia financiara. Toate efectele din exemplu sunt simulate. O confirmare de client se emite numai dupa reconcilierea operatiei.
 
 ### E4. Configuratie de demonstratie
 
@@ -217,12 +248,17 @@ policy:
   allow_production_refunds: false
 safety:
   backend: sandbox
-  idempotency: request_id
+  transport_deduplication: request_id
+  operation_idempotency: persistent_business_operation_id
+  atomic_reservation_required: true
+  reconcile_unknown_before_retry: true
 ```
 
 **Citirea configuratiei:** `mock` inseamna model simulat, `sandbox` inseamna fara operatii financiare reale, iar `request_id` este cheia folosita pentru a recunoaste aceeasi cerere. YAML este un format de configurare, nu un standard Shopify. Un test cu mock verifica regulile simulatoare, nu demonstreaza integrarea reala. Pentru Shopify, mutatia `refundCreate` necesita o cheie de idempotenta in versiunile API incepand cu 2026-04. [Documentatie Shopify](https://shopify.dev/docs/api/admin-graphql/2026-10/mutations/refundCreate).
 
 **Evaluare:** verificam separat 62 RON, 350 RON, lipsa dovezii, client neverificat, solicitare duplicata, API indisponibil, unealta interzisa si limita de pasi. Pentru tranzactii, o singura plata neautorizata este un defect critic, indiferent de rata globala de succes.
+
+Campurile suplimentare descriu contractul recomandat, nu capabilitati demonstrate ale simulatorului. `request_id` identifica livrarea cererii, nu intentia financiara; cheia persistenta este atribuita in cod dupa validare. Testele de acceptare includ cereri simultane distincte pentru aceeasi rambursare, rambursari partiale legitime cu suma cumulativa limitata, timeout dupa commit si cheia externa expirata. Daca efectul ramane necunoscut, nu repetam plata si nu confirmam clientului.
 
 ## 21.8. Studiul de caz F: cercetare YouTube si productie editoriala cu doi agenti
 

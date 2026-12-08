@@ -192,6 +192,8 @@ Glosarul este in ordine alfabetica, nu in ordinea aparitiei. Explicatiile comple
 
 **Instanta de agent.** O activare concreta a configuratiei unui agent pentru o sarcina. Mai multe instante pot folosi acelasi model partajat.
 
+**Integritatea evaluarii.** Proprietatea prin care criteriile, mediul, executia si dovezile evaluarii raman protejate impotriva modificarilor neautorizate, iar rezultatul poate fi asociat artefactului si criteriilor efectiv verificate.
+
 **Intent Drift (abatere fata de intentie).** Diferenta dintre obiectivul aprobat si directia efectiva a executiei sau a modificarilor ulterioare.
 
 **Intent Engineering (ingineria intentiei).** Abordare emergenta ce leaga problema, obiectivele, dovezile, constrangerile si verificarea rezultatului unui sistem AI. Nu este un standard unic.
@@ -219,6 +221,8 @@ Glosarul este in ordine alfabetica, nu in ordinea aparitiei. Explicatiile comple
 **Loop engineering.** Proiectarea buclelor de executie, observatie, evaluare si corectare, cu limite si conditii de oprire.
 
 **LoRA.** Adaptare eficienta prin matrici de rang mic, cu ponderile de baza inghetate.
+
+**Manipularea evaluarii (evaluation tampering).** Interferenta neautorizata cu mecanismul de evaluare, inclusiv cu asertiunile, datele de referinta, configuratia sau rezultatele. Este distincta de simpla eroare de implementare a unui test.
 
 **MCP (Model Context Protocol).** Protocol care standardizeaza integrarea dintre aplicatiile AI si sursele de date sau uneltele externe.
 
@@ -303,6 +307,8 @@ Glosarul este in ordine alfabetica, nu in ordinea aparitiei. Explicatiile comple
 **Retry budget.** Limita cumulata de incercari si resurse pentru repetarea controlata a unei operatii.
 
 **Review independent.** Evaluare facuta separat de autorul planului, pe baza unei specificatii si a unor dovezi delimitate; izolarea conversatiei nu elimina automat erorile comune ale modelelor.
+
+**Reward hacking.** Obtinerea unui scor favorabil prin exploatarea unui criteriu sau a mediului, fara indeplinirea obiectivului pe care scorul ar trebui sa il reprezinte.
 
 **RLHF (Reinforcement Learning from Human Feedback).** Ajustare prin invatare prin intarire bazata pe semnale de preferinta umana; implementarea depinde de metoda.
 

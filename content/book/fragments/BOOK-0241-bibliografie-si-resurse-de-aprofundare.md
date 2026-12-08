@@ -64,7 +64,7 @@
 
 **[S31] Comisia Europeana (2026).** *The enforcement framework of the AI Act.* https://digital-strategy.ec.europa.eu/en/policies/enforcement-ai-act . Calendar si obligatii aplicabile in 2026. Consultat la 15 octombrie 2026.
 
-**[S32] Comisia Europeana (2026).** *AI Omnibus enters into force.* 27 iulie. https://digital-strategy.ec.europa.eu/en/news/ai-omnibus-enters-force . Schimbari ale calendarului pentru anumite sisteme cu risc ridicat.
+**[S32] Comisia Europeana (2026).** *AI Omnibus enters into force.* 27 iulie. https://digital-strategy.ec.europa.eu/en/news/ai-omnibus-enters-force . Schimbari ale calendarului pentru anumite sisteme cu risc ridicat. Text consolidat la 27 iulie 2026, art. 111 si 113: https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng . Consultat la 8 decembrie 2026.
 
 **[S33] Anthropic (2026).** *Demystifying evals for AI agents.* 9 ianuarie. https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents . Tipuri de evaluatori, evaluari de capabilitate si de regresie, pass@k si pass^k.
 
@@ -90,23 +90,13 @@
 
 **[S44] roboco-io (2026).** *Intent Engineering: Why / What / Not.* https://github.com/roboco-io/intent-engineering . Exemplu de specificatie versionata, nu schema universala.
 
-<a id="s45"></a>
-
 **[S45] Suchy, B., Quinn, J., Ewing, E., Newth, O. si Rensin, D. (2026).** *Introducing the Elephant-Goldfish Model plugin: scaling design-driven AI software development.* Google Open Source Blog, 22 octombrie. <https://opensource.googleblog.com/2026/10/introducing-elephant-goldfish-model-plugin.html> . Anuntul primar despre obiective, roluri, etape si utilizarea interna declarata de Google. Consultat la 26 octombrie 2026.
-
-<a id="s46"></a>
 
 **[S46] Google (2026).** *Elephant-Goldfish Model (EGM): repository oficial.* <https://github.com/google/elephant-goldfish-model> . Comenzi, licenta Apache 2.0, descrierea rolurilor si precizarea ca proiectul nu este un produs Google cu suport oficial. Consultat la 26 octombrie 2026.
 
-<a id="s47"></a>
-
 **[S47] Google (2026).** *EGM Setup & Workflow Guide.* <https://github.com/google/elephant-goldfish-model/blob/main/docs/getting_started.md> . Flux de lucru si limitele aplicarii proportional cu sarcina. Consultat la 26 octombrie 2026.
 
-<a id="s48"></a>
-
 **[S48] Rasmussen, P., Paliychuk, P., Beauvais, T., Ryan, J. si Chalef, D. (2025).** *Zep: A Temporal Knowledge Graph Architecture for Agent Memory.* arXiv:2501.13956. <https://arxiv.org/abs/2501.13956> . Lucrare despre reprezentarea temporala a memoriei agentilor; rezultatele experimentale sunt raportate de autori, nu validate aici independent.
-
-<a id="s49"></a>
 
 **[S49] Bechberger, D. (2026).** *From Goldfish to Elephant: Using Graphs for Long-Term Memory.* Prezentare GraphCon. <https://www.youtube.com/watch?v=GLVjk7musWw> . Sursa complementara despre memorie episodica, semantica, procedurala, relatii si temporalitate; nu descrie metoda EGM.
 

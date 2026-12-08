@@ -162,7 +162,7 @@ Glosarul este in ordine alfabetica, nu in ordinea aparitiei. Explicatiile comple
 
 **Graf de cunostinte (knowledge graph).** Structura de date cu entitati si relatii explicite intre ele; relatiile pot avea surse, proprietati si intervale de valabilitate. [S48, S49].
 
-**GraphRAG.** Varianta de RAG in care documentele sunt transformate intr-un graf de entitati si relatii, cu rezumate pe comunitati, utila pentru intrebari despre o colectie intreaga.
+**GraphRAG.** Familie de metode RAG care folosesc grafuri; abordarea Edge et al. discutata aici extrage entitati si relatii si foloseste rezumate de comunitati pentru intrebari globale.
 
 **Guardrail.** Control care limiteaza, verifica sau blocheaza comportamentul. Poate fi o regula in cod, o permisiune, o validare sau o aprobare umana.
 
@@ -182,7 +182,7 @@ Glosarul este in ordine alfabetica, nu in ordinea aparitiei. Explicatiile comple
 
 **Human-in-the-loop.** Etapa in care o persoana verifica, decide sau aproba anumite actiuni. Nu inseamna ca omul supravegheaza fiecare token.
 
-**Idempotenta.** Proprietatea unei operatii prin care repetarea aceleiasi cereri nu produce efecte suplimentare nedorite. Esentiala la plati, comenzi si operatii reluate dupa erori.
+**Idempotenta.** Proprietate prin care efectul intentionat al repetarii aceleiasi operatii este acelasi ca dupa o singura executie. Logurile si raspunsurile pot diferi; nu garanteaza executie exact o data.
 
 **IDP (Intelligent Document Processing).** Combinatie de extragere, clasificare si verificare a datelor din documente. Poate folosi OCR, reguli, modele de limbaj si operatori umani.
 
@@ -280,7 +280,7 @@ Glosarul este in ordine alfabetica, nu in ordinea aparitiei. Explicatiile comple
 
 **Prompt.** Mesaj, instructiune sau colectie de intrari oferite unui model pentru o sarcina. Nu este acelasi lucru cu permisiunea tehnica de a executa actiuni.
 
-**Prompt caching.** Mecanism prin care furnizorul reutilizeaza partea deja procesata a unui prompt lung si stabil, reducand costul si timpul de procesare.
+**Prompt caching.** Reutilizarea unei parti deja procesate a promptului, care poate reduce costul si latenta in functie de hit rate, durata, overhead, preturi si configuratie; distinct de KV cache si cache de raspuns.
 
 **Prompt engineering.** Proiectarea si testarea instructiunilor date modelului, ca sa obtii rezultate cat mai bune pentru o sarcina.
 
@@ -354,7 +354,7 @@ Glosarul este in ordine alfabetica, nu in ordinea aparitiei. Explicatiile comple
 
 **Speculative decoding.** Generare accelerata prin propunerea si verificarea mai multor tokeni; varianta exacta poate pastra distributia modelului tinta.
 
-**Stare finala verificabila (verifiable final state).** Dovada observabila ca operatia ceruta s-a incheiat in sistemul real, distincta de mesajul unui agent care spune ca a terminat.
+**Stare finala verificabila (verifiable final state).** Stare operationala a sistemului real care poate fi confirmata prin dovezi observabile, distincta de dovezile propriu-zise si de mesajul de finalizare al agentului.
 
 **Stateful (cu stare).** Sistem care pastreaza si reutilizeaza informatii despre interactiuni sau executii intre operatii, prin mecanisme explicite de gestionare a starii.
 
@@ -378,7 +378,7 @@ Glosarul este in ordine alfabetica, nu in ordinea aparitiei. Explicatiile comple
 
 **Tokenizer.** Componenta care transforma intrarea in unitati si identificatori de tokeni conform vocabularului si regulilor modelului.
 
-**Top-k / top-p.** Filtrarea candidatilor la generare prin numar maxim, respectiv masa de probabilitate cumulata.
+**Top-k / top-p.** Filtrarea candidatilor prin numar maxim (top-k), respectiv prefixul minim al tokenilor ordonati descrescator dupa probabilitate cu masa cumulata cel putin p (top-p).
 
 **Trace.** Reconstructie a traseului unei executii prin evenimente corelate: cerere, apeluri de unelte, raspunsuri, erori si rezultate.
 
@@ -398,7 +398,7 @@ Glosarul este in ordine alfabetica, nu in ordinea aparitiei. Explicatiile comple
 
 **Validitate temporala.** Perioada in care o informatie sau o relatie a fost adevarata; nu trebuie confundata cu data la care sistemul a aflat informatia.
 
-**Verificare independenta (independent verification).** Compararea unei afirmatii ori a unui rezultat cu dovezi obtinute separat de autorul sau modelul care l-a produs. Repetarea aceleiasi intrebari la acelasi model nu este suficienta.
+**Verificare independenta (independent verification).** Verificarea unei afirmatii sau a unui rezultat prin dovezi obtinute separat, cu criterii, evaluator si rezultate protejate impotriva interventiei neautorizate a autorului. Separarea sesiunilor singura nu ajunge.
 
 **VRAM.** Memorie disponibila acceleratorului grafic pentru ponderi, cache, activari si alte date.
 

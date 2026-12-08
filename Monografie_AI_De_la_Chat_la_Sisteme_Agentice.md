@@ -98,7 +98,7 @@ Inainte de unelte, memorie si agenti, avem nevoie de o baza comuna. Aici lamurim
 
 ### 1.1. AI nu este un singur obiect
 
-"Inteligenta artificiala" aduna la un loc metode prin care programele fac lucruri pe care le asociem de obicei cu perceptia, clasificarea, predictia, generarea de continut sau luarea deciziilor. Un filtru de spam, un sistem care recunoaste imagini si un chatbot modern sunt toate AI, dar nu seamana intre ele. Unele merg pe reguli scrise de oameni. Altele folosesc modele invatate din exemple. Multe le combina pe amandoua.
+"Inteligenta artificiala" aduna la un loc metode prin care programele fac lucruri pe care le asociem de obicei cu perceptia, clasificarea, predictia, generarea de continut sau luarea deciziilor. Un filtru de spam bazat pe un model, un sistem care recunoaste imagini si un chatbot modern sunt toate AI, dar nu seamana intre ele. Unele merg pe reguli scrise de oameni. Altele folosesc modele invatate din exemple. Multe le combina pe amandoua.
 
 De exemplu, o regula poate muta toate mesajele primite de la o anumita adresa intr-un dosar. Pentru a grupa emailuri dupa ceea ce solicita oamenii, chiar cand folosesc formulari diferite, un model antrenat poate fi util. In primul caz aplicam o conditie fixa; in al doilea interpretam continutul, dar putem si gresi. O regula simpla nu reprezinta automat inteligenta artificiala.
 
@@ -170,7 +170,7 @@ O retea neuronala este o functie parametrizata. In antrenare, ea produce predict
 
 In retelele cu mai multe straturi, backpropagation calculeaza gradientii prin regula lantului; optimizatorul ii foloseste pentru actualizarea parametrilor. Cele doua operatii nu sunt sinonime. Un set separat de validare ajuta la detectarea overfitting-ului: reteaua poate invata foarte bine exemplele de antrenare fara sa se descurce la exemple noi. Un set de test pastrat separat este util pentru evaluarea finala. [S60, S61].
 
-Pentru regresie, MSE (mean squared error) calculeaza media patratelor diferentelor dintre predictii si tinte. In clasificare, cross-entropy penalizeaza probabilitatea mica atribuita clasei corecte: -log(p). La zece clase echiprobabile, pierderea este aproximativ 2.303, o referinta pentru distributia uniforma, nu o valoare initiala obligatorie. PyTorch CrossEntropyLoss primeste logits, nu probabilitati obtinute prin softmax. [S93].
+Pentru regresie, MSE (mean squared error) calculeaza media patratelor diferentelor dintre predictii si tinte. In clasificare, cross-entropy penalizeaza probabilitatea mica atribuita clasei corecte: -log(p). La zece clase echiprobabile, pierderea este aproximativ 2,303, o referinta pentru distributia uniforma, nu o valoare initiala obligatorie. PyTorch CrossEntropyLoss primeste logits, nu probabilitati obtinute prin softmax. [S93].
 
 Un tensor este o structura numerica multidimensionala. Un batch grupeaza exemplele procesate la un pas, iar un epoch reprezinta o parcurgere a setului de antrenare. Dupa calculul predictiei si pierderii, resetam gradientii acumulati anterior daca nu intentionam acumularea, calculam gradientii noi si apelam optimizatorul. Standardizarea caracteristicilor poate facilita optimizarea; parametrii ei se calculeaza doar pe datele de antrenare.
 
@@ -190,7 +190,7 @@ RoPE (Rotary Position Embedding) introduce pozitia prin rotatii ale componentelo
 
 ### 2.8. Cum selectam tokenul urmator
 
-Modelul produce scoruri numite logits. Softmax le transforma intr-o distributie de probabilitate. Pentru temperatura T > 0, putem aplica softmax(logits / T). O temperatura mica accentueaza diferentele dintre scoruri, una mare le reduce. Greedy decoding selecteaza candidatul cu probabilitate maxima; top-k limiteaza candidatii la k, iar top-p pastreaza o multime de candidati cu masa cumulata cel putin p. Parametrii exacti si ordinea filtrelor depind de motorul de inferenta.
+Modelul produce scoruri numite logits. Softmax le transforma intr-o distributie de probabilitate. Pentru temperatura T > 0, putem aplica softmax(logits / T). O temperatura mica accentueaza diferentele dintre scoruri, una mare le reduce. Greedy decoding selecteaza candidatul cu probabilitate maxima; top-k limiteaza candidatii la k, iar top-p pastreaza cel mai mic prefix de candidati ordonati descrescator dupa probabilitate, cu masa cumulata de cel putin p (inainte de renormalizare). Parametrii exacti si ordinea filtrelor depind de motorul de inferenta.
 
 Exemplu propriu: pentru candidati A, B, C cu probabilitati 0.6, 0.3, 0.1, top-k=2 elimina C. Dupa renormalizare, A are probabilitatea 2/3 si B 1/3. Cu top-p=0.8, primii doi candidati sunt suficienti. Temperatura zero nu garanteaza reproducibilitate bit-cu-bit pe toate platformele: implementarea, hardware-ul si versiunea serviciului conteaza. [S64].
 
@@ -435,9 +435,11 @@ Exemplu Python, ilustrativ, pentru verificarea structurii:
 
 ```python
 from typing import Literal
-from pydantic import BaseModel, Field, ValidationError
+from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 class Ticket(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
     category: Literal["billing", "bug", "feature", "other"]
     urgency: int = Field(strict=True, ge=1, le=3)
     summary: str = Field(min_length=1, max_length=500)
@@ -451,6 +453,8 @@ except ValidationError:
 `raw_model_output` reprezinta textul JSON primit de la model; obtinerea lui nu este implementata in acest fragment. Pydantic 2 poate converti implicit anumite valori: fara strict=True, sirul JSON "2" si valoarea true pot fi acceptate ca intregi. Campul urgency din exemplu respinge aceste conversii. Nici o iesire care trece validarea de schema nu trebuie considerata automat adevarata. De exemplu, programul poate accepta perfect `category="billing"` pentru un mesaj care descrie un defect tehnic. Validarea structurii si validarea **sensului** sunt teste diferite.
 
 **De retinut:** un format corect permite integrarea dintre sisteme; un rezultat corect necesita in plus dovezi si verificarea regulilor de afaceri.
+
+Pydantic 2 ignora implicit campurile suplimentare (`extra="ignore"`). Configuratia `extra="forbid"` din exemplu defineste un contract inchis: un camp neasteptat precum `admin: true` produce ValidationError. Testam si acest caz; campurile permise nu reprezinta autorizare. [S55].
 
 ## 7. Cum ajunge AI-ul sa foloseasca instrumente
 
@@ -1406,6 +1410,8 @@ Un document personal poate genera text OCR, fragmente, embeddings, indexuri vect
 
 **Test de acceptare:** foloseste o persoana fictiva si un document cu identificator unic, executa ingestie, recuperare, logare si backup de test, apoi stergere. Verifica imposibilitatea recuperarii in cautare lexicala/vectoriala, memorie, cache si exporturi si lipsa reaparitiei dupa restaurare. Un rezultat negativ al unei singure cautari nu dovedeste eliminarea fizica. Daca datele au fost folosite la antrenarea unui model, stergerea din RAG nu le elimina automat din ponderi; solicita evaluare separata. Acest flux este ilustrativ, nu o certificare de conformitate.
 
+**Precizare privind calendarul, la 8 decembrie 2026.** Conform art. 113 alin. (3) lit. (a), noile prevederi din art. 5 alin. (1) lit. (ba) si (bb), precum si alin. (1a) si (1b), se aplica din 2 decembrie 2026, nu din februarie 2025. Art. 111 alin. (4) acorda furnizorilor sistemelor care genereaza continut sintetic audio, imagine, video sau text, puse pe piata inainte de 2 august 2026, termen pana la 2 decembrie 2026 pentru conformarea cu art. 50 alin. (2) privind marcarea continutului. Acest termen tranzitoriu nu amana toate obligatiile de transparenta. Termenele pentru risc ridicat privesc capitolul III, sectiunile 1-3, cu exceptia art. 6 alin. (5); verifica si dispozitiile tranzitorii. [S32].
+
 ### 18.8. Separarea datelor cand aceeasi aplicatie deserveste mai multi clienti
 
 Un produs poate avea mai multi utilizatori din aceeasi firma sau mai multe firme care folosesc aceeasi infrastructura. In arhitecturile **multi-tenant**, fiecare client sau organizatie reprezinta un domeniu logic de izolare a datelor si permisiunilor. Faptul ca doua firme folosesc acelasi model nu le da dreptul sa consulte documentele una alteia.
@@ -2129,7 +2135,7 @@ Glosarul este in ordine alfabetica, nu in ordinea aparitiei. Explicatiile comple
 
 **Graf de cunostinte (knowledge graph).** Structura de date cu entitati si relatii explicite intre ele; relatiile pot avea surse, proprietati si intervale de valabilitate. [S48, S49].
 
-**GraphRAG.** Varianta de RAG in care documentele sunt transformate intr-un graf de entitati si relatii, cu rezumate pe comunitati, utila pentru intrebari despre o colectie intreaga.
+**GraphRAG.** Familie de metode RAG care folosesc grafuri; abordarea Edge et al. discutata aici extrage entitati si relatii si foloseste rezumate de comunitati pentru intrebari globale.
 
 **Guardrail.** Control care limiteaza, verifica sau blocheaza comportamentul. Poate fi o regula in cod, o permisiune, o validare sau o aprobare umana.
 
@@ -2149,7 +2155,7 @@ Glosarul este in ordine alfabetica, nu in ordinea aparitiei. Explicatiile comple
 
 **Human-in-the-loop.** Etapa in care o persoana verifica, decide sau aproba anumite actiuni. Nu inseamna ca omul supravegheaza fiecare token.
 
-**Idempotenta.** Proprietatea unei operatii prin care repetarea aceleiasi cereri nu produce efecte suplimentare nedorite. Esentiala la plati, comenzi si operatii reluate dupa erori.
+**Idempotenta.** Proprietate prin care efectul intentionat al repetarii aceleiasi operatii este acelasi ca dupa o singura executie. Logurile si raspunsurile pot diferi; nu garanteaza executie exact o data.
 
 **IDP (Intelligent Document Processing).** Combinatie de extragere, clasificare si verificare a datelor din documente. Poate folosi OCR, reguli, modele de limbaj si operatori umani.
 
@@ -2247,7 +2253,7 @@ Glosarul este in ordine alfabetica, nu in ordinea aparitiei. Explicatiile comple
 
 **Prompt.** Mesaj, instructiune sau colectie de intrari oferite unui model pentru o sarcina. Nu este acelasi lucru cu permisiunea tehnica de a executa actiuni.
 
-**Prompt caching.** Mecanism prin care furnizorul reutilizeaza partea deja procesata a unui prompt lung si stabil, reducand costul si timpul de procesare.
+**Prompt caching.** Reutilizarea unei parti deja procesate a promptului, care poate reduce costul si latenta in functie de hit rate, durata, overhead, preturi si configuratie; distinct de KV cache si cache de raspuns.
 
 **Prompt engineering.** Proiectarea si testarea instructiunilor date modelului, ca sa obtii rezultate cat mai bune pentru o sarcina.
 
@@ -2321,7 +2327,7 @@ Glosarul este in ordine alfabetica, nu in ordinea aparitiei. Explicatiile comple
 
 **Speculative decoding.** Generare accelerata prin propunerea si verificarea mai multor tokeni; varianta exacta poate pastra distributia modelului tinta.
 
-**Stare finala verificabila (verifiable final state).** Dovada observabila ca operatia ceruta s-a incheiat in sistemul real, distincta de mesajul unui agent care spune ca a terminat.
+**Stare finala verificabila (verifiable final state).** Stare operationala a sistemului real care poate fi confirmata prin dovezi observabile, distincta de dovezile propriu-zise si de mesajul de finalizare al agentului.
 
 **Stateful (cu stare).** Sistem care pastreaza si reutilizeaza informatii despre interactiuni sau executii intre operatii, prin mecanisme explicite de gestionare a starii.
 
@@ -2345,7 +2351,7 @@ Glosarul este in ordine alfabetica, nu in ordinea aparitiei. Explicatiile comple
 
 **Tokenizer.** Componenta care transforma intrarea in unitati si identificatori de tokeni conform vocabularului si regulilor modelului.
 
-**Top-k / top-p.** Filtrarea candidatilor la generare prin numar maxim, respectiv masa de probabilitate cumulata.
+**Top-k / top-p.** Filtrarea candidatilor prin numar maxim (top-k), respectiv prefixul minim al tokenilor ordonati descrescator dupa probabilitate cu masa cumulata cel putin p (top-p).
 
 **Trace.** Reconstructie a traseului unei executii prin evenimente corelate: cerere, apeluri de unelte, raspunsuri, erori si rezultate.
 
@@ -2365,7 +2371,7 @@ Glosarul este in ordine alfabetica, nu in ordinea aparitiei. Explicatiile comple
 
 **Validitate temporala.** Perioada in care o informatie sau o relatie a fost adevarata; nu trebuie confundata cu data la care sistemul a aflat informatia.
 
-**Verificare independenta (independent verification).** Compararea unei afirmatii ori a unui rezultat cu dovezi obtinute separat de autorul sau modelul care l-a produs. Repetarea aceleiasi intrebari la acelasi model nu este suficienta.
+**Verificare independenta (independent verification).** Verificarea unei afirmatii sau a unui rezultat prin dovezi obtinute separat, cu criterii, evaluator si rezultate protejate impotriva interventiei neautorizate a autorului. Separarea sesiunilor singura nu ajunge.
 
 **VRAM.** Memorie disponibila acceleratorului grafic pentru ponderi, cache, activari si alte date.
 
@@ -2949,7 +2955,7 @@ Aceasta sectiune descrie modificarile introduse dupa editia 1.1. E.2 pastreaza s
 
 **[S31] Comisia Europeana (2026).** *The enforcement framework of the AI Act.* https://digital-strategy.ec.europa.eu/en/policies/enforcement-ai-act . Calendar si obligatii aplicabile in 2026. Consultat la 15 octombrie 2026.
 
-**[S32] Comisia Europeana (2026).** *AI Omnibus enters into force.* 27 iulie. https://digital-strategy.ec.europa.eu/en/news/ai-omnibus-enters-force . Schimbari ale calendarului pentru anumite sisteme cu risc ridicat.
+**[S32] Comisia Europeana (2026).** *AI Omnibus enters into force.* 27 iulie. https://digital-strategy.ec.europa.eu/en/news/ai-omnibus-enters-force . Schimbari ale calendarului pentru anumite sisteme cu risc ridicat. Text consolidat la 27 iulie 2026, art. 111 si 113: https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng . Consultat la 8 decembrie 2026.
 
 **[S33] Anthropic (2026).** *Demystifying evals for AI agents.* 9 ianuarie. https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents . Tipuri de evaluatori, evaluari de capabilitate si de regresie, pass@k si pass^k.
 
@@ -2975,23 +2981,13 @@ Aceasta sectiune descrie modificarile introduse dupa editia 1.1. E.2 pastreaza s
 
 **[S44] roboco-io (2026).** *Intent Engineering: Why / What / Not.* https://github.com/roboco-io/intent-engineering . Exemplu de specificatie versionata, nu schema universala.
 
-<a id="s45"></a>
-
 **[S45] Suchy, B., Quinn, J., Ewing, E., Newth, O. si Rensin, D. (2026).** *Introducing the Elephant-Goldfish Model plugin: scaling design-driven AI software development.* Google Open Source Blog, 22 octombrie. <https://opensource.googleblog.com/2026/10/introducing-elephant-goldfish-model-plugin.html> . Anuntul primar despre obiective, roluri, etape si utilizarea interna declarata de Google. Consultat la 26 octombrie 2026.
-
-<a id="s46"></a>
 
 **[S46] Google (2026).** *Elephant-Goldfish Model (EGM): repository oficial.* <https://github.com/google/elephant-goldfish-model> . Comenzi, licenta Apache 2.0, descrierea rolurilor si precizarea ca proiectul nu este un produs Google cu suport oficial. Consultat la 26 octombrie 2026.
 
-<a id="s47"></a>
-
 **[S47] Google (2026).** *EGM Setup & Workflow Guide.* <https://github.com/google/elephant-goldfish-model/blob/main/docs/getting_started.md> . Flux de lucru si limitele aplicarii proportional cu sarcina. Consultat la 26 octombrie 2026.
 
-<a id="s48"></a>
-
 **[S48] Rasmussen, P., Paliychuk, P., Beauvais, T., Ryan, J. si Chalef, D. (2025).** *Zep: A Temporal Knowledge Graph Architecture for Agent Memory.* arXiv:2501.13956. <https://arxiv.org/abs/2501.13956> . Lucrare despre reprezentarea temporala a memoriei agentilor; rezultatele experimentale sunt raportate de autori, nu validate aici independent.
-
-<a id="s49"></a>
 
 **[S49] Bechberger, D. (2026).** *From Goldfish to Elephant: Using Graphs for Long-Term Memory.* Prezentare GraphCon. <https://www.youtube.com/watch?v=GLVjk7musWw> . Sursa complementara despre memorie episodica, semantica, procedurala, relatii si temporalitate; nu descrie metoda EGM.
 

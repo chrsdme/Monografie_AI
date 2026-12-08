@@ -888,8 +888,8 @@
       "path": "fragments/BOOK-0138.md"
     },
     "BOOK-0139": {
-      "source_sha256": "27f0181a8cb667f9ace9e34983fa25250877201b866291bd49093013a1af845e",
-      "translation_sha256": "dafe871713c4fccd53aafb7ca7c0d2bc4ff16873097e29882f6fe02401bc4d9e",
+      "source_sha256": "76a81a06db991d7fab53a415609b705a340690ea366cdf01141a83a86e89fef6",
+      "translation_sha256": "1a58f121b31d8b9c04d95f4e4bfe16eb485fa8854094ce015674fc6218d9f425",
       "status": "draft",
       "path": "fragments/BOOK-0139.md"
     },
@@ -924,8 +924,8 @@
       "path": "fragments/BOOK-0144.md"
     },
     "BOOK-0145": {
-      "source_sha256": "92b64b70e6eae855cfaa0a212cd5c96aa934a003e9a49de02fbfaac27d31646c",
-      "translation_sha256": "da32a305ee5810ed2d850682cdd5d8d3f286575fb12a079e4488d96a05fe8a3d",
+      "source_sha256": "c8416897a307a28c021ed5d5d4c1e33d36aa0a4b86fc7fc236a2c257d2d438c6",
+      "translation_sha256": "2e90632912e9c6ca5d9484df8ca16800b919438104ca5ce491e071fc55e73970",
       "status": "draft",
       "path": "fragments/BOOK-0145.md"
     },

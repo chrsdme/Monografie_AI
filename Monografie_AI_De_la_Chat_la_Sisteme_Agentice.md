@@ -1214,6 +1214,8 @@ O urma distribuita are un identificator comun (trace_id), iar fiecare operatie o
 
 **Retentie.** Stabileste pentru fiecare categorie scopul, proprietarul, durata, mecanismul de expirare si exceptiile. Un prototip ar putea propune, spre exemplu, 7 zile pentru trace-uri redactate, 30 de zile pentru metadate operationale si 90 de zile pentru agregate realmente anonime. Acestea sunt exemple de proiectare, nu termene legale; continutul brut poate avea retentie zero daca nu este necesar. Verifica periodic expirarea in stocarea principala, exporturi si servicii externe. Vezi sectiunea 18.7 pentru stergerea datelor si derivatelor [S114, S115].
 
+**Integritatea dovezilor.** Observabilitatea nu inseamna doar existenta logurilor. Separa jurnalul diagnostic produs de worker de evenimentele colectate independent de serviciile si verificatorii autorizati. Workerul nu trebuie sa poata rescrie sau sterge dovezile autoritative ori dezactiva monitorizarea obligatorie. Lipsa unui eveniment nu dovedeste ca actiunea nu a avut loc: verifica starea din sistemul de evidenta si trateaza lipsa dovezilor obligatorii ca NOT_VERIFIED. Accesul controlat si retentia justificata se aplica si registrelor de audit; append-only nu inseamna retentie nelimitata. Vezi sectiunile 17.11 si 18.7.
+
 ### 16.5. Efectiv versus declarat
 
 Una dintre cele mai folositoare reguli este sa separi **actiunile observate** de **actiunile declarate**. Daca agentul spune ca a rulat un test, cauti dovada in jurnalul executiei. Daca spune ca a verificat o sursa, cauti referinta sau rezultatul apelului. Daca spune ca a livrat un fisier, verifici ca fisierul exista si ce contine. Disciplina asta elimina o categorie surprinzator de mare de neintelegeri.
@@ -1265,6 +1267,8 @@ Pentru o sarcina operationala, evaluarea ar trebui sa separe: **corectitudinea r
 Poti combina mai multe tipuri de verificatori. **Validatoarele deterministe** compara valori, scheme si reguli fixe. **Evaluatorii bazati pe modele** ajuta la aprecierea calitatii textelor sau a coerentei, dar pot avea propriile erori si prejudecati. **Oamenii** revizuiesc cazurile cu miza mare, cu ambiguitati sau cu efecte care nu se pot masura automat.
 
 Mai e o nuanta care scuteste de multe frustrari. Ghidul Anthropic observa ca, pentru a nu pedepsi inutil creativitatea, e adesea mai bine sa notezi "what the agent produced, not the path it took" [S33]. Verifici rezultatul si regulile de siguranta, nu ca agentul a urmat exact traseul pe care ti l-ai imaginat tu.
+
+Un criteriu obligatoriu trebuie sa ramana sub controlul evaluatorului autorizat, nu al agentului evaluat. Altfel nici testul determinist nu poate sustine verdictul. Distinge testele de dezvoltare, pe care workerul le poate propune si modifica, de testele protejate de acceptare. Pentru arhitectura si riscul de reward hacking, vezi sectiunea 17.11; pentru controalele de acceptare ale evaluatorului, vezi Anexa C.7.
 
 ### 17.5. Problema celor 90%
 

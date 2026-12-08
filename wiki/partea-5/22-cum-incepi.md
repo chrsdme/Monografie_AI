@@ -18,6 +18,8 @@ Incepe cu un exemplu rezolvat manual intr-un chatbot. Daca metoda merge, testeaz
 
 Nu astepta versiunea "completa" ca sa incepi evaluarea. Pastreaza exemple cu raspunsuri cunoscute, cazuri de eroare si criterii de respingere. Inregistreaza versiunea configuratiei, uneltele si rezultatele. Fara aceasta baza de comparatie nu vei sti daca o schimbare de model sau de prompt a imbunatatit ceva sau doar a produs un raspuns mai convingator.
 
+Pastreaza criteriile obligatorii, datele de referinta, runnerul si registrul verdictelor sub control separat. Stabileste revizia aprobata inainte de executie, identifica artefactul exact si testeaza ca workerul nu poate modifica mecanismul de evaluare. Criterii, dovezi sau evaluator indisponibil inseamna NOT_VERIFIED, nu acceptare; foloseste controalele din C.7.
+
 ## 22.5. Pregateste un traseu de escalare
 
 Un sistem bun stie ce nu poate face. Cand lipsesc date, cand o unealta returneaza o eroare sau cand o operatie cere aprobare, executia trebuie sa se opreasca intr-o stare clara. Un operator trebuie sa poata vedea ce s-a intamplat si ce decizie e necesara. "Mergem mai departe cu orice pret" nu e un criteriu de performanta.
@@ -26,7 +28,9 @@ Un sistem bun stie ce nu poate face. Cand lipsesc date, cand o unealta returneaz
 
 Daca un workflow fix rezolva 98% dintre cazuri, iar exceptiile sunt rare, poate fi mai eficient sa lasi exceptiile unui operator sau unui singur agent specializat. Daca numarul de exceptii creste, adaugi un mecanism de analiza. Daca apar dependente intre sarcini, poti introduce orchestrare. Daca mai multe rulari au nevoie de aceeasi clasa de responsabilitati, pornesti mai multe instante, nu inventezi clase noi pentru fiecare sarcina.
 
-## 22.7. Un plan de invatare aplicabila
+## 22.7. Un plan de invatare aplicabil
+
+<a id="227-un-plan-de-invatare-aplicabila"></a>
 
 In prima etapa, inveti sa formulezi o cerere verificabila si sa recunosti erorile. In a doua, lucrezi cu documente si API-uri. In a treia, construiesti un workflow cu log si validare. In a patra, implementezi un agent cu o unealta, conditii de oprire si teste. In a cincea, adaugi un al doilea rol doar daca are o responsabilitate independenta. In ultima, evaluezi intregul proces, inclusiv intreruperile si recuperarile.
 

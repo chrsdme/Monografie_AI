@@ -8,9 +8,11 @@ Un workflow real intalneste servicii indisponibile, documente corupte, permisiun
 
 ## 19.2. Idempotenta: de ce conteaza enorm
 
-Daca o unealta care citeste vremea e apelata de doua ori, costul poate creste, dar efectul extern e mic. Daca o functie de transfer financiar e apelata de doua ori, poti avea doua plati. **Idempotenta** este proprietatea prin care repetarea aceleiasi cereri nu produce efecte suplimentare nedorite. O tehnica este un identificator unic al operatiei, verificat de serviciul care aplica modificarea.
+Daca o unealta care citeste vremea e apelata de doua ori, costul poate creste, dar efectul extern e mic. Daca o functie de transfer financiar e apelata de doua ori, poti avea doua plati. **Idempotenta** este proprietatea prin care efectul intentionat asupra sistemului al repetarii aceleiasi operatii este acelasi ca dupa o singura executie. Raspunsul si logurile pot diferi; aceasta nu garanteaza livrarea sau executia exact o data. [S84](../anexe/bibliografie.md#s84). O tehnica este un identificator unic al operatiei, verificat de serviciul care aplica modificarea.
 
 Daca starea unei operatii sensibile e necunoscuta dupa un timeout, procesul interogheaza intai sistemul, ca sa vada daca efectul exista deja. Reincercarea oarba e periculoasa.
+
+**Idempotenta nu este acelasi lucru cu deduplicarea de business.** Doua cereri distincte pot avea chei diferite dar pot viza aceeasi rambursare. Identificam intentia financiara autorizata printr-un identificator persistent al operatiei de business (cu parametrii aprobati), separat de identificatorii de transport. Rezervam atomic operatia, prin constrangere de unicitate si tranzactie sau alt mecanism echivalent. Rambursarile partiale legitime trebuie identificate distinct si limitate cumulativ la suma eligibila. Un simplu check urmat de scriere nu este atomic. [S53](../anexe/bibliografie.md#s53), [S84](../anexe/bibliografie.md#s84).
 
 ## 19.3. Checkpoint si reluare
 
@@ -43,3 +45,5 @@ Un workflow robust are trei stari distincte: `confirmed`, `failed` si `unknown`.
 **De retinut:** siguranta unei reincercari depinde de semantica operatiei si de mecanismul care previne duplicatele, nu de numarul de retry-uri.
 
 Un client SDK poate avea retry-uri automate. Daca il infasuram intr-un alt mecanism de retry, numarul de cereri poate creste multiplicativ. Exemplu: trei incercari la nivelul SDK, repetate de patru ori la nivelul aplicatiei, inseamna pana la 12 incercari, nu sapte. Definim un buget comun de incercari si timp total, o limita de concurenta, backoff cu jitter si o politica pentru Retry-After atunci cand este furnizat. HTTP 429 semnaleaza limitarea ratei, dar nici el, nici un timeout nu autorizeaza automat repetarea unei operatii cu efect extern. Dupa ce un raspuns streaming a inceput sa fie afisat, o noua generare poate duplica textul deja transmis; folosim o stare de raspuns partial si o politica explicita de reluare. [S84](../anexe/bibliografie.md#s84), [S85](../anexe/bibliografie.md#s85), [S89](../anexe/bibliografie.md#s89).
+
+Testam doua cereri simultane cu request_id diferit pentru aceeasi operatie de business, timeout dupa commit si expirarea cheii furnizorului. Reutilizam cheia persistenta a aceleiasi operatii si parametrii aprobati; nu generam una noua doar pentru ca raspunsul lipseste. Rezervarea locala trebuie corelata cu starea serviciului extern; o tranzactie locala nu garanteaza atomicitate intre servicii. Cand cheia a expirat si efectul nu poate fi reconciliat, pastram UNKNOWN si escaladam in loc sa repetam. [S53](../anexe/bibliografie.md#s53), [S84](../anexe/bibliografie.md#s84).

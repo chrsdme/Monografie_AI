@@ -38,7 +38,7 @@ O retea neuronala este o functie parametrizata. In antrenare, ea produce predict
 
 In retelele cu mai multe straturi, backpropagation calculeaza gradientii prin regula lantului; optimizatorul ii foloseste pentru actualizarea parametrilor. Cele doua operatii nu sunt sinonime. Un set separat de validare ajuta la detectarea overfitting-ului: reteaua poate invata foarte bine exemplele de antrenare fara sa se descurce la exemple noi. Un set de test pastrat separat este util pentru evaluarea finala. [S60](../anexe/bibliografie.md#s60), [S61](../anexe/bibliografie.md#s61).
 
-Pentru regresie, MSE (mean squared error) calculeaza media patratelor diferentelor dintre predictii si tinte. In clasificare, cross-entropy penalizeaza probabilitatea mica atribuita clasei corecte: -log(p). La zece clase echiprobabile, pierderea este aproximativ 2.303, o referinta pentru distributia uniforma, nu o valoare initiala obligatorie. PyTorch CrossEntropyLoss primeste logits, nu probabilitati obtinute prin softmax. [S93](../anexe/bibliografie.md#s93).
+Pentru regresie, MSE (mean squared error) calculeaza media patratelor diferentelor dintre predictii si tinte. In clasificare, cross-entropy penalizeaza probabilitatea mica atribuita clasei corecte: -log(p). La zece clase echiprobabile, pierderea este aproximativ 2,303, o referinta pentru distributia uniforma, nu o valoare initiala obligatorie. PyTorch CrossEntropyLoss primeste logits, nu probabilitati obtinute prin softmax. [S93](../anexe/bibliografie.md#s93).
 
 Un tensor este o structura numerica multidimensionala. Un batch grupeaza exemplele procesate la un pas, iar un epoch reprezinta o parcurgere a setului de antrenare. Dupa calculul predictiei si pierderii, resetam gradientii acumulati anterior daca nu intentionam acumularea, calculam gradientii noi si apelam optimizatorul. Standardizarea caracteristicilor poate facilita optimizarea; parametrii ei se calculeaza doar pe datele de antrenare.
 
@@ -58,7 +58,7 @@ RoPE (Rotary Position Embedding) introduce pozitia prin rotatii ale componentelo
 
 ## 2.8. Cum selectam tokenul urmator
 
-Modelul produce scoruri numite logits. Softmax le transforma intr-o distributie de probabilitate. Pentru temperatura T > 0, putem aplica softmax(logits / T). O temperatura mica accentueaza diferentele dintre scoruri, una mare le reduce. Greedy decoding selecteaza candidatul cu probabilitate maxima; top-k limiteaza candidatii la k, iar top-p pastreaza o multime de candidati cu masa cumulata cel putin p. Parametrii exacti si ordinea filtrelor depind de motorul de inferenta.
+Modelul produce scoruri numite logits. Softmax le transforma intr-o distributie de probabilitate. Pentru temperatura T > 0, putem aplica softmax(logits / T). O temperatura mica accentueaza diferentele dintre scoruri, una mare le reduce. Greedy decoding selecteaza candidatul cu probabilitate maxima; top-k limiteaza candidatii la k, iar top-p pastreaza cel mai mic prefix de candidati ordonati descrescator dupa probabilitate, cu masa cumulata de cel putin p (inainte de renormalizare). Parametrii exacti si ordinea filtrelor depind de motorul de inferenta.
 
 Exemplu propriu: pentru candidati A, B, C cu probabilitati 0.6, 0.3, 0.1, top-k=2 elimina C. Dupa renormalizare, A are probabilitatea 2/3 si B 1/3. Cu top-p=0.8, primii doi candidati sunt suficienti. Temperatura zero nu garanteaza reproducibilitate bit-cu-bit pe toate platformele: implementarea, hardware-ul si versiunea serviciului conteaza. [S64](../anexe/bibliografie.md#s64).
 

@@ -14,7 +14,9 @@ Un sistem cu sase instante care folosesc acelasi model pe un singur accelerator 
 
 ## 20.3. Metrici care merita urmarite
 
-**Rata de succes verificat**, nu doar rata de raspuns. **Timpul pana la rezultatul acceptat**, nu doar timpul primei iesiri. **Costul pe sarcina acceptata**, nu doar costul unui apel. **Frecventa interventiilor umane**, **numarul de retry-uri**, **erorile critice** si **timpul de recuperare** sunt indicatori utili. Un model mai ieftin care produce multe reparatii poate ajunge mai scump pe rezultatul final.
+**Rata de succes verificata**, nu doar rata de raspuns. **Timpul pana la rezultatul acceptat**, nu doar timpul primei iesiri. **Costul pe sarcina acceptata**, nu doar costul unui apel. **Frecventa interventiilor umane**, **numarul de retry-uri**, **erorile critice** si **timpul de recuperare** sunt indicatori utili. Un model mai ieftin care produce multe reparatii poate ajunge mai scump pe rezultatul final.
+
+Costul pe sarcina acceptata = costul total al tuturor rularilor din perioada masurata (inclusiv esecuri, reincercari, corectii, verificare si costuri de infrastructura alocate explicit) impartit la numarul sarcinilor distincte acceptate si verificate. Daca acest numar este zero, indicatorul este nedefinit, nu zero. Raportam separat numarul total de sarcini, rata de acceptare si defectele.
 
 ## 20.4. O matrice simpla de decizie
 
@@ -45,6 +47,8 @@ O automatizare poate avea un pret mic pe apel si un cost mare pe rezultat accept
 Un exemplu exclusiv ilustrativ: daca un proces economiseste 12 ore pe saptamana, costul intern al unei ore este 20 de unitati monetare, iar procesul ruleaza 48 de saptamani, valoarea aritmetica a timpului eliberat este `12 x 20 x 48 = 11.520` de unitati monetare pe an. Aceasta **nu este economisire financiara demonstrata**: timpul eliberat poate fi redistribuit, iar mentenanta si verificarea pot adauga costuri.
 
 In raportul pilotului trebuie separate: costurile de infrastructura, costul modelului si al uneltelor, timpul de corectare, timpul de supraveghere si consecintele erorilor. Indicatorul util este adesea **costul pe sarcina acceptata si verificata**, nu doar numarul de tokeni consumati. Un beneficiu economic se afirma numai dupa compararea cu situatia initiala si dupa explicarea ipotezelor.
+
+Exemplu didactic: 100 de sarcini costa in total 200 de unitati, incluzand esecurile si corectiile, iar 80 sunt acceptate. Costul per sarcina acceptata este 2,50 unitati; rata de acceptare este 80%. Daca niciuna nu este acceptata, costul per sarcina acceptata este nedefinit, dar costul total si esecurile se raporteaza. Vezi 20.3.
 
 ## 20.7. Masurarea unui serviciu de inferenta
 

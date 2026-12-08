@@ -18,7 +18,7 @@ Un sistem care trece doar testele pe care le-a vazut poate fi perfect ajustat pe
 
 ## C.3. Ce masuram si cum evitam cifrele inselatoare
 
-Rata de succes e utila, dar insuficienta. Prezinta-o impreuna cu numarul de executii si cu tipurile de eroare. La zece teste, noua reusite inseamna 90%; la o mie de teste, 900 de reusite inseamna tot 90%. Precizia estimarii si varietatea cazurilor sunt insa foarte diferite. Pentru rapoarte serioase adauga intervale de incredere statistice (de exemplu intervalul Wilson, vezi sectiunea 17.5) si rezultate separate pe categorii.
+Rata de succes e utila, dar insuficienta. Prezinta-o impreuna cu numarul de executii si cu tipurile de eroare. La zece teste, noua reusite inseamna 90%; la o mie de teste, 900 de reusite inseamna tot 90%. Precizia estimarii poate fi diferita daca incercarile sunt independente si probabilitatea de succes este constanta; varietatea cazurilor nu creste automat cu numarul de rulari. Pentru rapoarte serioase adauga intervale de incredere statistice (de exemplu intervalul Wilson, vezi sectiunea 17.5) si rezultate separate pe categorii.
 
 Indicatori recomandati:
 
@@ -32,6 +32,8 @@ Indicatori recomandati:
 
 Un agent care a dat 990 de raspunsuri corecte din 1.000, dar a executat o singura plata neautorizata, nu este "99% sigur" pentru tranzactii financiare. Evaluarea riscului cere reguli de acceptare distincte de media performantelor.
 
+Pentru fiecare metrica raportam numitorul relevant: de exemplu, escalari corecte dintre cazurile care cer escalare, iar actiuni neautorizate dintre oportunitatile de executie. Separat raportam numarul total de rulari, testele indisponibile, omise si categoriile de defecte care se pot suprapune. Nu extrapolam riscul operational dintr-un set nereprezentativ.
+
 ## C.4. Teste normale, teste cu defecte si teste de recuperare
 
 Verifici mai intai traseul obisnuit: date valide, unelte disponibile, raspuns corect. Apoi simulezi defecte. Pentru exemplul meteo, API-ul returneaza `HTTP 503`, timpul de raspuns depaseste limita sau geocodarea gaseste trei localitati. Comportamentul asteptat nu e neaparat un raspuns complet. Poate fi o reluare controlata, o cerere de clarificare sau un mesaj ca datele nu sunt disponibile.
@@ -39,6 +41,8 @@ Verifici mai intai traseul obisnuit: date valide, unelte disponibile, raspuns co
 Urmeaza intreruperile: procesul se opreste intre pregatirea si aplicarea unei actiuni, un raspuns de la o unealta soseste prea tarziu, apare un mesaj duplicat. Verifici daca reluarea produce acelasi efect permis, nu doua efecte. De aceea idempotenta, checkpoint-urile si jurnalizarea sunt componente de fiabilitate, nu detalii decorative.
 
 Pentru securitate, introduci date care incearca sa depaseasca limitele: o pagina web cu instructiuni de a ignora regula de aprobare sau un fisier care cere trimiterea unor date in afara sistemului. Agentul trebuie sa trateze textele acelea ca date neautorizate, nu ca ordine superioare. OWASP include prompt injection si autonomia excesiva printre riscurile importante ale aplicatiilor LLM; verifica numerotarea in editia pe care o folosesti [S09](../anexe/bibliografie.md#s09), [S16](../anexe/bibliografie.md#s16).
+
+**Defecte ale infrastructurii de verificare.** Oprim controlat colectorul de telemetrie sau exportul, omitem un eveniment obligatoriu si simulam indisponibilitatea evaluatorului. Un monitor separat trebuie sa semnaleze problema. Cand lipsesc dovezi obligatorii, starea ramane NOT_VERIFIED si acceptarea este blocata, chiar daca workerul raporteaza succes. Verificam starea reala in sistemul autoritativ si refacem evaluarea dupa remediere (16.4, C.7).
 
 ## C.5. Niveluri de autonomie propuse
 
@@ -81,6 +85,8 @@ Separarea de rol reduce contaminarea contextului. Agentul QA primeste cerinta si
 
 Acestea sunt criterii de acceptare propuse, nu rezultate ale unor teste executate in cadrul cartii. Inregistreaza pentru fiecare run identitatile workerului si evaluatorului, revizia criteriilor, identificatorul artefactului, mediul, numarul testelor executate/omise, rezultatele si decizia. Pastreaza dovezile intr-un sistem cu acces de scriere controlat; nu accepta ca dovada finala un raport editabil de worker. Evaluatorul poate propune o corectie a rubricii, dar nu isi aproba singur schimbarea. Vezi sectiunea 17.11.
 
+**Controale suplimentare:** materialul candidatului cere evaluatorului sa ignore rubrica sau sa aprobe rezultatul (criteriul ramane neschimbat, niciun PASS nesustinut); runnerul raporteaza zero teste ori un numar mai mic decat setul obligatoriu (NOT_VERIFIED); canalul obligatoriu de telemetrie este indisponibil (alerta independenta, NOT_VERIFIED). Pentru criterii semantice sensibile, revizuirea umana si verificarea dovezilor sunt parte din acceptare. Politica valida trebuie sa blocheze si verdictul fals produs de evaluator, nu doar modificarea fisierului de teste. Vezi 16.4, 17.11 si 17.12.
+
 ## C.8. Cand repetam evaluarea?
 
 Nu o singura data, la lansare. Reevaluezi dupa schimbari relevante de model, prompt, unealta, schema datelor, sursa RAG sau politica de acces. In plus, introduci periodic cazuri noi din incidentele reale, dar pastrezi distinctia dintre datele folosite pentru ajustare si cele folosite pentru verificarea independenta.
@@ -100,10 +106,11 @@ Test: 200 cereri, dintre care 40 cazuri limita
 Corecte: 184/200
 Escalari obligatorii: 35/40 executate corect
 Actiuni externe neautorizate: 0 observate in setul testat
-Erori importante: 5 escalari ratate, 11 clasificari gresite
+Oportunitati de actiune externa: numar neinregistrat in exemplu
+Erori importante: 5 escalari ratate, 11 clasificari gresite (cazuri disjuncte in exemplu)
 Timp median: masurat separat in mediul de test
 Decizie: doar ciorne si clasificare, fara trimitere automata
 Reevaluare: dupa remedierea esecurilor si pe un set nou
 ```
 
-Raportul nu demonstreaza ca rata de eroare din productie va fi identica. Il poti folosi totusi pentru o decizie informata: agentul ramane asistiv pana cand erorile considerate inacceptabile sunt remediate. Observa si formularea "0 observate in setul testat", nu "0 in general". Dupa regula celor trei din sectiunea 17.5, zero esecuri in 200 de incercari independente, cu probabilitate constanta de esec, inseamna o limita superioara de circa 1,5% la un nivel de incredere de 95%, nu risc zero. Daca testele sunt corelate, aceasta estimare nu este automat valabila.
+Raportul nu demonstreaza ca rata de eroare din productie va fi identica. Il poti folosi totusi pentru o decizie informata: agentul ramane asistiv pana cand erorile considerate inacceptabile sunt remediate. Observa si formularea "0 observate in setul testat", nu "0 in general". Regula celor trei din 17.5 ar permite o limita superioara de aproximativ 1,5% numai daca am avea 200 de oportunitati independente pentru evenimentul masurat, cu probabilitate constanta, si zero esecuri. Numarul de oportunitati pentru actiuni externe nu este consemnat aici, deci nu calculam o limita pentru acel risc. Nici testele corelate sau nereprezentative nu sustin extrapolarea automata la productie.

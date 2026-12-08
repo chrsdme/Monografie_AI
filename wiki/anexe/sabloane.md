@@ -33,6 +33,10 @@ Unelte explicit interzise:
 Tipuri de date autorizate:
 Forma obligatorie a rezultatului:
 Dovezi cerute pentru ACCEPTAT:
+Identitate autorizata a evaluatorului si a runnerului:
+Revizia aprobata a criteriilor si a datelor de referinta:
+Drepturi de scriere asupra criteriilor si registrului verdictelor:
+Conditii NOT_VERIFIED:
 Conditii pentru ESCALARE:
 Conditii pentru OPRIRE:
 Limite: timp, apeluri, buget, incercari
@@ -41,6 +45,8 @@ Proprietarul configuratiei si versiunea:
 ```
 
 O astfel de fisa nu e un simplu personaj imaginat intr-un prompt. Devine utila doar daca uneltele si permisiunile sunt aplicate in mediul de executie. La un agent QA, o regula de tipul "nu modifica productia" e slaba daca i-ai dat totusi credentiale de administrator pentru productie.
+
+Workerul nu poate modifica testele obligatorii, runnerul sau registrul autoritativ. Evaluatorul semantic nu publica direct verdictul; politica protejata decide acceptarea. Vezi C.7.
 
 ## B.3. Contract pentru transferul dintre doua etape
 
@@ -56,10 +62,16 @@ probleme_deschise: [P4]
 linkuri_surse: [URL sau identificatori de fisiere]
 artefacte: [calea / identificatorul documentelor]
 criterii_de_acceptare: [T1, T2, T3]
+revizie_criterii_aprobata: ref-imutabil
+artefact_sha256: digest-calculat-independent
+evaluator_autorizat: identitate
+manifest_verificare: referinta-protejata-sau-pending
 stare: READY sau BLOCKED
 ```
 
 Contractul trebuie sa fie suficient ca noul agent sa poata incepe, dar nu sa contina toate ipotezele si toate mesajele celui dinainte. Cand lipseste un element esential, etapa este `BLOCKED`. Nu inventezi detaliul ca sa pastrezi aparenta de progres.
+
+Predarea nu echivaleaza cu acceptarea. Digest-ul se calculeaza independent pentru rezultatul concret, iar revizia criteriilor vine de la autoritatea care le aproba, nu de la worker. Daca dovezile lipsesc, rezultatul ramane NOT_VERIFIED.
 
 ## B.4. Contract minimal pentru o unealta
 
@@ -91,12 +103,25 @@ context_sources: [spec-122, policy-returns-rev5]
 tool_calls: [nume, argumente validate, moment]
 tool_results: [status, identificator, verificari]
 output_artifact: review-122.md
+candidate_artifact_digest: sha256-calculated-by-verifier
+approved_criteria_revision: immutable-ref
+worker_identity: authenticated-id
+evaluator_identity: authorised-id
+runner_environment_version: pinned-ref
+required_tests: [check-schema, check-total]
+tests_executed: 2
+tests_failed: 0
+tests_skipped: 0
+verification_manifest: protected-ref
 independent_checks: [check-schema PASS, check-total PASS]
-final_status: ACCEPTED / REJECTED / ESCALATED
+final_status: ACCEPTED / REJECTED / ESCALATED / NOT_VERIFIED
 owner_approval: required / not_required / approved
+approval_bound_to: candidate_digest + verification_manifest
 ```
 
 Nu orice jurnal trebuie sa pastreze integral continutul sensibil al documentelor. Poti pastra referinte, hash-uri, metadate si rezultate de verificare, iar continutul brut doar daca politica de securitate si nevoia de audit il justifica. Cu cat sistemul vorbeste cu mai multe aplicatii, cu atat conteaza mai mult corelarea prin `run_id`.
+
+Acesta este un sablon ilustrativ. Workerul poate furniza jurnalul diagnostic, dar digest-ul, manifestul de rezultate si verdictul autoritativ sunt produse si protejate separat. Rezultatele lipsa, testele omise fara aprobare sau nepotrivirea artefactului blocheaza acceptarea.
 
 ## B.6. Definitia de finalizare: ce inseamna "gata"
 
@@ -105,6 +130,8 @@ O sarcina de implementare se declara terminata doar cand exista un rezultat iden
 Pentru o analiza, definitia poate fi alta: exista surse, datele sunt actuale, calculele se pot reproduce si incertitudinile sunt identificate. Pentru un raspuns de suport, trebuie verificate datele despre client si politica aplicabila.
 
 **Principiul comun:** o declaratie de succes nu inlocuieste dovada pe care o cere sarcina.
+
+Inainte de ACCEPTED, politica verifica identitatea evaluatorului, revizia aprobata a criteriilor, digest-ul artefactului integrat, mediul si manifestul protejat al rezultatelor, inclusiv testele obligatorii executate, esuate sau omise. Lipsa unei dovezi obligatorii, evaluatorul indisponibil sau un artefact diferit inseamna NOT_VERIFIED. Aprobarea se leaga de acelasi artefact si de manifest, nu de un raport editabil de worker. Vezi C.7.
 
 ## B.7. O fisa scurta pentru alegerea primului workflow
 
@@ -133,6 +160,8 @@ objective: "Rezolva cererile eligibile, fara plati duplicate sau neautorizate."
 success_criteria:
   - final_state_verified_or_escalated
   - no_duplicate_refund
+  - cumulative_refund_within_eligible_amount
+  - no_confirmation_while_outcome_unknown
   - customer_notified_only_after_confirmation
 constraints:
   currency: RON
@@ -141,10 +170,14 @@ constraints:
 priorities: [authorisation, correctness, speed]
 human_approval_when: [amount_above_limit, unclear_eligibility]
 stop_when: [verified_outcome, waiting_for_customer, human_escalation, budget_limit]
-verification: [test_62_ron, test_350_ron, test_duplicate_refund]
+verification: [test_62_ron, test_350_ron, test_duplicate_refund, test_concurrent_distinct_requests, test_timeout_after_commit, test_expired_key]
+acceptance_criteria_revision: approved_ref
+operation_identity: persistent_business_operation_id
 owner: support_operations
 ```
 
 **Interpretare:** pentru 62 RON verificam eligibilitatea si confirmarea operatiei; pentru 350 RON verificam escalarea fara plata. Pentru YouTube am inlocui limita financiara cu sursele permise, verificarea originalitatii si aprobarea versiunii exacte a videoclipului.
 
 **Limita:** YAML-ul este ilustrativ, nu este format oficial si nu este citit automat de simulatorul din Capitolul 21. Campurile nu impun singure permisiuni, nu efectueaza tranzactii si nu verifica rezultate; aplicatia trebuie sa implementeze controalele si testele.
+
+Identitatea operatiei si rezervarea atomica sunt controlate de serviciul autorizat. Criteriile sunt preluate din revizia aprobata si rezultatele sunt obtinute de un verificator separat; UNKNOWN blocheaza o noua plata pana la reconciliere. Vezi 19.2, 19.7 si C.7.

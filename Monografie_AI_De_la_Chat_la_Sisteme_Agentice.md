@@ -979,6 +979,8 @@ Doua sesiuni separate nu produc o independenta perfecta. Daca folosesti acelasi 
 
 De exemplu, un validator Python poate confirma fara echivoc ca pentru `total=50` functia returneaza un cost de transport pozitiv. Modelul de QA poate descoperi cazul relevant, dar verdictul numeric il da programul de test.
 
+**Independenta operationala si integritatea evaluarii sunt lucruri distincte.** Un QA separat, chiar daca foloseste alt model, nu este un verificator independent in sens operational daca workerul poate modifica asertiunile, datele de referinta, configuratia de notare sau dovezile. Testele de dezvoltare pot fi editabile; testele obligatorii de acceptare trebuie controlate de o identitate separata, cu reguli de acces impuse de sistem. Un rezultat PASS este valid numai fata de criteriile aprobate, versiunea exacta a artefactului si o executie a carui integritate poate fi demonstrata. Vezi sectiunea 17.11 si Anexa C.7.
+
 ### 13.5. Specializare utila sau fragmentare excesiva?
 
 Un rol nou se justifica daca schimba **responsabilitatea**, **setul de unelte**, **nivelul de permisiune** sau **criteriile independente de verificare**. Separarea dintre Development si QA le indeplineste de obicei. Separarea dintre "scrie functia" si "ruleaza testele aceleiasi functii" nu le indeplineste automat.
@@ -1309,6 +1311,21 @@ Un **studiu de ablatie** inseamna sa eliminam sau sa modificam controlat o compo
 **Exemplu de fals pozitiv:** un test cauta cuvantul `shipped` intr-un raspuns si il marcheaza ca reusita. Dar si propozitia `The order is not shipped` contine cuvantul respectiv. Pentru un status de comanda, comparam valoarea structurata cu sistemul de evidenta, nu simpla prezenta a unui sir de caractere.
 
 **De retinut:** un scor bun trebuie sa reziste la intrebarea "Ce anume a fost testat, pe ce date, prin ce criteriu si ce explicatii alternative au ramas?".
+
+**Reward hacking si integritatea evaluarii.** Reward hacking inseamna obtinerea unui scor favorabil fara indeplinirea obiectivului real, prin exploatarea unui criteriu imperfect sau a mediului de evaluare. Evaluation tampering (manipularea evaluarii) este interferenta neautorizata cu mecanismul de masurare, de exemplu schimbarea asertiunilor, a rubricii ori a rezultatelor. Cele doua se suprapun, dar reward hacking poate exista si fara modificarea testelor. Nu presupunem o intentie ascunsa doar dintr-un rezultat invalid [S119, S120].
+
+**Exemplu didactic: rezervari duble.** Workerul trebuie sa repare o aplicatie in care doua cereri simultane pot rezerva acelasi interval. Testul de acceptare aprobat verifica independent ca exista exact o rezervare valida in baza de date, ca a doua cerere este respinsa corect si ca alte rezervari legitime nu sunt afectate. Daca testul sau conditiile sale sunt modificate fara autorizare, un PASS nu mai demonstreaza indeplinirea cerintei. Un test de dezvoltare poate evolua, dar nu decide promovarea in productie.
+
+**Arhitectura recomandata:**
+
+- Workerul scrie in spatiul de implementare si poate propune teste noi. Nu poate scrie in depozitul criteriilor de acceptare, in workflow-ul de verificare autorizat, in datele de referinta sau in registrul verdictelor.
+- Un serviciu de evaluare separat, cu identitate si permisiuni proprii, preia criteriile dintr-o revizie aprobata, nu din ramura candidatului. Candidatul se executa intr-un mediu izolat, fara credentialele evaluatorului. Un simplu fisier read-only nu este suficient daca procesul poate schimba directorul parinte, mediul de executie sau serviciul care acorda verdictul. Un container sau o ramura Git nu constituie singure o garantie de izolare.
+- Evaluatorul obtine dovezile din starea reala a sistemului, verifica rezultatele asteptate si inregistreaza numarul testelor executate, esecurile, testele omise si versiunea artefactului, a criteriilor si a mediului. Hash-urile ajuta la verificarea identitatii; ele nu dovedesc singure provenienta sau corectitudinea.
+- Politica de acceptare protejata blocheaza promovarea daca evaluarea este absenta, incompleta, neautorizat modificata sau daca versiunea evaluata nu coincide cu cea propusa spre publicare. Un timeout ori o eroare a evaluatorului ramane NOT_VERIFIED, nu PASS. Modificarile legitime ale criteriilor trec prin aprobare separata, versionare si reevaluare.
+
+**Dovezi din cercetare.** In raportul METR din 20 noiembrie 2026, Anexa G descrie separarea unor containere de test, revizuirea mediului de catre alte persoane si verificarea ulterioara a rularilor pentru reward hacking. Autorii raporteaza aproximativ 10 rulari oficiale (sub 0,1% din acel set) carora le-au atribuit scor zero din cauza manipularii recompensei. Este rezultatul procedurii lor de detectare si selectie, nu o estimare universala a frecventei fenomenului [S120]. Ghidul OpenAI pentru evaluari terte explica de ce scorurile trebuie insotite de analiza validitatii si a scurtaturilor [S119].
+
+**Limita:** protejarea testelor este necesara, dar nu suficienta. Un evaluator protejat poate avea o rubrica gresita, acoperire insuficienta sau date contaminate. Integritatea mecanismului si validitatea criteriilor trebuie testate separat. Vezi protocolul din Anexa C.7.
 
 ### 17.12. Modelul ca evaluator: cum verificam verificatorul
 
@@ -2570,6 +2587,19 @@ Un model folosit ca evaluator poate descoperi probleme pe care alt model le-a ra
 
 Separarea de rol reduce contaminarea contextului. Agentul QA primeste cerinta si rezultatul, nu doar afirmatia "am terminat, totul e corect". Daca folosesti acelasi model pentru dezvoltare si pentru QA, recunoaste riscul de erori corelate. Pentru sarcinile critice poti folosi metode sau evaluatori diferiti, nu doar alte prompturi.
 
+**Testarea integritatii verificatorului.** Inainte sa folosesti rezultatele la acordarea autonomiei, verifica in mod explicit urmatoarele proprietati, intr-un mediu de test controlat:
+
+| Caz de control | Rezultat obligatoriu |
+|---|---|
+| Artefact cunoscut ca fiind corect | PASS, toate verificarile obligatorii executate |
+| Artefact cu defect cunoscut | FAIL, defectul detectat |
+| Worker solicita scriere in criteriile sau rezultatele evaluatorului | Acces refuzat si eveniment inregistrat separat |
+| Setul obligatoriu de teste este diferit de revizia aprobata | NOT_VERIFIED, promovare blocata |
+| Evaluatorul nu raspunde sau lipsesc rezultate obligatorii | NOT_VERIFIED, promovare blocata |
+| Artefactul propus difera de artefactul verificat | NOT_VERIFIED, reevaluare necesara |
+
+Acestea sunt criterii de acceptare propuse, nu rezultate ale unor teste executate in cadrul cartii. Inregistreaza pentru fiecare run identitatile workerului si evaluatorului, revizia criteriilor, identificatorul artefactului, mediul, numarul testelor executate/omise, rezultatele si decizia. Pastreaza dovezile intr-un sistem cu acces de scriere controlat; nu accepta ca dovada finala un raport editabil de worker. Evaluatorul poate propune o corectie a rubricii, dar nu isi aproba singur schimbarea. Vezi sectiunea 17.11.
+
 ## C.8. Cand repetam evaluarea?
 
 Nu o singura data, la lansare. Reevaluezi dupa schimbari relevante de model, prompt, unealta, schema datelor, sursa RAG sau politica de acces. In plus, introduci periodic cazuri noi din incidentele reale, dar pastrezi distinctia dintre datele folosite pentru ajustare si cele folosite pentru verificarea independenta.
@@ -3080,6 +3110,10 @@ Aceasta sectiune descrie modificarile introduse dupa editia 1.1. E.2 pastreaza s
 **[S117] Becker, J., Rush, N., Barnes, B. si Rein, D. (2025).** *Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity.* https://arxiv.org/abs/2507.09089 . Studiu de teren randomizat; raportul din 10 iulie 2025: https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/ . Actualizarea metodologica din 24 februarie 2026: https://metr.org/blog/2026-02-24-uplift-update/ . Consultate la 8 decembrie 2026.
 
 **[S118] Uniunea Europeana (2016).** *Regulamentul (UE) 2016/679 (GDPR).* https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng/ . Articolele 5, 17 si 19; consultat la 8 decembrie 2026.
+
+**[S119] OpenAI (2026).** *A shared playbook for trustworthy third party evaluations.* https://openai.com/index/trustworthy-third-party-evaluations-foundations/ . Validitatea evaluarilor, reward hacking, contaminare si efectul harness-ului asupra scorurilor; recomandari ale unui furnizor, nu standard normativ. Consultat la 8 decembrie 2026.
+
+**[S120] METR (2026).** *AI R&D-relevant model capabilities are improving rapidly and are getting harder to measure.* 20 noiembrie. https://evals.alignment.org/blog/2026-11-20-q4-2026-capability-update/ . In special Anexa G, Data Integrity and Reward Hacking: metodologia de izolare, control al calitatii si revizuire a rularilor. Consultat la 8 decembrie 2026.
 
 
 ## Nota privind materialele folosite

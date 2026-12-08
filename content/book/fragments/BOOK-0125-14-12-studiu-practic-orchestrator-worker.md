@@ -32,3 +32,5 @@ Task Packet -> Worker (context nou)
 
 **Concluzia capitolului:** orchestrarea nu inseamna doar delegare. Inseamna control asupra dependentelor, identitatilor, resurselor, verificarilor si recuperarii.
 
+**Separarea drepturilor de evaluare.** MAIN trebuie sa transmita o referinta la criteriile aprobate, nu sa permita workerului sa le rescrie. Workerul poate propune teste si raporta rezultate de dezvoltare, dar verificarea de acceptare se executa separat, pe criterii si date de referinta pe care workerul nu le poate modifica. Verificatorul inregistreaza verdictul intr-un registru protejat. MAIN nu poate marca ACCEPTED fara dovezi pentru versiunea exacta a rezultatului si fara verificarile obligatorii. Daca autoritatea care modifica implementarea are si dreptul de a modifica regulile de acceptare sau de a publica un verdict fals, separarea de rol este doar nominala. Vezi sectiunea 17.11 si Anexa C.7.
+

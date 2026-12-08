@@ -248,4 +248,8 @@
 
 **[S118] Uniunea Europeana (2016).** *Regulamentul (UE) 2016/679 (GDPR).* https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng/ . Articolele 5, 17 si 19; consultat la 8 decembrie 2026.
 
+**[S119] OpenAI (2026).** *A shared playbook for trustworthy third party evaluations.* https://openai.com/index/trustworthy-third-party-evaluations-foundations/ . Validitatea evaluarilor, reward hacking, contaminare si efectul harness-ului asupra scorurilor; recomandari ale unui furnizor, nu standard normativ. Consultat la 8 decembrie 2026.
+
+**[S120] METR (2026).** *AI R&D-relevant model capabilities are improving rapidly and are getting harder to measure.* 20 noiembrie. https://evals.alignment.org/blog/2026-11-20-q4-2026-capability-update/ . In special Anexa G, Data Integrity and Reward Hacking: metodologia de izolare, control al calitatii si revizuire a rularilor. Consultat la 8 decembrie 2026.
+
 

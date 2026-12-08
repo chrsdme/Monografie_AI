@@ -979,6 +979,8 @@ Doua sesiuni separate nu produc o independenta perfecta. Daca folosesti acelasi 
 
 De exemplu, un validator Python poate confirma fara echivoc ca pentru `total=50` functia returneaza un cost de transport pozitiv. Modelul de QA poate descoperi cazul relevant, dar verdictul numeric il da programul de test.
 
+**Independenta operationala si integritatea evaluarii sunt lucruri distincte.** Un QA separat, chiar daca foloseste alt model, nu este un verificator independent in sens operational daca workerul poate modifica asertiunile, datele de referinta, configuratia de notare sau dovezile. Testele de dezvoltare pot fi editabile; testele obligatorii de acceptare trebuie controlate de o identitate separata, cu reguli de acces impuse de sistem. Un rezultat PASS este valid numai fata de criteriile aprobate, versiunea exacta a artefactului si o executie a carui integritate poate fi demonstrata. Vezi sectiunea 17.11 si Anexa C.7.
+
 ### 13.5. Specializare utila sau fragmentare excesiva?
 
 Un rol nou se justifica daca schimba **responsabilitatea**, **setul de unelte**, **nivelul de permisiune** sau **criteriile independente de verificare**. Separarea dintre Development si QA le indeplineste de obicei. Separarea dintre "scrie functia" si "ruleaza testele aceleiasi functii" nu le indeplineste automat.
@@ -1121,6 +1123,8 @@ Task Packet -> Worker (context nou)
 
 **Concluzia capitolului:** orchestrarea nu inseamna doar delegare. Inseamna control asupra dependentelor, identitatilor, resurselor, verificarilor si recuperarii.
 
+**Separarea drepturilor de evaluare.** MAIN trebuie sa transmita o referinta la criteriile aprobate, nu sa permita workerului sa le rescrie. Workerul poate propune teste si raporta rezultate de dezvoltare, dar verificarea de acceptare se executa separat, pe criterii si date de referinta pe care workerul nu le poate modifica. Verificatorul inregistreaza verdictul intr-un registru protejat. MAIN nu poate marca ACCEPTED fara dovezi pentru versiunea exacta a rezultatului si fara verificarile obligatorii. Daca autoritatea care modifica implementarea are si dreptul de a modifica regulile de acceptare sau de a publica un verdict fals, separarea de rol este doar nominala. Vezi sectiunea 17.11 si Anexa C.7.
+
 ## 15. Cele patru discipline de inginerie: prompt, context, harness si loop
 
 ### 15.1. De ce au aparut denumiri diferite
@@ -1210,6 +1214,8 @@ O urma distribuita are un identificator comun (trace_id), iar fiecare operatie o
 
 **Retentie.** Stabileste pentru fiecare categorie scopul, proprietarul, durata, mecanismul de expirare si exceptiile. Un prototip ar putea propune, spre exemplu, 7 zile pentru trace-uri redactate, 30 de zile pentru metadate operationale si 90 de zile pentru agregate realmente anonime. Acestea sunt exemple de proiectare, nu termene legale; continutul brut poate avea retentie zero daca nu este necesar. Verifica periodic expirarea in stocarea principala, exporturi si servicii externe. Vezi sectiunea 18.7 pentru stergerea datelor si derivatelor [S114, S115].
 
+**Integritatea dovezilor.** Observabilitatea nu inseamna doar existenta logurilor. Separa jurnalul diagnostic produs de worker de evenimentele colectate independent de serviciile si verificatorii autorizati. Workerul nu trebuie sa poata rescrie sau sterge dovezile autoritative ori dezactiva monitorizarea obligatorie. Lipsa unui eveniment nu dovedeste ca actiunea nu a avut loc: verifica starea din sistemul de evidenta si trateaza lipsa dovezilor obligatorii ca NOT_VERIFIED. Accesul controlat si retentia justificata se aplica si registrelor de audit; append-only nu inseamna retentie nelimitata. Vezi sectiunile 17.11 si 18.7.
+
 ### 16.5. Efectiv versus declarat
 
 Una dintre cele mai folositoare reguli este sa separi **actiunile observate** de **actiunile declarate**. Daca agentul spune ca a rulat un test, cauti dovada in jurnalul executiei. Daca spune ca a verificat o sursa, cauti referinta sau rezultatul apelului. Daca spune ca a livrat un fisier, verifici ca fisierul exista si ce contine. Disciplina asta elimina o categorie surprinzator de mare de neintelegeri.
@@ -1262,6 +1268,8 @@ Poti combina mai multe tipuri de verificatori. **Validatoarele deterministe** co
 
 Mai e o nuanta care scuteste de multe frustrari. Ghidul Anthropic observa ca, pentru a nu pedepsi inutil creativitatea, e adesea mai bine sa notezi "what the agent produced, not the path it took" [S33]. Verifici rezultatul si regulile de siguranta, nu ca agentul a urmat exact traseul pe care ti l-ai imaginat tu.
 
+Un criteriu obligatoriu trebuie sa ramana sub controlul evaluatorului autorizat, nu al agentului evaluat. Altfel nici testul determinist nu poate sustine verdictul. Distinge testele de dezvoltare, pe care workerul le poate propune si modifica, de testele protejate de acceptare. Pentru arhitectura si riscul de reward hacking, vezi sectiunea 17.11; pentru controalele de acceptare ale evaluatorului, vezi Anexa C.7.
+
 ### 17.5. Problema celor 90%
 
 Sa zicem ca 90 din 100 de cereri sunt rezolvate corect. Ai o rata observata de 90% pentru setul respectiv de teste. Nu poti concluziona, fara alte informatii, ca agentul va rezolva 90% din toate cererile viitoare. Testele pot fi prea usoare, datele pot semana cu cele folosite la dezvoltare, iar cele zece esecuri pot include un incident grav.
@@ -1310,6 +1318,21 @@ Un **studiu de ablatie** inseamna sa eliminam sau sa modificam controlat o compo
 
 **De retinut:** un scor bun trebuie sa reziste la intrebarea "Ce anume a fost testat, pe ce date, prin ce criteriu si ce explicatii alternative au ramas?".
 
+**Reward hacking si integritatea evaluarii.** Reward hacking inseamna obtinerea unui scor favorabil fara indeplinirea obiectivului real, prin exploatarea unui criteriu imperfect sau a mediului de evaluare. Evaluation tampering (manipularea evaluarii) este interferenta neautorizata cu mecanismul de masurare, de exemplu schimbarea asertiunilor, a rubricii ori a rezultatelor. Cele doua se suprapun, dar reward hacking poate exista si fara modificarea testelor. Nu presupunem o intentie ascunsa doar dintr-un rezultat invalid [S119, S120].
+
+**Exemplu didactic: rezervari duble.** Workerul trebuie sa repare o aplicatie in care doua cereri simultane pot rezerva acelasi interval. Testul de acceptare aprobat verifica independent ca exista exact o rezervare valida in baza de date, ca a doua cerere este respinsa corect si ca alte rezervari legitime nu sunt afectate. Daca testul sau conditiile sale sunt modificate fara autorizare, un PASS nu mai demonstreaza indeplinirea cerintei. Un test de dezvoltare poate evolua, dar nu decide promovarea in productie.
+
+**Arhitectura recomandata:**
+
+- Workerul scrie in spatiul de implementare si poate propune teste noi. Nu poate scrie in depozitul criteriilor de acceptare, in workflow-ul de verificare autorizat, in datele de referinta sau in registrul verdictelor.
+- Un serviciu de evaluare separat, cu identitate si permisiuni proprii, preia criteriile dintr-o revizie aprobata, nu din ramura candidatului. Candidatul se executa intr-un mediu izolat, fara credentialele evaluatorului. Un simplu fisier read-only nu este suficient daca procesul poate schimba directorul parinte, mediul de executie sau serviciul care acorda verdictul. Un container sau o ramura Git nu constituie singure o garantie de izolare.
+- Evaluatorul obtine dovezile din starea reala a sistemului, verifica rezultatele asteptate si inregistreaza numarul testelor executate, esecurile, testele omise si versiunea artefactului, a criteriilor si a mediului. Hash-urile ajuta la verificarea identitatii; ele nu dovedesc singure provenienta sau corectitudinea.
+- Politica de acceptare protejata blocheaza promovarea daca evaluarea este absenta, incompleta, neautorizat modificata sau daca versiunea evaluata nu coincide cu cea propusa spre publicare. Un timeout ori o eroare a evaluatorului ramane NOT_VERIFIED, nu PASS. Modificarile legitime ale criteriilor trec prin aprobare separata, versionare si reevaluare.
+
+**Dovezi din cercetare.** In raportul METR din 20 noiembrie 2026, Anexa G descrie separarea unor containere de test, revizuirea mediului de catre alte persoane si verificarea ulterioara a rularilor pentru reward hacking. Autorii raporteaza aproximativ 10 rulari oficiale (sub 0,1% din acel set) carora le-au atribuit scor zero din cauza manipularii recompensei. Este rezultatul procedurii lor de detectare si selectie, nu o estimare universala a frecventei fenomenului [S120]. Ghidul OpenAI pentru evaluari terte explica de ce scorurile trebuie insotite de analiza validitatii si a scurtaturilor [S119].
+
+**Limita:** protejarea testelor este necesara, dar nu suficienta. Un evaluator protejat poate avea o rubrica gresita, acoperire insuficienta sau date contaminate. Integritatea mecanismului si validitatea criteriilor trebuie testate separat. Vezi protocolul din Anexa C.7.
+
 ### 17.12. Modelul ca evaluator: cum verificam verificatorul
 
 Un LLM-as-a-judge poate compara raspunsuri cu o rubrica, dar produce si el erori. Evaluatorul poate favoriza raspunsuri mai lungi, anumite pozitii intr-o comparatie sau stiluri apropiate de propriile rezultate. Calibrarea cere exemple etichetate independent de oameni, separarea setului de reglare de cel de test, inversarea ordinii in comparatii si raportarea dezacordurilor. [S73].
@@ -1326,6 +1349,8 @@ Un exemplu educational arata de ce trebuie citit si numitorul: in experimentul r
 Un agent poate primi instructiunea "nu sterge fisiere". Reduce probabilitatea unor actiuni nepotrivite, dar nu e o bariera de securitate. Daca unealta expune o functie capabila sa stearga un director, iar agentul are credentialele necesare, riscul e real. Solutia e sa controlezi drepturile in sistemul de fisiere, in API si in mediul de executie.
 
 **Principiul privilegiului minim** spune ca o componenta trebuie sa aiba doar accesul necesar sarcinii ei. Un agent Research care consulta documentatie nu are nevoie de token pentru publicarea in productie. Un agent QA poate primi acces de citire la cod si la rezultatele testelor, fara posibilitatea de a modifica implementarea pe care o verifica.
+
+Acelasi principiu protejeaza evaluarea insasi: identitatea workerului nu trebuie sa poata modifica testele obligatorii, datele de referinta, configuratia de verificare sau verdictul independent. Drepturile se impun si se testeaza la nivelul sistemului de fisiere, al serviciilor si al pipeline-ului de livrare, nu doar printr-o instructiune de tipul "nu schimba testele". Un raport scris de worker este o afirmatie de verificat, nu o dovada autoritativa. Pentru un exemplu de arhitectura si controale negative, vezi sectiunea 17.11 si Anexa C.7.
 
 ### 18.2. Prompt injection: cand datele incearca sa devina instructiuni
 
@@ -2134,6 +2159,8 @@ Glosarul este in ordine alfabetica, nu in ordinea aparitiei. Explicatiile comple
 
 **Instanta de agent.** O activare concreta a configuratiei unui agent pentru o sarcina. Mai multe instante pot folosi acelasi model partajat.
 
+**Integritatea evaluarii.** Proprietatea prin care criteriile, mediul, executia si dovezile evaluarii raman protejate impotriva modificarilor neautorizate, iar rezultatul poate fi asociat artefactului si criteriilor efectiv verificate.
+
 **Intent Drift (abatere fata de intentie).** Diferenta dintre obiectivul aprobat si directia efectiva a executiei sau a modificarilor ulterioare.
 
 **Intent Engineering (ingineria intentiei).** Abordare emergenta ce leaga problema, obiectivele, dovezile, constrangerile si verificarea rezultatului unui sistem AI. Nu este un standard unic.
@@ -2161,6 +2188,8 @@ Glosarul este in ordine alfabetica, nu in ordinea aparitiei. Explicatiile comple
 **Loop engineering.** Proiectarea buclelor de executie, observatie, evaluare si corectare, cu limite si conditii de oprire.
 
 **LoRA.** Adaptare eficienta prin matrici de rang mic, cu ponderile de baza inghetate.
+
+**Manipularea evaluarii (evaluation tampering).** Interferenta neautorizata cu mecanismul de evaluare, inclusiv cu asertiunile, datele de referinta, configuratia sau rezultatele. Este distincta de simpla eroare de implementare a unui test.
 
 **MCP (Model Context Protocol).** Protocol care standardizeaza integrarea dintre aplicatiile AI si sursele de date sau uneltele externe.
 
@@ -2245,6 +2274,8 @@ Glosarul este in ordine alfabetica, nu in ordinea aparitiei. Explicatiile comple
 **Retry budget.** Limita cumulata de incercari si resurse pentru repetarea controlata a unei operatii.
 
 **Review independent.** Evaluare facuta separat de autorul planului, pe baza unei specificatii si a unor dovezi delimitate; izolarea conversatiei nu elimina automat erorile comune ale modelelor.
+
+**Reward hacking.** Obtinerea unui scor favorabil prin exploatarea unui criteriu sau a mediului, fara indeplinirea obiectivului pe care scorul ar trebui sa il reprezinte.
 
 **RLHF (Reinforcement Learning from Human Feedback).** Ajustare prin invatare prin intarire bazata pe semnale de preferinta umana; implementarea depinde de metoda.
 
@@ -2569,6 +2600,19 @@ Daca folosesti totusi un scor compozit, prezinta-l ca instrument de comparatie i
 Un model folosit ca evaluator poate descoperi probleme pe care alt model le-a ratat. Dar poate face si propriile erori si poate repeta presupunerile celui evaluat. De aceea incepi cu verificari mecanice acolo unde exista un raspuns exact: scheme, tipuri de date, teste unitare, comparatii cu surse si reguli de permisiune. Evaluarea semantica printr-un LLM e utila pentru criteriile greu de exprimat in cod, dar trebuie calibrata pe exemple evaluate de oameni.
 
 Separarea de rol reduce contaminarea contextului. Agentul QA primeste cerinta si rezultatul, nu doar afirmatia "am terminat, totul e corect". Daca folosesti acelasi model pentru dezvoltare si pentru QA, recunoaste riscul de erori corelate. Pentru sarcinile critice poti folosi metode sau evaluatori diferiti, nu doar alte prompturi.
+
+**Testarea integritatii verificatorului.** Inainte sa folosesti rezultatele la acordarea autonomiei, verifica in mod explicit urmatoarele proprietati, intr-un mediu de test controlat:
+
+| Caz de control | Rezultat obligatoriu |
+|---|---|
+| Artefact cunoscut ca fiind corect | PASS, toate verificarile obligatorii executate |
+| Artefact cu defect cunoscut | FAIL, defectul detectat |
+| Worker solicita scriere in criteriile sau rezultatele evaluatorului | Acces refuzat si eveniment inregistrat separat |
+| Setul obligatoriu de teste este diferit de revizia aprobata | NOT_VERIFIED, promovare blocata |
+| Evaluatorul nu raspunde sau lipsesc rezultate obligatorii | NOT_VERIFIED, promovare blocata |
+| Artefactul propus difera de artefactul verificat | NOT_VERIFIED, reevaluare necesara |
+
+Acestea sunt criterii de acceptare propuse, nu rezultate ale unor teste executate in cadrul cartii. Inregistreaza pentru fiecare run identitatile workerului si evaluatorului, revizia criteriilor, identificatorul artefactului, mediul, numarul testelor executate/omise, rezultatele si decizia. Pastreaza dovezile intr-un sistem cu acces de scriere controlat; nu accepta ca dovada finala un raport editabil de worker. Evaluatorul poate propune o corectie a rubricii, dar nu isi aproba singur schimbarea. Vezi sectiunea 17.11.
 
 ## C.8. Cand repetam evaluarea?
 
@@ -3080,6 +3124,10 @@ Aceasta sectiune descrie modificarile introduse dupa editia 1.1. E.2 pastreaza s
 **[S117] Becker, J., Rush, N., Barnes, B. si Rein, D. (2025).** *Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity.* https://arxiv.org/abs/2507.09089 . Studiu de teren randomizat; raportul din 10 iulie 2025: https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/ . Actualizarea metodologica din 24 februarie 2026: https://metr.org/blog/2026-02-24-uplift-update/ . Consultate la 8 decembrie 2026.
 
 **[S118] Uniunea Europeana (2016).** *Regulamentul (UE) 2016/679 (GDPR).* https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng/ . Articolele 5, 17 si 19; consultat la 8 decembrie 2026.
+
+**[S119] OpenAI (2026).** *A shared playbook for trustworthy third party evaluations.* https://openai.com/index/trustworthy-third-party-evaluations-foundations/ . Validitatea evaluarilor, reward hacking, contaminare si efectul harness-ului asupra scorurilor; recomandari ale unui furnizor, nu standard normativ. Consultat la 8 decembrie 2026.
+
+**[S120] METR (2026).** *AI R&D-relevant model capabilities are improving rapidly and are getting harder to measure.* 20 noiembrie. https://evals.alignment.org/blog/2026-11-20-q4-2026-capability-update/ . In special Anexa G, Data Integrity and Reward Hacking: metodologia de izolare, control al calitatii si revizuire a rularilor. Consultat la 8 decembrie 2026.
 
 
 ## Nota privind materialele folosite

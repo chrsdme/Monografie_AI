@@ -240,6 +240,14 @@
     "en": "Evaluation contamination (data contamination)"
   },
   {
+    "ro": "Integritatea evaluarii",
+    "en": "Evaluation integrity"
+  },
+  {
+    "ro": "Manipularea evaluarii (evaluation tampering)",
+    "en": "Evaluation tampering"
+  },
+  {
     "ro": "Calibrarea evaluatorului",
     "en": "Evaluator calibration"
   },
@@ -594,6 +602,10 @@
   {
     "ro": "Retry budget",
     "en": "Retry budget"
+  },
+  {
+    "ro": "Reward hacking",
+    "en": "Reward hacking"
   },
   {
     "ro": "RLHF (Reinforcement Learning from Human Feedback)",

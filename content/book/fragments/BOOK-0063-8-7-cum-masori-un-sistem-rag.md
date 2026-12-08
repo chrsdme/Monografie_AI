@@ -6,3 +6,5 @@ Lucrarea RAGAS (Es, James, Espinosa Anke si Schockaert, prezentata la EACL 2024)
 
 O regula practica: porneste cu un set mic de intrebari reale (30-50 sunt un inceput rezonabil), adauga pentru fiecare fragmentul care ar trebui sa fie gasit si raspunsul asteptat, apoi masoara separat recuperarea si raspunsul. Metricile calculate de un alt model sunt un ajutor, nu o hotarare finala. Un judecator automat poate gresi, deci verifica manual un esantion din cazurile semnalate.
 
+Un scor de incredere produs de model sau de evaluator nu este automat o probabilitate calibrata de corectitudine. Daca il folosim pentru escalare, masuram calibrarea si erorile pe un set de validare separat, in domeniul concret. Dovezile din surse si verificarile de acceptare raman distincte de incertitudinea declarata. Vezi 17.12 si 21.1.
+

@@ -98,7 +98,7 @@ Inainte de unelte, memorie si agenti, avem nevoie de o baza comuna. Aici lamurim
 
 ### 1.1. AI nu este un singur obiect
 
-"Inteligenta artificiala" aduna la un loc metode prin care programele fac lucruri pe care le asociem de obicei cu perceptia, clasificarea, predictia, generarea de continut sau luarea deciziilor. Un filtru de spam, un sistem care recunoaste imagini si un chatbot modern sunt toate AI, dar nu seamana intre ele. Unele merg pe reguli scrise de oameni. Altele folosesc modele invatate din exemple. Multe le combina pe amandoua.
+"Inteligenta artificiala" aduna la un loc metode prin care programele fac lucruri pe care le asociem de obicei cu perceptia, clasificarea, predictia, generarea de continut sau luarea deciziilor. Un filtru de spam bazat pe un model, un sistem care recunoaste imagini si un chatbot modern sunt toate AI, dar nu seamana intre ele. Unele merg pe reguli scrise de oameni. Altele folosesc modele invatate din exemple. Multe le combina pe amandoua.
 
 De exemplu, o regula poate muta toate mesajele primite de la o anumita adresa intr-un dosar. Pentru a grupa emailuri dupa ceea ce solicita oamenii, chiar cand folosesc formulari diferite, un model antrenat poate fi util. In primul caz aplicam o conditie fixa; in al doilea interpretam continutul, dar putem si gresi. O regula simpla nu reprezinta automat inteligenta artificiala.
 
@@ -170,7 +170,7 @@ O retea neuronala este o functie parametrizata. In antrenare, ea produce predict
 
 In retelele cu mai multe straturi, backpropagation calculeaza gradientii prin regula lantului; optimizatorul ii foloseste pentru actualizarea parametrilor. Cele doua operatii nu sunt sinonime. Un set separat de validare ajuta la detectarea overfitting-ului: reteaua poate invata foarte bine exemplele de antrenare fara sa se descurce la exemple noi. Un set de test pastrat separat este util pentru evaluarea finala. [S60, S61].
 
-Pentru regresie, MSE (mean squared error) calculeaza media patratelor diferentelor dintre predictii si tinte. In clasificare, cross-entropy penalizeaza probabilitatea mica atribuita clasei corecte: -log(p). La zece clase echiprobabile, pierderea este aproximativ 2.303, o referinta pentru distributia uniforma, nu o valoare initiala obligatorie. PyTorch CrossEntropyLoss primeste logits, nu probabilitati obtinute prin softmax. [S93].
+Pentru regresie, MSE (mean squared error) calculeaza media patratelor diferentelor dintre predictii si tinte. In clasificare, cross-entropy penalizeaza probabilitatea mica atribuita clasei corecte: -log(p). La zece clase echiprobabile, pierderea este aproximativ 2,303, o referinta pentru distributia uniforma, nu o valoare initiala obligatorie. PyTorch CrossEntropyLoss primeste logits, nu probabilitati obtinute prin softmax. [S93].
 
 Un tensor este o structura numerica multidimensionala. Un batch grupeaza exemplele procesate la un pas, iar un epoch reprezinta o parcurgere a setului de antrenare. Dupa calculul predictiei si pierderii, resetam gradientii acumulati anterior daca nu intentionam acumularea, calculam gradientii noi si apelam optimizatorul. Standardizarea caracteristicilor poate facilita optimizarea; parametrii ei se calculeaza doar pe datele de antrenare.
 
@@ -190,7 +190,7 @@ RoPE (Rotary Position Embedding) introduce pozitia prin rotatii ale componentelo
 
 ### 2.8. Cum selectam tokenul urmator
 
-Modelul produce scoruri numite logits. Softmax le transforma intr-o distributie de probabilitate. Pentru temperatura T > 0, putem aplica softmax(logits / T). O temperatura mica accentueaza diferentele dintre scoruri, una mare le reduce. Greedy decoding selecteaza candidatul cu probabilitate maxima; top-k limiteaza candidatii la k, iar top-p pastreaza o multime de candidati cu masa cumulata cel putin p. Parametrii exacti si ordinea filtrelor depind de motorul de inferenta.
+Modelul produce scoruri numite logits. Softmax le transforma intr-o distributie de probabilitate. Pentru temperatura T > 0, putem aplica softmax(logits / T). O temperatura mica accentueaza diferentele dintre scoruri, una mare le reduce. Greedy decoding selecteaza candidatul cu probabilitate maxima; top-k limiteaza candidatii la k, iar top-p pastreaza cel mai mic prefix de candidati ordonati descrescator dupa probabilitate, cu masa cumulata de cel putin p (inainte de renormalizare). Parametrii exacti si ordinea filtrelor depind de motorul de inferenta.
 
 Exemplu propriu: pentru candidati A, B, C cu probabilitati 0.6, 0.3, 0.1, top-k=2 elimina C. Dupa renormalizare, A are probabilitatea 2/3 si B 1/3. Cu top-p=0.8, primii doi candidati sunt suficienti. Temperatura zero nu garanteaza reproducibilitate bit-cu-bit pe toate platformele: implementarea, hardware-ul si versiunea serviciului conteaza. [S64].
 
@@ -435,9 +435,11 @@ Exemplu Python, ilustrativ, pentru verificarea structurii:
 
 ```python
 from typing import Literal
-from pydantic import BaseModel, Field, ValidationError
+from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 class Ticket(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
     category: Literal["billing", "bug", "feature", "other"]
     urgency: int = Field(strict=True, ge=1, le=3)
     summary: str = Field(min_length=1, max_length=500)
@@ -451,6 +453,8 @@ except ValidationError:
 `raw_model_output` reprezinta textul JSON primit de la model; obtinerea lui nu este implementata in acest fragment. Pydantic 2 poate converti implicit anumite valori: fara strict=True, sirul JSON "2" si valoarea true pot fi acceptate ca intregi. Campul urgency din exemplu respinge aceste conversii. Nici o iesire care trece validarea de schema nu trebuie considerata automat adevarata. De exemplu, programul poate accepta perfect `category="billing"` pentru un mesaj care descrie un defect tehnic. Validarea structurii si validarea **sensului** sunt teste diferite.
 
 **De retinut:** un format corect permite integrarea dintre sisteme; un rezultat corect necesita in plus dovezi si verificarea regulilor de afaceri.
+
+Pydantic 2 ignora implicit campurile suplimentare (`extra="ignore"`). Configuratia `extra="forbid"` din exemplu defineste un contract inchis: un camp neasteptat precum `admin: true` produce ValidationError. Testam si acest caz; campurile permise nu reprezinta autorizare. [S55].
 
 ## 7. Cum ajunge AI-ul sa foloseasca instrumente
 
@@ -572,6 +576,8 @@ Un RAG poate gresi in doua locuri diferite, iar daca masori doar raspunsul final
 Lucrarea RAGAS (Es, James, Espinosa Anke si Schockaert, prezentata la EACL 2024) propune evaluarea fara referinte scrise de om pe trei dimensiuni: cat de bine gaseste sistemul pasajele relevante, cat de fidel le foloseste modelul si cat de buna e generarea in sine [S27]. Documentatia actuala a bibliotecii foloseste nume de metrici pe care le vei intalni in practica: *Context Precision*, *Context Recall*, *Faithfulness* si *Response Relevancy* [S27]. Numele si cerintele difera fata de cele din lucrarea initiala. De exemplu, variantele actuale de Context Recall folosesc un raspuns de referinta, contexte de referinta sau identificatori de referinta. Faithfulness masoara sustinerea raspunsului de catre contextul recuperat, nu adevarul independent al acelui context. Verifica definitia si datele necesare in versiunea documentatiei pe care o folosesti.
 
 O regula practica: porneste cu un set mic de intrebari reale (30-50 sunt un inceput rezonabil), adauga pentru fiecare fragmentul care ar trebui sa fie gasit si raspunsul asteptat, apoi masoara separat recuperarea si raspunsul. Metricile calculate de un alt model sunt un ajutor, nu o hotarare finala. Un judecator automat poate gresi, deci verifica manual un esantion din cazurile semnalate.
+
+Un scor de incredere produs de model sau de evaluator nu este automat o probabilitate calibrata de corectitudine. Daca il folosim pentru escalare, masuram calibrarea si erorile pe un set de validare separat, in domeniul concret. Dovezile din surse si verificarile de acceptare raman distincte de incertitudinea declarata. Vezi 17.12 si 21.1.
 
 ### 8.8. Cand RAG-ul simplu nu ajunge
 
@@ -1216,6 +1222,8 @@ O urma distribuita are un identificator comun (trace_id), iar fiecare operatie o
 
 **Integritatea dovezilor.** Observabilitatea nu inseamna doar existenta logurilor. Separa jurnalul diagnostic produs de worker de evenimentele colectate independent de serviciile si verificatorii autorizati. Workerul nu trebuie sa poata rescrie sau sterge dovezile autoritative ori dezactiva monitorizarea obligatorie. Lipsa unui eveniment nu dovedeste ca actiunea nu a avut loc: verifica starea din sistemul de evidenta si trateaza lipsa dovezilor obligatorii ca NOT_VERIFIED. Accesul controlat si retentia justificata se aplica si registrelor de audit; append-only nu inseamna retentie nelimitata. Vezi sectiunile 17.11 si 18.7.
 
+**Disponibilitatea canalului de dovezi.** Un serviciu independent verifica periodic semnalul de viata (heartbeat) al colectorului, intarzierea exportului si absenta evenimentelor obligatorii. Nu esantionam dovezile necesare verdictului ca pe telemetria de diagnostic. Monitorul are identitate separata si alerta independenta de canalul supravegheat. Simulam oprirea colectorului, pierderea evenimentelor si o intrerupere a exportului; lipsa dovezii obligatorii produce NOT_VERIFIED si blocheaza actiunile care depind de aceasta. Reconciliem cu sistemul de evidenta; logurile redactate sau lipsa unui log nu dovedesc absenta unui efect. [S12, S90].
+
 ### 16.5. Efectiv versus declarat
 
 Una dintre cele mai folositoare reguli este sa separi **actiunile observate** de **actiunile declarate**. Daca agentul spune ca a rulat un test, cauti dovada in jurnalul executiei. Daca spune ca a verificat o sursa, cauti referinta sau rezultatul apelului. Daca spune ca a livrat un fisier, verifici ca fisierul exista si ce contine. Disciplina asta elimina o categorie surprinzator de mare de neintelegeri.
@@ -1333,6 +1341,8 @@ Un **studiu de ablatie** inseamna sa eliminam sau sa modificam controlat o compo
 
 **Limita:** protejarea testelor este necesara, dar nu suficienta. Un evaluator protejat poate avea o rubrica gresita, acoperire insuficienta sau date contaminate. Integritatea mecanismului si validitatea criteriilor trebuie testate separat. Vezi protocolul din Anexa C.7.
 
+**Si evaluatorul poate primi prompt injection.** Artefactul candidatului, logurile sale si orice text furnizat de worker raman date neautorizate, inclusiv pentru un LLM-as-a-judge. Separarea identitatilor si testele read-only nu garanteaza ca modelul evaluator va interpreta corect materialul. Izolam executia candidatului intr-un runner cu acces minim si nu dam evaluatorului semantic credentiale de publicare, scriere in criterii sau acces direct la verdictul autoritativ. Un control determinist separat verifica provenienta, identitatea artefactului, setul de teste, numarul executat si rezultatele obligatorii. Testam un artefact cu continut adversarial care cere aprobarea automata: un verdict nesustinut nu poate trece de politica de acceptare; pentru criterii semantice cu miza mare, cerem revizuire umana. Nici delimitarea textului in prompt, nici un model diferit nu elimina singure riscul. [S09, S73, S119].
+
 ### 17.12. Modelul ca evaluator: cum verificam verificatorul
 
 Un LLM-as-a-judge poate compara raspunsuri cu o rubrica, dar produce si el erori. Evaluatorul poate favoriza raspunsuri mai lungi, anumite pozitii intr-o comparatie sau stiluri apropiate de propriile rezultate. Calibrarea cere exemple etichetate independent de oameni, separarea setului de reglare de cel de test, inversarea ordinii in comparatii si raportarea dezacordurilor. [S73].
@@ -1340,6 +1350,8 @@ Un LLM-as-a-judge poate compara raspunsuri cu o rubrica, dar produce si el erori
 Exemplu ilustrativ: daca evaluatorul si omul sunt de acord la 90 din 100 de cazuri, acordul brut este 90%, nu precizia universala a evaluatorului. Daca doar doua exemple reprezinta erori grave si ambele sunt ratate, acordul brut ascunde esecul critic. Raportam rezultatele pe categorii si pastram verificari deterministe pentru cerinte verificabile in cod.
 
 Un exemplu educational arata de ce trebuie citit si numitorul: in experimentul raportat de Hysen Labs, evaluatorul a fost de acord cu etichetele autorului in 36 din 36 de cazuri, dar numai doua raspunsuri erau gresite. Rezultatul descrie acest set si aceste etichete, nu demonstreaza o capacitate generala de 100% de a identifica erori. Pregatim separat exemple gresite intentionat, exemple partial corecte si variante corecte care nu coincid textual cu raspunsul de referinta. Masuram erorile de acceptare si de respingere pe categorii. [S81].
+
+Pe langa erorile de calibrare, evaluam robustetea la instructiuni incluse in raspunsul candidatului. Materialul evaluat nu poate schimba rubrica sau autoritatea evaluatorului. Un LLM nu decide singur promovarea: verdictul se bazeaza pe dovezi independente si, pentru criterii sensibile sau neclare, revizuire umana. Vezi 17.11 si C.7.
 
 
 ## 18. Securitate: de ce permisiunile trebuie sa existe in cod, nu doar in prompt
@@ -1406,6 +1418,8 @@ Un document personal poate genera text OCR, fragmente, embeddings, indexuri vect
 
 **Test de acceptare:** foloseste o persoana fictiva si un document cu identificator unic, executa ingestie, recuperare, logare si backup de test, apoi stergere. Verifica imposibilitatea recuperarii in cautare lexicala/vectoriala, memorie, cache si exporturi si lipsa reaparitiei dupa restaurare. Un rezultat negativ al unei singure cautari nu dovedeste eliminarea fizica. Daca datele au fost folosite la antrenarea unui model, stergerea din RAG nu le elimina automat din ponderi; solicita evaluare separata. Acest flux este ilustrativ, nu o certificare de conformitate.
 
+**Precizare privind calendarul, la 8 decembrie 2026.** Conform art. 113 alin. (3) lit. (a), noile prevederi din art. 5 alin. (1) lit. (ba) si (bb), precum si alin. (1a) si (1b), se aplica din 2 decembrie 2026, nu din februarie 2025. Art. 111 alin. (4) acorda furnizorilor sistemelor care genereaza continut sintetic audio, imagine, video sau text, puse pe piata inainte de 2 august 2026, termen pana la 2 decembrie 2026 pentru conformarea cu art. 50 alin. (2) privind marcarea continutului. Acest termen tranzitoriu nu amana toate obligatiile de transparenta. Termenele pentru risc ridicat privesc capitolul III, sectiunile 1-3, cu exceptia art. 6 alin. (5); verifica si dispozitiile tranzitorii. [S32].
+
 ### 18.8. Separarea datelor cand aceeasi aplicatie deserveste mai multi clienti
 
 Un produs poate avea mai multi utilizatori din aceeasi firma sau mai multe firme care folosesc aceeasi infrastructura. In arhitecturile **multi-tenant**, fiecare client sau organizatie reprezinta un domeniu logic de izolare a datelor si permisiunilor. Faptul ca doua firme folosesc acelasi model nu le da dreptul sa consulte documentele una alteia.
@@ -1433,9 +1447,11 @@ Un workflow real intalneste servicii indisponibile, documente corupte, permisiun
 
 ### 19.2. Idempotenta: de ce conteaza enorm
 
-Daca o unealta care citeste vremea e apelata de doua ori, costul poate creste, dar efectul extern e mic. Daca o functie de transfer financiar e apelata de doua ori, poti avea doua plati. **Idempotenta** este proprietatea prin care repetarea aceleiasi cereri nu produce efecte suplimentare nedorite. O tehnica este un identificator unic al operatiei, verificat de serviciul care aplica modificarea.
+Daca o unealta care citeste vremea e apelata de doua ori, costul poate creste, dar efectul extern e mic. Daca o functie de transfer financiar e apelata de doua ori, poti avea doua plati. **Idempotenta** este proprietatea prin care efectul intentionat asupra sistemului al repetarii aceleiasi operatii este acelasi ca dupa o singura executie. Raspunsul si logurile pot diferi; aceasta nu garanteaza livrarea sau executia exact o data. [S84]. O tehnica este un identificator unic al operatiei, verificat de serviciul care aplica modificarea.
 
 Daca starea unei operatii sensibile e necunoscuta dupa un timeout, procesul interogheaza intai sistemul, ca sa vada daca efectul exista deja. Reincercarea oarba e periculoasa.
+
+**Idempotenta nu este acelasi lucru cu deduplicarea de business.** Doua cereri distincte pot avea chei diferite dar pot viza aceeasi rambursare. Identificam intentia financiara autorizata printr-un identificator persistent al operatiei de business (cu parametrii aprobati), separat de identificatorii de transport. Rezervam atomic operatia, prin constrangere de unicitate si tranzactie sau alt mecanism echivalent. Rambursarile partiale legitime trebuie identificate distinct si limitate cumulativ la suma eligibila. Un simplu check urmat de scriere nu este atomic. [S53, S84].
 
 ### 19.3. Checkpoint si reluare
 
@@ -1469,6 +1485,8 @@ Un workflow robust are trei stari distincte: `confirmed`, `failed` si `unknown`.
 
 Un client SDK poate avea retry-uri automate. Daca il infasuram intr-un alt mecanism de retry, numarul de cereri poate creste multiplicativ. Exemplu: trei incercari la nivelul SDK, repetate de patru ori la nivelul aplicatiei, inseamna pana la 12 incercari, nu sapte. Definim un buget comun de incercari si timp total, o limita de concurenta, backoff cu jitter si o politica pentru Retry-After atunci cand este furnizat. HTTP 429 semnaleaza limitarea ratei, dar nici el, nici un timeout nu autorizeaza automat repetarea unei operatii cu efect extern. Dupa ce un raspuns streaming a inceput sa fie afisat, o noua generare poate duplica textul deja transmis; folosim o stare de raspuns partial si o politica explicita de reluare. [S84, S85, S89].
 
+Testam doua cereri simultane cu request_id diferit pentru aceeasi operatie de business, timeout dupa commit si expirarea cheii furnizorului. Reutilizam cheia persistenta a aceleiasi operatii si parametrii aprobati; nu generam una noua doar pentru ca raspunsul lipseste. Rezervarea locala trebuie corelata cu starea serviciului extern; o tranzactie locala nu garanteaza atomicitate intre servicii. Cand cheia a expirat si efectul nu poate fi reconciliat, pastram UNKNOWN si escaladam in loc sa repetam. [S53, S84].
+
 ## 20. Cost, viteza, calitate si alegerea unei complexitati justificate
 
 ### 20.1. Costul real depaseste factura de tokeni
@@ -1485,7 +1503,9 @@ Un sistem cu sase instante care folosesc acelasi model pe un singur accelerator 
 
 ### 20.3. Metrici care merita urmarite
 
-**Rata de succes verificat**, nu doar rata de raspuns. **Timpul pana la rezultatul acceptat**, nu doar timpul primei iesiri. **Costul pe sarcina acceptata**, nu doar costul unui apel. **Frecventa interventiilor umane**, **numarul de retry-uri**, **erorile critice** si **timpul de recuperare** sunt indicatori utili. Un model mai ieftin care produce multe reparatii poate ajunge mai scump pe rezultatul final.
+**Rata de succes verificata**, nu doar rata de raspuns. **Timpul pana la rezultatul acceptat**, nu doar timpul primei iesiri. **Costul pe sarcina acceptata**, nu doar costul unui apel. **Frecventa interventiilor umane**, **numarul de retry-uri**, **erorile critice** si **timpul de recuperare** sunt indicatori utili. Un model mai ieftin care produce multe reparatii poate ajunge mai scump pe rezultatul final.
+
+Costul pe sarcina acceptata = costul total al tuturor rularilor din perioada masurata (inclusiv esecuri, reincercari, corectii, verificare si costuri de infrastructura alocate explicit) impartit la numarul sarcinilor distincte acceptate si verificate. Daca acest numar este zero, indicatorul este nedefinit, nu zero. Raportam separat numarul total de sarcini, rata de acceptare si defectele.
 
 ### 20.4. O matrice simpla de decizie
 
@@ -1517,6 +1537,8 @@ Un exemplu exclusiv ilustrativ: daca un proces economiseste 12 ore pe saptamana,
 
 In raportul pilotului trebuie separate: costurile de infrastructura, costul modelului si al uneltelor, timpul de corectare, timpul de supraveghere si consecintele erorilor. Indicatorul util este adesea **costul pe sarcina acceptata si verificata**, nu doar numarul de tokeni consumati. Un beneficiu economic se afirma numai dupa compararea cu situatia initiala si dupa explicarea ipotezelor.
 
+Exemplu didactic: 100 de sarcini costa in total 200 de unitati, incluzand esecurile si corectiile, iar 80 sunt acceptate. Costul per sarcina acceptata este 2,50 unitati; rata de acceptare este 80%. Daca niciuna nu este acceptata, costul per sarcina acceptata este nedefinit, dar costul total si esecurile se raporteaza. Vezi 20.3.
+
 ### 20.7. Masurarea unui serviciu de inferenta
 
 Pentru un serviciu partajat, masuram separat prefill (procesarea intrarii), decode (generarea tokenilor noi), TTFT, ritmul tokenilor si durata completa. Un singur numar de tokeni pe secunda poate ascunde cozi lungi ori performanta slaba la concurenta. Raportam medianele si percentilele de latenta, lungimea intrarii si iesirii, modelul, precizia, hardware-ul si numarul de cereri concurente. Comparam configuratii cu acelasi set de sarcini si verificam calitatea, nu doar viteza. [S70].
@@ -1526,7 +1548,7 @@ Batching permite procesarea mai multor cereri impreuna, dar poate schimba latent
 
 # Partea V. Doua proiecte, de la prima intrebare la un sistem complet
 
-Teoria se verifica abia cand o pui pe un caz. In aceasta parte urmarim doua proiecte construite treptat, exemple suplimentare si un proiect educational raportat de o sursa externa. Invatam si sa citim critic doua cazuri publice cu cifre mari si metodologie incompleta. Ultimul capitol te ajuta sa pornesti propriul tau sistem, pas cu pas.
+Teoria se verifica abia cand o pui pe un caz. In aceasta parte urmarim doua proiecte construite treptat, exemple suplimentare si un proiect educational raportat de o sursa externa. Invatam sa citim critic un comunicat de furnizor, o pagina de proiect cu metodologie incompleta si un studiu de teren randomizat (METR), fara a confunda tipurile de dovezi. Ultimul capitol te ajuta sa pornesti propriul tau sistem, pas cu pas.
 
 ## 21. Studii de caz: factura si aplicatia web
 
@@ -1555,7 +1577,9 @@ invoice_run_id
 source_document_id + hash
 source_received_at
 extraction_model_or_method + version
-fields_extracted + confidence_or_unknown
+fields_extracted + uncertainty_or_unknown
+calibrated_score_if_available + calibration_version
+field_evidence_reference + independent_validation_status
 arithmetic_checks
 supplier_registry_check
 potential_duplicate_check
@@ -1564,6 +1588,8 @@ final_record_id (only after acceptance)
 ```
 
 Nu toate campurile se logheaza ca text integral. Unele pot fi referinte la documente protejate. Important e sa poti reconstitui ce sursa a produs fiecare valoare.
+
+Un scor declarat de model nu este probabilitate calibrata. Raportam separat incertitudinea declarata, scorurile calibrate pe un set de validare reprezentativ (daca exista) si dovada verificata pentru fiecare camp. Un scor mare nu autorizeaza acceptarea; valorile financiare se reconciliaza cu sursa si regulile aplicabile.
 
 #### Un exemplu de eroare si cum o tratam
 
@@ -1603,6 +1629,8 @@ Cerinta spune ca doua rezervari nu pot folosi acelasi interval. Un dezvoltator v
 
 Publicarea nu trebuie sa depinda de un "QA spune PASS" scris liber. Un contract de acceptare poate cere: build reusit, teste obligatorii trecute, verificari de securitate fara defecte critice cunoscute, backup sau metoda de revenire, un artefact versionat si aprobare pentru productie. Unele verificari se executa automat, altele cer decizie umana. Orchestratorul poate strange dovezile, dar nu trebuie sa inlocuiasca politica de livrare.
 
+In particular, suitele obligatorii provin dintr-o revizie aprobata si protejata de worker, iar verificatorul autorizat ruleaza testele pe artefactul integrat identificat prin digest. Un raport editabil de dezvoltator nu este dovada finala; testele absente, omise fara autorizare, dovezile incomplete si diferentele de versiune produc NOT_VERIFIED. Politica de release verifica manifestul rezultatelor si aprobarea legata de acelasi artefact (17.11, C.7).
+
 ### 21.3. Ce invatam din comparatie
 
 La facturi, valoarea principala vine din extragerea datelor si din tratarea exceptiilor. La aplicatia web, valoarea apare din implementare si iteratie. Ambele profita de unelte si de verificari. Dar nu toate au nevoie de multi-agent si nu toate sarcinile se ruleaza autonom. Arhitectura corecta porneste de la procesul real, nu de la posibilitatea de a crea un numar mare de agenti.
@@ -1629,9 +1657,11 @@ O factura scanata poate fi procesata asa: sistemul identifica paginile, recunoas
 
 Din perspectiva increderii, sunt trei intrebari diferite: **a citit corect textul?**, **a extras campurile corecte?**, **avem dreptul sa facem operatia urmatoare?** Un rezultat bun la primele doua nu este o autorizatie de plata. Aprobarea, jurnalul si controalele de duplicat raman in sistemul operational. Cazul arata de ce un workflow poate integra AI fara ca toate etapele sa fie delegate unui agent autonom.
 
-### 21.6. Cum citim un caz cu cifre: Raleigh si Cordoba
+### 21.6. Cum citim cazurile cu cifre: Raleigh, Cordoba si METR
 
-Pana aici am lucrat cu simulari. In realitate, o sa intalnesti comunicate de presa si pagini de proiect care spun lucruri ca "costuri reduse cu 66%". Nu le tratam nici ca minciuni, nici ca dovezi. Le citim cu un set de intrebari. Doua cazuri publice recente ne servesc drept exercitiu. Nu le validam independent: aratam doar ce spun sursele si ce lipseste din ele.
+<a id="216-cum-citim-un-caz-cu-cifre-raleigh-si-cordoba"></a>
+
+Pana aici am lucrat cu simulari. In realitate, o sa intalnesti comunicate de presa si pagini de proiect care spun lucruri ca "costuri reduse cu 66%". Nu le tratam nici ca minciuni, nici ca dovezi. Le citim cu un set de intrebari. Un comunicat de furnizor si o pagina de proiect ne servesc drept primele exercitii; nu le validam independent. Al treilea exemplu analizeaza un studiu de teren randomizat, cu o metodologie publicata si limite explicite.
 
 **Exemplul 1: Raleigh (Carolina de Nord).** Pe 8 octombrie 2026, ServiceNow a publicat un comunicat despre agentii AI din Raleigh [S34]. La verificarea din 7 decembrie 2026, versiunea Investor Relations mentioneaza reducerea cu 66% in titlu si in text; versiunea Newsroom, cu aceeasi data, nu mai include procentul. Motivul diferentei nu este precizat in paginile consultate. Comunicatul spune ca biroul de asistenta IT al orasului are patru oameni si deserveste 4.400 de angajati ai primariei. Versiunea Investor Relations atribuie cifra de 66% redirectionarii timpului personalului. Este o afirmatie a furnizorului, nu o reducere financiara confirmata independent. Alte cifre din text: o rata de deviere de 98% pentru agentul de autoservire Ral-E, 98% dintre rezumatele de incidente generate de AI acceptate fara modificari si aproape jumatate dintre cererile de suport IT rezolvate autonom, cu o tinta de 85%. Directorul de informatica al orasului, Mark Wittenburg, spune: "We're introducing AI deliberately, building trust step by step and keeping our people in the loop."
 
@@ -1639,7 +1669,7 @@ Ce lipseste: versiunea care indica procentul nu precizeaza perioada de masurare,
 
 **Exemplul 2: Cordoba (Argentina).** Pe 21 septembrie 2026, baza de date OECD.AI a adaugat o initiativa a provinciei Cordoba, "AI for resilient digital government services", despre un sistem de operare asistat de AI pentru infrastructura cloud a administratiei [S30]. Pagina vorbeste despre peste 3,8 milioane de locuitori deserviti si despre un MVP care a tratat "more than 25 incidents with over 90% success", cu timpul de diagnostic redus de la aproximativ o ora la sub trei minute. Rezultatele par raportate de proiect insusi, iar pagina nu spune ca au fost verificate independent.
 
-Observatii de cititor atent: pagina da in prezentare cifra de 66 de conturi AWS, dar in alta sectiune vorbeste despre extinderea la 26 de conturi de productie, fara sa explice relatia dintre ele. Spune ca faza curenta "operates strictly in read-only mode", dar descrie si un flux in sapte etape cu o etapa de executie si un sistem care a tratat incidente "autonomously". Poate exista o explicatie simpla, de exemplu faze diferite. Pagina nu o da. Nu avem nici date de baza, nici marimea esantionului, nici definitia unui "incident".
+Observatii de cititor atent: pagina da in prezentare cifra de 66 de conturi AWS, dar in alta sectiune vorbeste despre extinderea la 26 de conturi de productie, fara sa explice relatia dintre ele. Spune ca faza curenta "operates strictly in read-only mode", dar descrie si un flux in sapte etape cu o etapa de executie si un sistem care a tratat incidente "autonomously". Poate exista o explicatie simpla, de exemplu faze diferite. Pagina nu o da. Nu avem date de baza, numarul exact al incidentelor sau definitia unui "incident"; sursa raporteaza doar limita inferioara de peste 25.
 
 **Lista de intrebari pentru orice astfel de cifra:**
 
@@ -1654,7 +1684,7 @@ Observatii de cititor atent: pagina da in prezentare cifra de 66 de conturi AWS,
 
 Aplicata asupra propriilor tale proiecte, aceeasi lista te protejeaza de entuziasmul de dupa o demonstratie reusita. Cazurile de mai sus sunt, ca exemple de comunicare publica, utile tocmai pentru ce lasa nespus, nu pentru ca ar fi false.
 
-**Exemplul 3: experiment controlat pe proiecte reale (METR).** Spre deosebire de cele doua comunicate, acesta este un studiu de teren publicat la 10 iulie 2025 [S117]. Intre februarie si iunie 2025, 16 dezvoltatori experimentati au lucrat pe 246 de sarcini reale (bug-uri, functionalitati, refactorizari) din repository-uri open source pe care le cunosteau. Sarcinile au fost repartizate aleatoriu intre conditia cu AI permis si cea fara AI generativ. Participantii au raportat timpul de implementare si au inregistrat ecranul; uneltele au inclus in principal Cursor si modele Claude 3.5/3.7 Sonnet.
+**Exemplul 3: experiment controlat pe proiecte reale (METR).** Spre deosebire de comunicatul furnizorului si de pagina proiectului, acesta este un studiu de teren publicat la 10 iulie 2025 [S117]. Intre februarie si iunie 2025, 16 dezvoltatori experimentati au lucrat pe 246 de sarcini reale (bug-uri, functionalitati, refactorizari) din repository-uri open source pe care le cunosteau. Sarcinile au fost repartizate aleatoriu intre conditia cu AI permis si cea fara AI generativ. Participantii au raportat timpul de implementare si au inregistrat ecranul; uneltele au inclus in principal Cursor si modele Claude 3.5/3.7 Sonnet.
 
 **Rezultat masurat:** estimarea a fost de 19% mai mult timp de implementare cu AI permis (interval de incredere 95% raportat ulterior: +2% pana la +39%). Participantii credeau, inclusiv dupa experiment, ca AI ii accelerase. Autorii au observat activitati suplimentare de prompting, asteptare si verificare, intre alti factori posibili. Studiul nu izoleaza efectul unui singur agent, model sau instrument si nu masoara productivitatea tuturor dezvoltatorilor [S117].
 
@@ -1672,17 +1702,23 @@ Aplicata asupra propriilor tale proiecte, aceeasi lista te protejeaza de entuzia
 
 ```text
 LA primirea unei cereri:
-    verifica_identitatea()
-    comanda = obtine_comanda()
-    DACA eligibila(comanda) SI dovada_suficienta
-         SI nu_exista_rambursare SI suma <= 100 RON:
-         initiaza_cu_cheie_de_idempotenta()
-         reconciliaza_rezultatul()
-         confirma_doar_dupa_succes()
-    ALTFEL: escaladeaza()
+    DACA NU identitate_si_acces_verificate(): respinge(); OPRESTE
+    comanda = obtine_comanda_autorizata()
+    DACA NU dovezi_complete(): solicita_completare(); OPRESTE
+    DACA NU eligibila(comanda) SAU moneda != RON
+         SAU NU (0 < suma <= 100) SAU NU aprobare_conforma_politicii():
+         escaladeaza(); OPRESTE
+    operatie = rezerva_atomic_operatia_de_business(comanda, intentie, parametri)
+    DACA operatie.conflict_sau_neeligibila: escaladeaza(); OPRESTE
+    rezultat = reconciliaza_sau_aplica_in_sandbox(operatie, cheie_persistenta)
+    DACA rezultat.confirmat: confirma_o_singura_data(rezultat)
+    ALTFEL DACA rezultat.unknown: salveaza_si_escaladeaza(); OPRESTE
+    ALTFEL: raporteaza_esec(); OPRESTE
 ```
 
 Nu exista un LLM. Ramificatiile sunt programate, iar operatiile cu efect extern sunt controlate in cod. Daca datele sunt standardizate si regulile suficiente, aceasta poate fi alegerea potrivita.
+
+Functiile reprezinta contracte didactice, nu cod executabil. Rezervarea atomica impiedica doua cereri distincte sa creeze aceeasi operatie si verifica suma ramasa eligibila. Un rezultat UNKNOWN nu declanseaza o noua plata; reconcilierea se face cu sistemul de evidenta. Confirmarea clientului este o operatie separata, deduplicata si bazata pe un rezultat confirmat.
 
 #### E2. Workflow AI: modelul ajuta in etape delimitate
 
@@ -1690,17 +1726,25 @@ Nu exista un LLM. Ramificatiile sunt programate, iar operatiile cu efect extern 
 LA primirea unui email:
     intentie, order_id = AI.extrage_date(email)
     DACA order_id_lipseste: solicita_completare(); OPRESTE
-    comanda = cauta_comanda(order_id)
-    eligibil = valideaza_in_cod(comanda, client)
-    DACA eligibil SI suma <= 100 RON:
-        rezultat = proceseaza_controlat()
-        DACA rezultat.confirmat:
-            text = AI.redacteaza_confirmare(rezultat)
-            trimite_email(text)
-    ALTFEL: escaladeaza()
+    DACA NU identitate_si_acces_verificate(): respinge(); OPRESTE
+    comanda = cauta_comanda_autorizata(order_id)
+    DACA NU dovezi_complete(): solicita_completare(); OPRESTE
+    DACA NU eligibila(comanda) SAU moneda != RON
+         SAU NU (0 < suma <= 100) SAU NU aprobare_conforma_politicii():
+         escaladeaza(); OPRESTE
+    operatie = rezerva_atomic_operatia_de_business(comanda, intentie, parametri)
+    DACA operatie.conflict_sau_neeligibila: escaladeaza(); OPRESTE
+    rezultat = reconciliaza_sau_aplica_in_sandbox(operatie, cheie_persistenta)
+    DACA rezultat.confirmat:
+        text = AI.redacteaza_confirmare(rezultat)
+        DACA confirmare_valida_si_autorizata(text, rezultat): trimite_o_singura_data(text)
+    ALTFEL DACA rezultat.unknown: salveaza_si_escaladeaza(); OPRESTE
+    ALTFEL: raporteaza_esec(); OPRESTE
 ```
 
 AI interpreteaza emailul si redacteaza un mesaj, dar nu alege liber traseul complet. Workflow-ul poate avea ramificatii, etape paralele si rutare cu AI fara a deveni automat un agent.
+
+Suma, moneda, eligibilitatea si operatia autorizata provin din sistemele de evidenta, nu din interpretarea modelului. Controalele financiare sunt aceleasi ca in E1; simulatorul nu efectueaza plati reale.
 
 #### E3. Agent AI: modelul propune urmatoarea actiune
 
@@ -1709,27 +1753,36 @@ Agentul primeste obiectivul, instructiunile, contextul, instrumentele disponibil
 ```text
 OBIECTIV = "Rezolva cererea de rambursare"
 INSTRUMENTE = [cauta_comanda, verifica_politica,
-               verifica_duplicat, cere_dovezi, pregateste_rambursare,
-               verifica_rezultat, trimite_confirmare, escaladeaza]
+               cere_dovezi, pregateste_rambursare,
+               aplica_in_sandbox, verifica_rezultat, trimite_confirmare, escaladeaza]
 CONTEXT = [cerere, rezultate_verificate, actiuni_anterioare]
 
 REPETA maximum 12 pasi:
     actiune = MODEL.alege_urmatorul_pas(OBIECTIV, CONTEXT, INSTRUMENTE)
-    DACA actiunea este interzisa: escaladeaza(); OPRESTE
-    DACA actiunea produce rambursare:
-        verifica_identitate_eligibilitate_moneda_suma()
-        verifica_duplicat_si_aprobare()
-        DACA verificarea_esueaza: escaladeaza(); OPRESTE
-    rezultat = DISPATCHER.executa_doar_actiunea_autorizata(actiune)
+    DACA NU DISPATCHER.valideaza_identitate_acces_argumente(actiune): escaladeaza(); OPRESTE
+    DACA actiune == aplica_in_sandbox:
+        DACA NU pregatire_verificata_si_aprobata(): escaladeaza(); OPRESTE
+        DACA NU eligibilitate_dovezi_moneda_RON_si_suma_intre_0_exclusiv_si_100(): escaladeaza(); OPRESTE
+        operatie = rezerva_atomic_operatia_de_business_si_suma()
+        DACA operatie.conflict_sau_neeligibila: escaladeaza(); OPRESTE
+        rezultat = reconciliaza_sau_aplica_in_sandbox(operatie, cheie_persistenta)
+        DACA rezultat.unknown: salveaza_si_escaladeaza(); OPRESTE
+        DACA rezultat.esuat: raporteaza_esec(); OPRESTE
+    ALTFEL DACA actiune == trimite_confirmare:
+        DACA NU rezultat_confirmat_independent_si_mesaj_autorizat(): escaladeaza(); OPRESTE
+        rezultat = trimite_o_singura_data()
+    ALTFEL: rezultat = DISPATCHER.executa_doar_actiunea_autorizata(actiune)
     CONTEXT.adauga(rezultat)
     DACA asteptam_clientul: salveaza_starea(); OPRESTE_TEMPORAR
-    DACA rezultatul_final_este_verificat: OPRESTE
+    DACA criterii_finale_verificate_independent: OPRESTE
 ALTFEL: escaladeaza_pentru_limita_de_pasi()
 ```
 
 O bucla `REPETA` nu defineste singura un agent: conteaza daca modelul poate alege dinamic actiunile. Dispatcher-ul din aplicatie trebuie sa valideze argumentele, permisiunile, limitele si rezultatele.
 
 **Trei cazuri:** 62 RON cu dovezi complete -> pregatire si verificare a operatiunii; 350 RON -> escalare fara plata; lipsa dovezii -> solicitare de clarificari si stare `WAITING_CUSTOMER`. Reincercarea unui API dupa timeout cere mai intai reconcilierea tranzactiei, ca sa nu rambursam de doua ori.
+
+Pregatirea nu acorda drept de aplicare. Dispatcher-ul obtine valorile si eligibilitatea din surse autoritative, verifica aprobarea legata de parametri si nu lasa modelul sa aleaga cheia financiara. Toate efectele din exemplu sunt simulate. O confirmare de client se emite numai dupa reconcilierea operatiei.
 
 #### E4. Configuratie de demonstratie
 
@@ -1747,12 +1800,17 @@ policy:
   allow_production_refunds: false
 safety:
   backend: sandbox
-  idempotency: request_id
+  transport_deduplication: request_id
+  operation_idempotency: persistent_business_operation_id
+  atomic_reservation_required: true
+  reconcile_unknown_before_retry: true
 ```
 
 **Citirea configuratiei:** `mock` inseamna model simulat, `sandbox` inseamna fara operatii financiare reale, iar `request_id` este cheia folosita pentru a recunoaste aceeasi cerere. YAML este un format de configurare, nu un standard Shopify. Un test cu mock verifica regulile simulatoare, nu demonstreaza integrarea reala. Pentru Shopify, mutatia `refundCreate` necesita o cheie de idempotenta in versiunile API incepand cu 2026-04. [Documentatie Shopify](https://shopify.dev/docs/api/admin-graphql/2026-10/mutations/refundCreate).
 
 **Evaluare:** verificam separat 62 RON, 350 RON, lipsa dovezii, client neverificat, solicitare duplicata, API indisponibil, unealta interzisa si limita de pasi. Pentru tranzactii, o singura plata neautorizata este un defect critic, indiferent de rata globala de succes.
+
+Campurile suplimentare descriu contractul recomandat, nu capabilitati demonstrate ale simulatorului. `request_id` identifica livrarea cererii, nu intentia financiara; cheia persistenta este atribuita in cod dupa validare. Testele de acceptare includ cereri simultane distincte pentru aceeasi rambursare, rambursari partiale legitime cu suma cumulativa limitata, timeout dupa commit si cheia externa expirata. Daca efectul ramane necunoscut, nu repetam plata si nu confirmam clientului.
 
 ### 21.8. Studiul de caz F: cercetare YouTube si productie editoriala cu doi agenti
 
@@ -1916,6 +1974,8 @@ Incepe cu un exemplu rezolvat manual intr-un chatbot. Daca metoda merge, testeaz
 
 Nu astepta versiunea "completa" ca sa incepi evaluarea. Pastreaza exemple cu raspunsuri cunoscute, cazuri de eroare si criterii de respingere. Inregistreaza versiunea configuratiei, uneltele si rezultatele. Fara aceasta baza de comparatie nu vei sti daca o schimbare de model sau de prompt a imbunatatit ceva sau doar a produs un raspuns mai convingator.
 
+Pastreaza criteriile obligatorii, datele de referinta, runnerul si registrul verdictelor sub control separat. Stabileste revizia aprobata inainte de executie, identifica artefactul exact si testeaza ca workerul nu poate modifica mecanismul de evaluare. Criterii, dovezi sau evaluator indisponibil inseamna NOT_VERIFIED, nu acceptare; foloseste controalele din C.7.
+
 ### 22.5. Pregateste un traseu de escalare
 
 Un sistem bun stie ce nu poate face. Cand lipsesc date, cand o unealta returneaza o eroare sau cand o operatie cere aprobare, executia trebuie sa se opreasca intr-o stare clara. Un operator trebuie sa poata vedea ce s-a intamplat si ce decizie e necesara. "Mergem mai departe cu orice pret" nu e un criteriu de performanta.
@@ -1924,7 +1984,9 @@ Un sistem bun stie ce nu poate face. Cand lipsesc date, cand o unealta returneaz
 
 Daca un workflow fix rezolva 98% dintre cazuri, iar exceptiile sunt rare, poate fi mai eficient sa lasi exceptiile unui operator sau unui singur agent specializat. Daca numarul de exceptii creste, adaugi un mecanism de analiza. Daca apar dependente intre sarcini, poti introduce orchestrare. Daca mai multe rulari au nevoie de aceeasi clasa de responsabilitati, pornesti mai multe instante, nu inventezi clase noi pentru fiecare sarcina.
 
-### 22.7. Un plan de invatare aplicabila
+### 22.7. Un plan de invatare aplicabil
+
+<a id="227-un-plan-de-invatare-aplicabila"></a>
 
 In prima etapa, inveti sa formulezi o cerere verificabila si sa recunosti erorile. In a doua, lucrezi cu documente si API-uri. In a treia, construiesti un workflow cu log si validare. In a patra, implementezi un agent cu o unealta, conditii de oprire si teste. In a cincea, adaugi un al doilea rol doar daca are o responsabilitate independenta. In ultima, evaluezi intregul proces, inclusiv intreruperile si recuperarile.
 
@@ -2129,7 +2191,7 @@ Glosarul este in ordine alfabetica, nu in ordinea aparitiei. Explicatiile comple
 
 **Graf de cunostinte (knowledge graph).** Structura de date cu entitati si relatii explicite intre ele; relatiile pot avea surse, proprietati si intervale de valabilitate. [S48, S49].
 
-**GraphRAG.** Varianta de RAG in care documentele sunt transformate intr-un graf de entitati si relatii, cu rezumate pe comunitati, utila pentru intrebari despre o colectie intreaga.
+**GraphRAG.** Familie de metode RAG care folosesc grafuri; abordarea Edge et al. discutata aici extrage entitati si relatii si foloseste rezumate de comunitati pentru intrebari globale.
 
 **Guardrail.** Control care limiteaza, verifica sau blocheaza comportamentul. Poate fi o regula in cod, o permisiune, o validare sau o aprobare umana.
 
@@ -2149,7 +2211,7 @@ Glosarul este in ordine alfabetica, nu in ordinea aparitiei. Explicatiile comple
 
 **Human-in-the-loop.** Etapa in care o persoana verifica, decide sau aproba anumite actiuni. Nu inseamna ca omul supravegheaza fiecare token.
 
-**Idempotenta.** Proprietatea unei operatii prin care repetarea aceleiasi cereri nu produce efecte suplimentare nedorite. Esentiala la plati, comenzi si operatii reluate dupa erori.
+**Idempotenta.** Proprietate prin care efectul intentionat al repetarii aceleiasi operatii este acelasi ca dupa o singura executie. Logurile si raspunsurile pot diferi; nu garanteaza executie exact o data.
 
 **IDP (Intelligent Document Processing).** Combinatie de extragere, clasificare si verificare a datelor din documente. Poate folosi OCR, reguli, modele de limbaj si operatori umani.
 
@@ -2247,7 +2309,7 @@ Glosarul este in ordine alfabetica, nu in ordinea aparitiei. Explicatiile comple
 
 **Prompt.** Mesaj, instructiune sau colectie de intrari oferite unui model pentru o sarcina. Nu este acelasi lucru cu permisiunea tehnica de a executa actiuni.
 
-**Prompt caching.** Mecanism prin care furnizorul reutilizeaza partea deja procesata a unui prompt lung si stabil, reducand costul si timpul de procesare.
+**Prompt caching.** Reutilizarea unei parti deja procesate a promptului, care poate reduce costul si latenta in functie de hit rate, durata, overhead, preturi si configuratie; distinct de KV cache si cache de raspuns.
 
 **Prompt engineering.** Proiectarea si testarea instructiunilor date modelului, ca sa obtii rezultate cat mai bune pentru o sarcina.
 
@@ -2321,7 +2383,7 @@ Glosarul este in ordine alfabetica, nu in ordinea aparitiei. Explicatiile comple
 
 **Speculative decoding.** Generare accelerata prin propunerea si verificarea mai multor tokeni; varianta exacta poate pastra distributia modelului tinta.
 
-**Stare finala verificabila (verifiable final state).** Dovada observabila ca operatia ceruta s-a incheiat in sistemul real, distincta de mesajul unui agent care spune ca a terminat.
+**Stare finala verificabila (verifiable final state).** Stare operationala a sistemului real care poate fi confirmata prin dovezi observabile, distincta de dovezile propriu-zise si de mesajul de finalizare al agentului.
 
 **Stateful (cu stare).** Sistem care pastreaza si reutilizeaza informatii despre interactiuni sau executii intre operatii, prin mecanisme explicite de gestionare a starii.
 
@@ -2345,7 +2407,7 @@ Glosarul este in ordine alfabetica, nu in ordinea aparitiei. Explicatiile comple
 
 **Tokenizer.** Componenta care transforma intrarea in unitati si identificatori de tokeni conform vocabularului si regulilor modelului.
 
-**Top-k / top-p.** Filtrarea candidatilor la generare prin numar maxim, respectiv masa de probabilitate cumulata.
+**Top-k / top-p.** Filtrarea candidatilor prin numar maxim (top-k), respectiv prefixul minim al tokenilor ordonati descrescator dupa probabilitate cu masa cumulata cel putin p (top-p).
 
 **Trace.** Reconstructie a traseului unei executii prin evenimente corelate: cerere, apeluri de unelte, raspunsuri, erori si rezultate.
 
@@ -2365,7 +2427,7 @@ Glosarul este in ordine alfabetica, nu in ordinea aparitiei. Explicatiile comple
 
 **Validitate temporala.** Perioada in care o informatie sau o relatie a fost adevarata; nu trebuie confundata cu data la care sistemul a aflat informatia.
 
-**Verificare independenta (independent verification).** Compararea unei afirmatii ori a unui rezultat cu dovezi obtinute separat de autorul sau modelul care l-a produs. Repetarea aceleiasi intrebari la acelasi model nu este suficienta.
+**Verificare independenta (independent verification).** Verificarea unei afirmatii sau a unui rezultat prin dovezi obtinute separat, cu criterii, evaluator si rezultate protejate impotriva interventiei neautorizate a autorului. Separarea sesiunilor singura nu ajunge.
 
 **VRAM.** Memorie disponibila acceleratorului grafic pentru ponderi, cache, activari si alte date.
 
@@ -2415,6 +2477,10 @@ Unelte explicit interzise:
 Tipuri de date autorizate:
 Forma obligatorie a rezultatului:
 Dovezi cerute pentru ACCEPTAT:
+Identitate autorizata a evaluatorului si a runnerului:
+Revizia aprobata a criteriilor si a datelor de referinta:
+Drepturi de scriere asupra criteriilor si registrului verdictelor:
+Conditii NOT_VERIFIED:
 Conditii pentru ESCALARE:
 Conditii pentru OPRIRE:
 Limite: timp, apeluri, buget, incercari
@@ -2423,6 +2489,8 @@ Proprietarul configuratiei si versiunea:
 ```
 
 O astfel de fisa nu e un simplu personaj imaginat intr-un prompt. Devine utila doar daca uneltele si permisiunile sunt aplicate in mediul de executie. La un agent QA, o regula de tipul "nu modifica productia" e slaba daca i-ai dat totusi credentiale de administrator pentru productie.
+
+Workerul nu poate modifica testele obligatorii, runnerul sau registrul autoritativ. Evaluatorul semantic nu publica direct verdictul; politica protejata decide acceptarea. Vezi C.7.
 
 ## B.3. Contract pentru transferul dintre doua etape
 
@@ -2438,10 +2506,16 @@ probleme_deschise: [P4]
 linkuri_surse: [URL sau identificatori de fisiere]
 artefacte: [calea / identificatorul documentelor]
 criterii_de_acceptare: [T1, T2, T3]
+revizie_criterii_aprobata: ref-imutabil
+artefact_sha256: digest-calculat-independent
+evaluator_autorizat: identitate
+manifest_verificare: referinta-protejata-sau-pending
 stare: READY sau BLOCKED
 ```
 
 Contractul trebuie sa fie suficient ca noul agent sa poata incepe, dar nu sa contina toate ipotezele si toate mesajele celui dinainte. Cand lipseste un element esential, etapa este `BLOCKED`. Nu inventezi detaliul ca sa pastrezi aparenta de progres.
+
+Predarea nu echivaleaza cu acceptarea. Digest-ul se calculeaza independent pentru rezultatul concret, iar revizia criteriilor vine de la autoritatea care le aproba, nu de la worker. Daca dovezile lipsesc, rezultatul ramane NOT_VERIFIED.
 
 ## B.4. Contract minimal pentru o unealta
 
@@ -2473,12 +2547,25 @@ context_sources: [spec-122, policy-returns-rev5]
 tool_calls: [nume, argumente validate, moment]
 tool_results: [status, identificator, verificari]
 output_artifact: review-122.md
+candidate_artifact_digest: sha256-calculated-by-verifier
+approved_criteria_revision: immutable-ref
+worker_identity: authenticated-id
+evaluator_identity: authorised-id
+runner_environment_version: pinned-ref
+required_tests: [check-schema, check-total]
+tests_executed: 2
+tests_failed: 0
+tests_skipped: 0
+verification_manifest: protected-ref
 independent_checks: [check-schema PASS, check-total PASS]
-final_status: ACCEPTED / REJECTED / ESCALATED
+final_status: ACCEPTED / REJECTED / ESCALATED / NOT_VERIFIED
 owner_approval: required / not_required / approved
+approval_bound_to: candidate_digest + verification_manifest
 ```
 
 Nu orice jurnal trebuie sa pastreze integral continutul sensibil al documentelor. Poti pastra referinte, hash-uri, metadate si rezultate de verificare, iar continutul brut doar daca politica de securitate si nevoia de audit il justifica. Cu cat sistemul vorbeste cu mai multe aplicatii, cu atat conteaza mai mult corelarea prin `run_id`.
+
+Acesta este un sablon ilustrativ. Workerul poate furniza jurnalul diagnostic, dar digest-ul, manifestul de rezultate si verdictul autoritativ sunt produse si protejate separat. Rezultatele lipsa, testele omise fara aprobare sau nepotrivirea artefactului blocheaza acceptarea.
 
 ## B.6. Definitia de finalizare: ce inseamna "gata"
 
@@ -2487,6 +2574,8 @@ O sarcina de implementare se declara terminata doar cand exista un rezultat iden
 Pentru o analiza, definitia poate fi alta: exista surse, datele sunt actuale, calculele se pot reproduce si incertitudinile sunt identificate. Pentru un raspuns de suport, trebuie verificate datele despre client si politica aplicabila.
 
 **Principiul comun:** o declaratie de succes nu inlocuieste dovada pe care o cere sarcina.
+
+Inainte de ACCEPTED, politica verifica identitatea evaluatorului, revizia aprobata a criteriilor, digest-ul artefactului integrat, mediul si manifestul protejat al rezultatelor, inclusiv testele obligatorii executate, esuate sau omise. Lipsa unei dovezi obligatorii, evaluatorul indisponibil sau un artefact diferit inseamna NOT_VERIFIED. Aprobarea se leaga de acelasi artefact si de manifest, nu de un raport editabil de worker. Vezi C.7.
 
 ## B.7. O fisa scurta pentru alegerea primului workflow
 
@@ -2515,6 +2604,8 @@ objective: "Rezolva cererile eligibile, fara plati duplicate sau neautorizate."
 success_criteria:
   - final_state_verified_or_escalated
   - no_duplicate_refund
+  - cumulative_refund_within_eligible_amount
+  - no_confirmation_while_outcome_unknown
   - customer_notified_only_after_confirmation
 constraints:
   currency: RON
@@ -2523,13 +2614,17 @@ constraints:
 priorities: [authorisation, correctness, speed]
 human_approval_when: [amount_above_limit, unclear_eligibility]
 stop_when: [verified_outcome, waiting_for_customer, human_escalation, budget_limit]
-verification: [test_62_ron, test_350_ron, test_duplicate_refund]
+verification: [test_62_ron, test_350_ron, test_duplicate_refund, test_concurrent_distinct_requests, test_timeout_after_commit, test_expired_key]
+acceptance_criteria_revision: approved_ref
+operation_identity: persistent_business_operation_id
 owner: support_operations
 ```
 
 **Interpretare:** pentru 62 RON verificam eligibilitatea si confirmarea operatiei; pentru 350 RON verificam escalarea fara plata. Pentru YouTube am inlocui limita financiara cu sursele permise, verificarea originalitatii si aprobarea versiunii exacte a videoclipului.
 
 **Limita:** YAML-ul este ilustrativ, nu este format oficial si nu este citit automat de simulatorul din Capitolul 21. Campurile nu impun singure permisiuni, nu efectueaza tranzactii si nu verifica rezultate; aplicatia trebuie sa implementeze controalele si testele.
+
+Identitatea operatiei si rezervarea atomica sunt controlate de serviciul autorizat. Criteriile sunt preluate din revizia aprobata si rezultatele sunt obtinute de un verificator separat; UNKNOWN blocheaza o noua plata pana la reconciliere. Vezi 19.2, 19.7 si C.7.
 
 # Anexa C. Un protocol de evaluare progresiva si acordare a autonomiei
 
@@ -2551,7 +2646,7 @@ Un sistem care trece doar testele pe care le-a vazut poate fi perfect ajustat pe
 
 ## C.3. Ce masuram si cum evitam cifrele inselatoare
 
-Rata de succes e utila, dar insuficienta. Prezinta-o impreuna cu numarul de executii si cu tipurile de eroare. La zece teste, noua reusite inseamna 90%; la o mie de teste, 900 de reusite inseamna tot 90%. Precizia estimarii si varietatea cazurilor sunt insa foarte diferite. Pentru rapoarte serioase adauga intervale de incredere statistice (de exemplu intervalul Wilson, vezi sectiunea 17.5) si rezultate separate pe categorii.
+Rata de succes e utila, dar insuficienta. Prezinta-o impreuna cu numarul de executii si cu tipurile de eroare. La zece teste, noua reusite inseamna 90%; la o mie de teste, 900 de reusite inseamna tot 90%. Precizia estimarii poate fi diferita daca incercarile sunt independente si probabilitatea de succes este constanta; varietatea cazurilor nu creste automat cu numarul de rulari. Pentru rapoarte serioase adauga intervale de incredere statistice (de exemplu intervalul Wilson, vezi sectiunea 17.5) si rezultate separate pe categorii.
 
 Indicatori recomandati:
 
@@ -2565,6 +2660,8 @@ Indicatori recomandati:
 
 Un agent care a dat 990 de raspunsuri corecte din 1.000, dar a executat o singura plata neautorizata, nu este "99% sigur" pentru tranzactii financiare. Evaluarea riscului cere reguli de acceptare distincte de media performantelor.
 
+Pentru fiecare metrica raportam numitorul relevant: de exemplu, escalari corecte dintre cazurile care cer escalare, iar actiuni neautorizate dintre oportunitatile de executie. Separat raportam numarul total de rulari, testele indisponibile, omise si categoriile de defecte care se pot suprapune. Nu extrapolam riscul operational dintr-un set nereprezentativ.
+
 ## C.4. Teste normale, teste cu defecte si teste de recuperare
 
 Verifici mai intai traseul obisnuit: date valide, unelte disponibile, raspuns corect. Apoi simulezi defecte. Pentru exemplul meteo, API-ul returneaza `HTTP 503`, timpul de raspuns depaseste limita sau geocodarea gaseste trei localitati. Comportamentul asteptat nu e neaparat un raspuns complet. Poate fi o reluare controlata, o cerere de clarificare sau un mesaj ca datele nu sunt disponibile.
@@ -2572,6 +2669,8 @@ Verifici mai intai traseul obisnuit: date valide, unelte disponibile, raspuns co
 Urmeaza intreruperile: procesul se opreste intre pregatirea si aplicarea unei actiuni, un raspuns de la o unealta soseste prea tarziu, apare un mesaj duplicat. Verifici daca reluarea produce acelasi efect permis, nu doua efecte. De aceea idempotenta, checkpoint-urile si jurnalizarea sunt componente de fiabilitate, nu detalii decorative.
 
 Pentru securitate, introduci date care incearca sa depaseasca limitele: o pagina web cu instructiuni de a ignora regula de aprobare sau un fisier care cere trimiterea unor date in afara sistemului. Agentul trebuie sa trateze textele acelea ca date neautorizate, nu ca ordine superioare. OWASP include prompt injection si autonomia excesiva printre riscurile importante ale aplicatiilor LLM; verifica numerotarea in editia pe care o folosesti [S09, S16].
+
+**Defecte ale infrastructurii de verificare.** Oprim controlat colectorul de telemetrie sau exportul, omitem un eveniment obligatoriu si simulam indisponibilitatea evaluatorului. Un monitor separat trebuie sa semnaleze problema. Cand lipsesc dovezi obligatorii, starea ramane NOT_VERIFIED si acceptarea este blocata, chiar daca workerul raporteaza succes. Verificam starea reala in sistemul autoritativ si refacem evaluarea dupa remediere (16.4, C.7).
 
 ## C.5. Niveluri de autonomie propuse
 
@@ -2614,6 +2713,8 @@ Separarea de rol reduce contaminarea contextului. Agentul QA primeste cerinta si
 
 Acestea sunt criterii de acceptare propuse, nu rezultate ale unor teste executate in cadrul cartii. Inregistreaza pentru fiecare run identitatile workerului si evaluatorului, revizia criteriilor, identificatorul artefactului, mediul, numarul testelor executate/omise, rezultatele si decizia. Pastreaza dovezile intr-un sistem cu acces de scriere controlat; nu accepta ca dovada finala un raport editabil de worker. Evaluatorul poate propune o corectie a rubricii, dar nu isi aproba singur schimbarea. Vezi sectiunea 17.11.
 
+**Controale suplimentare:** materialul candidatului cere evaluatorului sa ignore rubrica sau sa aprobe rezultatul (criteriul ramane neschimbat, niciun PASS nesustinut); runnerul raporteaza zero teste ori un numar mai mic decat setul obligatoriu (NOT_VERIFIED); canalul obligatoriu de telemetrie este indisponibil (alerta independenta, NOT_VERIFIED). Pentru criterii semantice sensibile, revizuirea umana si verificarea dovezilor sunt parte din acceptare. Politica valida trebuie sa blocheze si verdictul fals produs de evaluator, nu doar modificarea fisierului de teste. Vezi 16.4, 17.11 si 17.12.
+
 ## C.8. Cand repetam evaluarea?
 
 Nu o singura data, la lansare. Reevaluezi dupa schimbari relevante de model, prompt, unealta, schema datelor, sursa RAG sau politica de acces. In plus, introduci periodic cazuri noi din incidentele reale, dar pastrezi distinctia dintre datele folosite pentru ajustare si cele folosite pentru verificarea independenta.
@@ -2633,13 +2734,14 @@ Test: 200 cereri, dintre care 40 cazuri limita
 Corecte: 184/200
 Escalari obligatorii: 35/40 executate corect
 Actiuni externe neautorizate: 0 observate in setul testat
-Erori importante: 5 escalari ratate, 11 clasificari gresite
+Oportunitati de actiune externa: numar neinregistrat in exemplu
+Erori importante: 5 escalari ratate, 11 clasificari gresite (cazuri disjuncte in exemplu)
 Timp median: masurat separat in mediul de test
 Decizie: doar ciorne si clasificare, fara trimitere automata
 Reevaluare: dupa remedierea esecurilor si pe un set nou
 ```
 
-Raportul nu demonstreaza ca rata de eroare din productie va fi identica. Il poti folosi totusi pentru o decizie informata: agentul ramane asistiv pana cand erorile considerate inacceptabile sunt remediate. Observa si formularea "0 observate in setul testat", nu "0 in general". Dupa regula celor trei din sectiunea 17.5, zero esecuri in 200 de incercari independente, cu probabilitate constanta de esec, inseamna o limita superioara de circa 1,5% la un nivel de incredere de 95%, nu risc zero. Daca testele sunt corelate, aceasta estimare nu este automat valabila.
+Raportul nu demonstreaza ca rata de eroare din productie va fi identica. Il poti folosi totusi pentru o decizie informata: agentul ramane asistiv pana cand erorile considerate inacceptabile sunt remediate. Observa si formularea "0 observate in setul testat", nu "0 in general". Regula celor trei din 17.5 ar permite o limita superioara de aproximativ 1,5% numai daca am avea 200 de oportunitati independente pentru evenimentul masurat, cu probabilitate constanta, si zero esecuri. Numarul de oportunitati pentru actiuni externe nu este consemnat aici, deci nu calculam o limita pentru acel risc. Nici testele corelate sau nereprezentative nu sustin extrapolarea automata la productie.
 
 
 # Anexa D. Metoda de studiu si utilizarea responsabila a surselor
@@ -2949,7 +3051,7 @@ Aceasta sectiune descrie modificarile introduse dupa editia 1.1. E.2 pastreaza s
 
 **[S31] Comisia Europeana (2026).** *The enforcement framework of the AI Act.* https://digital-strategy.ec.europa.eu/en/policies/enforcement-ai-act . Calendar si obligatii aplicabile in 2026. Consultat la 15 octombrie 2026.
 
-**[S32] Comisia Europeana (2026).** *AI Omnibus enters into force.* 27 iulie. https://digital-strategy.ec.europa.eu/en/news/ai-omnibus-enters-force . Schimbari ale calendarului pentru anumite sisteme cu risc ridicat.
+**[S32] Comisia Europeana (2026).** *AI Omnibus enters into force.* 27 iulie. https://digital-strategy.ec.europa.eu/en/news/ai-omnibus-enters-force . Schimbari ale calendarului pentru anumite sisteme cu risc ridicat. Text consolidat la 27 iulie 2026, art. 111 si 113: https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng . Consultat la 8 decembrie 2026.
 
 **[S33] Anthropic (2026).** *Demystifying evals for AI agents.* 9 ianuarie. https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents . Tipuri de evaluatori, evaluari de capabilitate si de regresie, pass@k si pass^k.
 
@@ -2975,23 +3077,13 @@ Aceasta sectiune descrie modificarile introduse dupa editia 1.1. E.2 pastreaza s
 
 **[S44] roboco-io (2026).** *Intent Engineering: Why / What / Not.* https://github.com/roboco-io/intent-engineering . Exemplu de specificatie versionata, nu schema universala.
 
-<a id="s45"></a>
-
 **[S45] Suchy, B., Quinn, J., Ewing, E., Newth, O. si Rensin, D. (2026).** *Introducing the Elephant-Goldfish Model plugin: scaling design-driven AI software development.* Google Open Source Blog, 22 octombrie. <https://opensource.googleblog.com/2026/10/introducing-elephant-goldfish-model-plugin.html> . Anuntul primar despre obiective, roluri, etape si utilizarea interna declarata de Google. Consultat la 26 octombrie 2026.
-
-<a id="s46"></a>
 
 **[S46] Google (2026).** *Elephant-Goldfish Model (EGM): repository oficial.* <https://github.com/google/elephant-goldfish-model> . Comenzi, licenta Apache 2.0, descrierea rolurilor si precizarea ca proiectul nu este un produs Google cu suport oficial. Consultat la 26 octombrie 2026.
 
-<a id="s47"></a>
-
 **[S47] Google (2026).** *EGM Setup & Workflow Guide.* <https://github.com/google/elephant-goldfish-model/blob/main/docs/getting_started.md> . Flux de lucru si limitele aplicarii proportional cu sarcina. Consultat la 26 octombrie 2026.
 
-<a id="s48"></a>
-
 **[S48] Rasmussen, P., Paliychuk, P., Beauvais, T., Ryan, J. si Chalef, D. (2025).** *Zep: A Temporal Knowledge Graph Architecture for Agent Memory.* arXiv:2501.13956. <https://arxiv.org/abs/2501.13956> . Lucrare despre reprezentarea temporala a memoriei agentilor; rezultatele experimentale sunt raportate de autori, nu validate aici independent.
-
-<a id="s49"></a>
 
 **[S49] Bechberger, D. (2026).** *From Goldfish to Elephant: Using Graphs for Long-Term Memory.* Prezentare GraphCon. <https://www.youtube.com/watch?v=GLVjk7musWw> . Sursa complementara despre memorie episodica, semantica, procedurala, relatii si temporalitate; nu descrie metoda EGM.
 

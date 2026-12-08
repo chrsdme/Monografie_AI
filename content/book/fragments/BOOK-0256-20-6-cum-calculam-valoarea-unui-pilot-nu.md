@@ -6,3 +6,5 @@ Un exemplu exclusiv ilustrativ: daca un proces economiseste 12 ore pe saptamana,
 
 In raportul pilotului trebuie separate: costurile de infrastructura, costul modelului si al uneltelor, timpul de corectare, timpul de supraveghere si consecintele erorilor. Indicatorul util este adesea **costul pe sarcina acceptata si verificata**, nu doar numarul de tokeni consumati. Un beneficiu economic se afirma numai dupa compararea cu situatia initiala si dupa explicarea ipotezelor.
 
+Exemplu didactic: 100 de sarcini costa in total 200 de unitati, incluzand esecurile si corectiile, iar 80 sunt acceptate. Costul per sarcina acceptata este 2,50 unitati; rata de acceptare este 80%. Daca niciuna nu este acceptata, costul per sarcina acceptata este nedefinit, dar costul total si esecurile se raporteaza. Vezi 20.3.
+

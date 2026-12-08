@@ -23,6 +23,7 @@ def audit_metadata(site, edition):
             self.canonical = []
             self.alternates = {}
             self.ids = set()
+            self.duplicate_ids = set()
             self.selectors = []
         def handle_starttag(self, tag, attrs):
             a = dict(attrs)
@@ -33,6 +34,8 @@ def audit_metadata(site, edition):
             if tag == "link" and a.get("rel") == "alternate":
                 self.alternates[a.get("hreflang")] = a.get("href")
             if a.get("id"):
+                if a["id"] in self.ids:
+                    self.duplicate_ids.add(a["id"])
                 self.ids.add(a["id"])
             if tag == "a" and "locale-link" in a.get("class", "").split():
                 self.selectors.append(a.get("hreflang"))
@@ -47,6 +50,14 @@ def audit_metadata(site, edition):
         for lang, p in (("en", en[path]), ("ro", ro[path])):
             doc = Page()
             doc.feed(p.read_text(encoding="utf-8"))
+            assert not doc.duplicate_ids, (path, lang, sorted(doc.duplicate_ids))
+            if path == "anexe/bibliografie/index.html":
+                source_ids = {i for i in doc.ids if i.startswith("s") and i[1:].isdigit()}
+                assert source_ids, (lang, "Missing bibliography IDs")
+                if lang == "en":
+                    en_bib_ids = source_ids
+                else:
+                    assert source_ids == en_bib_ids, "Bibliography ID parity"
             assert doc.language == lang, (path, lang, doc.language)
             assert doc.canonical == [alternate[lang]], (path, doc.canonical)
             assert all(doc.alternates.get(k) == v for k,v in alternate.items()), (path, doc.alternates)
@@ -87,6 +98,13 @@ def audit_browser(site, screenshots):
     try:
         with sync_playwright() as pw:
             browser = pw.chromium.launch(headless=True)
+            # Preserve historical section anchors after editorial heading changes.
+            compatibility = browser.new_page()
+            for prefix in ("", "ro/"):
+                for compat_route, old_id in (("partea-5/21-studii-de-caz/", "216-cum-citim-un-caz-cu-cifre-raleigh-si-cordoba"), ("partea-5/22-cum-incepi/", "227-un-plan-de-invatare-aplicabila")):
+                    compatibility.goto(root + prefix + compat_route + "#" + old_id, wait_until="domcontentloaded")
+                    assert compatibility.locator(f'[id="{old_id}"]').count() == 1, (prefix, old_id)
+            compatibility.close()
             # Both the new English primary anchor and old RO alias must resolve.
             redirect_page = browser.new_page()
             redirect_page.goto(root + "en/", wait_until="domcontentloaded")

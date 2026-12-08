@@ -1501,7 +1501,9 @@ Un sistem cu sase instante care folosesc acelasi model pe un singur accelerator 
 
 ### 20.3. Metrici care merita urmarite
 
-**Rata de succes verificat**, nu doar rata de raspuns. **Timpul pana la rezultatul acceptat**, nu doar timpul primei iesiri. **Costul pe sarcina acceptata**, nu doar costul unui apel. **Frecventa interventiilor umane**, **numarul de retry-uri**, **erorile critice** si **timpul de recuperare** sunt indicatori utili. Un model mai ieftin care produce multe reparatii poate ajunge mai scump pe rezultatul final.
+**Rata de succes verificata**, nu doar rata de raspuns. **Timpul pana la rezultatul acceptat**, nu doar timpul primei iesiri. **Costul pe sarcina acceptata**, nu doar costul unui apel. **Frecventa interventiilor umane**, **numarul de retry-uri**, **erorile critice** si **timpul de recuperare** sunt indicatori utili. Un model mai ieftin care produce multe reparatii poate ajunge mai scump pe rezultatul final.
+
+Costul pe sarcina acceptata = costul total al tuturor rularilor din perioada masurata (inclusiv esecuri, reincercari, corectii, verificare si costuri de infrastructura alocate explicit) impartit la numarul sarcinilor distincte acceptate si verificate. Daca acest numar este zero, indicatorul este nedefinit, nu zero. Raportam separat numarul total de sarcini, rata de acceptare si defectele.
 
 ### 20.4. O matrice simpla de decizie
 
@@ -1532,6 +1534,8 @@ O automatizare poate avea un pret mic pe apel si un cost mare pe rezultat accept
 Un exemplu exclusiv ilustrativ: daca un proces economiseste 12 ore pe saptamana, costul intern al unei ore este 20 de unitati monetare, iar procesul ruleaza 48 de saptamani, valoarea aritmetica a timpului eliberat este `12 x 20 x 48 = 11.520` de unitati monetare pe an. Aceasta **nu este economisire financiara demonstrata**: timpul eliberat poate fi redistribuit, iar mentenanta si verificarea pot adauga costuri.
 
 In raportul pilotului trebuie separate: costurile de infrastructura, costul modelului si al uneltelor, timpul de corectare, timpul de supraveghere si consecintele erorilor. Indicatorul util este adesea **costul pe sarcina acceptata si verificata**, nu doar numarul de tokeni consumati. Un beneficiu economic se afirma numai dupa compararea cu situatia initiala si dupa explicarea ipotezelor.
+
+Exemplu didactic: 100 de sarcini costa in total 200 de unitati, incluzand esecurile si corectiile, iar 80 sunt acceptate. Costul per sarcina acceptata este 2,50 unitati; rata de acceptare este 80%. Daca niciuna nu este acceptata, costul per sarcina acceptata este nedefinit, dar costul total si esecurile se raporteaza. Vezi 20.3.
 
 ### 20.7. Masurarea unui serviciu de inferenta
 
@@ -2463,6 +2467,10 @@ Unelte explicit interzise:
 Tipuri de date autorizate:
 Forma obligatorie a rezultatului:
 Dovezi cerute pentru ACCEPTAT:
+Identitate autorizata a evaluatorului si a runnerului:
+Revizia aprobata a criteriilor si a datelor de referinta:
+Drepturi de scriere asupra criteriilor si registrului verdictelor:
+Conditii NOT_VERIFIED:
 Conditii pentru ESCALARE:
 Conditii pentru OPRIRE:
 Limite: timp, apeluri, buget, incercari
@@ -2471,6 +2479,8 @@ Proprietarul configuratiei si versiunea:
 ```
 
 O astfel de fisa nu e un simplu personaj imaginat intr-un prompt. Devine utila doar daca uneltele si permisiunile sunt aplicate in mediul de executie. La un agent QA, o regula de tipul "nu modifica productia" e slaba daca i-ai dat totusi credentiale de administrator pentru productie.
+
+Workerul nu poate modifica testele obligatorii, runnerul sau registrul autoritativ. Evaluatorul semantic nu publica direct verdictul; politica protejata decide acceptarea. Vezi C.7.
 
 ## B.3. Contract pentru transferul dintre doua etape
 
@@ -2486,10 +2496,16 @@ probleme_deschise: [P4]
 linkuri_surse: [URL sau identificatori de fisiere]
 artefacte: [calea / identificatorul documentelor]
 criterii_de_acceptare: [T1, T2, T3]
+revizie_criterii_aprobata: ref-imutabil
+artefact_sha256: digest-calculat-independent
+evaluator_autorizat: identitate
+manifest_verificare: referinta-protejata-sau-pending
 stare: READY sau BLOCKED
 ```
 
 Contractul trebuie sa fie suficient ca noul agent sa poata incepe, dar nu sa contina toate ipotezele si toate mesajele celui dinainte. Cand lipseste un element esential, etapa este `BLOCKED`. Nu inventezi detaliul ca sa pastrezi aparenta de progres.
+
+Predarea nu echivaleaza cu acceptarea. Digest-ul se calculeaza independent pentru rezultatul concret, iar revizia criteriilor vine de la autoritatea care le aproba, nu de la worker. Daca dovezile lipsesc, rezultatul ramane NOT_VERIFIED.
 
 ## B.4. Contract minimal pentru o unealta
 
@@ -2521,12 +2537,25 @@ context_sources: [spec-122, policy-returns-rev5]
 tool_calls: [nume, argumente validate, moment]
 tool_results: [status, identificator, verificari]
 output_artifact: review-122.md
+candidate_artifact_digest: sha256-calculated-by-verifier
+approved_criteria_revision: immutable-ref
+worker_identity: authenticated-id
+evaluator_identity: authorised-id
+runner_environment_version: pinned-ref
+required_tests: [check-schema, check-total]
+tests_executed: 2
+tests_failed: 0
+tests_skipped: 0
+verification_manifest: protected-ref
 independent_checks: [check-schema PASS, check-total PASS]
-final_status: ACCEPTED / REJECTED / ESCALATED
+final_status: ACCEPTED / REJECTED / ESCALATED / NOT_VERIFIED
 owner_approval: required / not_required / approved
+approval_bound_to: candidate_digest + verification_manifest
 ```
 
 Nu orice jurnal trebuie sa pastreze integral continutul sensibil al documentelor. Poti pastra referinte, hash-uri, metadate si rezultate de verificare, iar continutul brut doar daca politica de securitate si nevoia de audit il justifica. Cu cat sistemul vorbeste cu mai multe aplicatii, cu atat conteaza mai mult corelarea prin `run_id`.
+
+Acesta este un sablon ilustrativ. Workerul poate furniza jurnalul diagnostic, dar digest-ul, manifestul de rezultate si verdictul autoritativ sunt produse si protejate separat. Rezultatele lipsa, testele omise fara aprobare sau nepotrivirea artefactului blocheaza acceptarea.
 
 ## B.6. Definitia de finalizare: ce inseamna "gata"
 
@@ -2535,6 +2564,8 @@ O sarcina de implementare se declara terminata doar cand exista un rezultat iden
 Pentru o analiza, definitia poate fi alta: exista surse, datele sunt actuale, calculele se pot reproduce si incertitudinile sunt identificate. Pentru un raspuns de suport, trebuie verificate datele despre client si politica aplicabila.
 
 **Principiul comun:** o declaratie de succes nu inlocuieste dovada pe care o cere sarcina.
+
+Inainte de ACCEPTED, politica verifica identitatea evaluatorului, revizia aprobata a criteriilor, digest-ul artefactului integrat, mediul si manifestul protejat al rezultatelor, inclusiv testele obligatorii executate, esuate sau omise. Lipsa unei dovezi obligatorii, evaluatorul indisponibil sau un artefact diferit inseamna NOT_VERIFIED. Aprobarea se leaga de acelasi artefact si de manifest, nu de un raport editabil de worker. Vezi C.7.
 
 ## B.7. O fisa scurta pentru alegerea primului workflow
 
@@ -2605,7 +2636,7 @@ Un sistem care trece doar testele pe care le-a vazut poate fi perfect ajustat pe
 
 ## C.3. Ce masuram si cum evitam cifrele inselatoare
 
-Rata de succes e utila, dar insuficienta. Prezinta-o impreuna cu numarul de executii si cu tipurile de eroare. La zece teste, noua reusite inseamna 90%; la o mie de teste, 900 de reusite inseamna tot 90%. Precizia estimarii si varietatea cazurilor sunt insa foarte diferite. Pentru rapoarte serioase adauga intervale de incredere statistice (de exemplu intervalul Wilson, vezi sectiunea 17.5) si rezultate separate pe categorii.
+Rata de succes e utila, dar insuficienta. Prezinta-o impreuna cu numarul de executii si cu tipurile de eroare. La zece teste, noua reusite inseamna 90%; la o mie de teste, 900 de reusite inseamna tot 90%. Precizia estimarii poate fi diferita daca incercarile sunt independente si probabilitatea de succes este constanta; varietatea cazurilor nu creste automat cu numarul de rulari. Pentru rapoarte serioase adauga intervale de incredere statistice (de exemplu intervalul Wilson, vezi sectiunea 17.5) si rezultate separate pe categorii.
 
 Indicatori recomandati:
 
@@ -2618,6 +2649,8 @@ Indicatori recomandati:
 - **Severitatea defectelor:** tratata separat de numarul simplu de erori.
 
 Un agent care a dat 990 de raspunsuri corecte din 1.000, dar a executat o singura plata neautorizata, nu este "99% sigur" pentru tranzactii financiare. Evaluarea riscului cere reguli de acceptare distincte de media performantelor.
+
+Pentru fiecare metrica raportam numitorul relevant: de exemplu, escalari corecte dintre cazurile care cer escalare, iar actiuni neautorizate dintre oportunitatile de executie. Separat raportam numarul total de rulari, testele indisponibile, omise si categoriile de defecte care se pot suprapune. Nu extrapolam riscul operational dintr-un set nereprezentativ.
 
 ## C.4. Teste normale, teste cu defecte si teste de recuperare
 

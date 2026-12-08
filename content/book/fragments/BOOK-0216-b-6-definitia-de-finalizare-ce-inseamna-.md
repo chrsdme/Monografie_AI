@@ -6,3 +6,5 @@ Pentru o analiza, definitia poate fi alta: exista surse, datele sunt actuale, ca
 
 **Principiul comun:** o declaratie de succes nu inlocuieste dovada pe care o cere sarcina.
 
+Inainte de ACCEPTED, politica verifica identitatea evaluatorului, revizia aprobata a criteriilor, digest-ul artefactului integrat, mediul si manifestul protejat al rezultatelor, inclusiv testele obligatorii executate, esuate sau omise. Lipsa unei dovezi obligatorii, evaluatorul indisponibil sau un artefact diferit inseamna NOT_VERIFIED. Aprobarea se leaga de acelasi artefact si de manifest, nu de un raport editabil de worker. Vezi C.7.
+

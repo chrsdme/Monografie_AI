@@ -313,6 +313,16 @@ def main():
     # MkDocs emits a gzipped sitemap as well.
     import gzip
     (site / "sitemap.xml.gz").write_bytes(gzip.compress((site / "sitemap.xml").read_bytes(), mtime=0))
+    # Compatibility landing for shared English links; canonical EN stays at root.
+    write(site / "en/index.html", """<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://chrsdme.github.io/Monografie_AI/">
+<meta http-equiv="refresh" content="0; url=../">
+<title>English edition</title></head>
+<body><p>The English edition is available at <a href="../">the main site</a>.</p>
+<script>location.replace("../" + location.search + location.hash);</script>
+</body></html>""")
     pages, checked, errors = audit(site)
     if errors:
         raise ValueError("Bilingual HTML link audit: " + json.dumps(errors[:50]))

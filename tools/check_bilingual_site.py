@@ -38,7 +38,7 @@ def audit_metadata(site, edition):
                 self.selectors.append(a.get("hreflang"))
     def pages(folder, exclude_ro=False):
         return {p.relative_to(folder).as_posix(): p for p in folder.rglob("index.html")
-                if not (exclude_ro and p.relative_to(folder).parts[0] == "ro")}
+                if not (exclude_ro and (p.relative_to(folder).parts[0] == "ro" or p.relative_to(folder).as_posix() == "en/index.html"))}
     en, ro = pages(site, True), pages(site/"ro")
     assert en and en.keys() == ro.keys(), "Missing equivalent HTML pages"
     for path in sorted(en):
@@ -87,6 +87,27 @@ def audit_browser(site, screenshots):
     try:
         with sync_playwright() as pw:
             browser = pw.chromium.launch(headless=True)
+            # Both the new English primary anchor and old RO alias must resolve.
+            redirect_page = browser.new_page()
+            redirect_page.goto(root + "en/", wait_until="domcontentloaded")
+            redirect_page.wait_for_url(root)
+            assert redirect_page.locator("html").get_attribute("lang") == "en"
+            redirect_page.close()
+            anchor_page = browser.new_page()
+            a2a_route = "partea-3/14-orchestrare/"
+            english_anchor = "145-coordination-patterns"
+            romanian_anchor = "145-modele-de-coordonare"
+            anchor_page.goto(root + a2a_route + "#" + english_anchor, wait_until="domcontentloaded")
+            assert anchor_page.locator(f'h2[id="{english_anchor}"],h3[id="{english_anchor}"]').count() == 1
+            assert anchor_page.locator(f'[id="{romanian_anchor}"]').count() == 1
+            assert anchor_page.locator(f'a[href="#{english_anchor}"]').count() >= 1
+            anchor_page.locator('.locale-link[hreflang="ro"]').click()
+            anchor_page.wait_for_url(root + "ro/" + a2a_route + "#" + romanian_anchor)
+            assert anchor_page.locator(f'[id="{romanian_anchor}"]').count() == 1
+            anchor_page.locator('.locale-link[hreflang="en"]').click()
+            anchor_page.wait_for_url(root + a2a_route + "#" + romanian_anchor)
+            assert anchor_page.locator(f'[id="{romanian_anchor}"]').count() == 1
+            anchor_page.close()
             for width in (360, 390, 1440):
                 page = browser.new_page(viewport={"width": width, "height": 900})
                 page.goto(root + route + "#" + anchor, wait_until="domcontentloaded")

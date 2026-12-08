@@ -4,7 +4,7 @@ The Romanian Studio manuscript remains canonical. English text is bound to the e
 
 The complete 275-fragment translation of 1.2.14 includes all 22 chapters, appendices, 201 glossary definitions and 112 sources. Generated release history is projected from the current Romanian edition. The English publication is a **structurally validated translation, with independent editorial review pending**, explicitly disclosed on the site and in the English PDF. Source audit limitations remain in the Hysen Labs editorial ledger. The review status of the registry remains draft until a separate review is actually performed.
 
-Production: EN at the site root, RO at /ro/. Existing page paths and Romanian section IDs remain valid in both locales. Legacy chapter URLs now open the English equivalent; the selector switches to Romanian and retains the section fragment. The historical Romanian PDF URL is retained unchanged. Search and navigation are localised. The combined sitemap includes both languages. The existing Tech design and public feedback form are retained.
+Production: EN at the site root, RO at /ro/. Existing page paths and Romanian section IDs remain valid in both locales. English HTML headings expose English primary IDs and retain historical Romanian IDs as compatibility aliases; the English PDF retains shared IDs. Legacy chapter URLs open the English equivalent; the language selector maps English primary IDs to their Romanian counterparts. The /en/ landing URL redirects to the canonical English root. The historical Romanian PDF URL is retained unchanged. Search and navigation are localised. The combined sitemap includes both languages. The existing Tech design and public feedback form are retained.
 
 ## Validation
 

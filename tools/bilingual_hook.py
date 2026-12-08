@@ -3,6 +3,7 @@ import html
 import posixpath
 import re
 from urllib.parse import urlencode
+from markdown.extensions.toc import slugify
 
 ROOT = "https://chrsdme.github.io/Monografie_AI/"
 FORM = "https://tally.so/r/rDyV1M"
@@ -23,6 +24,42 @@ def on_page_markdown(markdown, page, config, files):
     suffix = ("No GitHub account is required. Suggestions are reviewed before publication."
               if lang == "en" else "Nu este necesar un cont GitHub. Sugestiile sunt verificate inainte de publicare.")
     return markdown.rstrip() + "\n\n---\n\n" + message + f"({link})" + '{: target="_blank" rel="noopener noreferrer" }' + "\n\n" + suffix + "\n"
+
+
+
+def localise_english_anchors(output):
+    """Give English headings English IDs while retaining historical RO aliases."""
+    occupied = set(re.findall(r'\bid="([^"]+)"', output))
+    mapping = {}
+    pattern = r'(<h([1-6])\b[^>]*\bid=")([^"]+)("[^>]*>)(.*?)(</h\2>)'
+
+    def replace(match):
+        opening, _, old, rest, content, closing = match.groups()
+        if old in mapping or old.startswith(("__", "s-")):
+            return match[0]
+        # Material's permalink icon is not part of the heading title.
+        label = re.sub(r'<a\b[^>]*class="[^"]*\bheaderlink\b[^"]*"[^>]*>.*?</a>', "", content, flags=re.S)
+        label = html.unescape(re.sub(r"<[^>]*>", "", label))
+        slug = slugify(label, "-")
+        if not slug or slug == old:
+            return match[0]
+        candidate, n = slug, 1
+        while candidate in occupied:
+            candidate = f"{slug}-{n}"
+            n += 1
+        occupied.add(candidate)
+        mapping[old] = candidate
+        return (opening + html.escape(candidate, quote=True) +
+                '" data-ro-anchor="' + html.escape(old, quote=True) + rest +
+                '<span id="' + html.escape(old, quote=True) + '" class="section-anchor-alias" aria-hidden="true"></span>' +
+                content + closing)
+
+    output = re.sub(pattern, replace, output, flags=re.S)
+    # Rendered TOC and permalink expose English fragments; legacy cross-page
+    # links remain valid through the aliases, as do existing search index URLs.
+    return re.sub(r'href="#([^"]+)"',
+                  lambda m: 'href="#' + html.escape(mapping[m[1]], quote=True) + '"' if m[1] in mapping else m[0],
+                  output)
 
 
 def on_post_page(output, page, config):
@@ -63,7 +100,14 @@ def on_post_page(output, page, config):
                   if lang == "en" else "")
     else:
         banner = ("Unpublished translation preview" if lang == "en" else "Previzualizare bilingva nepublicata")
-    script = '<script>document.addEventListener("click",function(e){const a=e.target.closest(".locale-link");if(a&&location.hash)a.hash=location.hash;});</script>'
+    if lang == "en":
+        output = localise_english_anchors(output)
+    script = ('<script>document.addEventListener("click",function(e){'
+              'const a=e.target.closest(".locale-link");if(!a||!location.hash)return;'
+              'let id;try{id=decodeURIComponent(location.hash.slice(1))}catch(_){a.hash=location.hash;return;}'
+              'const target=document.getElementById(id);'
+              'a.hash=(target&&a.hreflang==="ro"&&target.dataset.roAnchor)||location.hash;'
+              '});</script>')
     # Prominent label on the preview, without changing production templates.
     notice = f'<div role="note" style="padding:.2rem;text-align:center;font-size:.65rem;background:#f1c97c;color:#162339">{banner}</div>'
     if banner:

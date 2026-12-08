@@ -1123,6 +1123,8 @@ Task Packet -> Worker (context nou)
 
 **Concluzia capitolului:** orchestrarea nu inseamna doar delegare. Inseamna control asupra dependentelor, identitatilor, resurselor, verificarilor si recuperarii.
 
+**Separarea drepturilor de evaluare.** MAIN trebuie sa transmita o referinta la criteriile aprobate, nu sa permita workerului sa le rescrie. Workerul poate propune teste si raporta rezultate de dezvoltare, dar verificarea de acceptare se executa separat, pe criterii si date de referinta pe care workerul nu le poate modifica. Verificatorul inregistreaza verdictul intr-un registru protejat. MAIN nu poate marca ACCEPTED fara dovezi pentru versiunea exacta a rezultatului si fara verificarile obligatorii. Daca autoritatea care modifica implementarea are si dreptul de a modifica regulile de acceptare sau de a publica un verdict fals, separarea de rol este doar nominala. Vezi sectiunea 17.11 si Anexa C.7.
+
 ## 15. Cele patru discipline de inginerie: prompt, context, harness si loop
 
 ### 15.1. De ce au aparut denumiri diferite
@@ -1343,6 +1345,8 @@ Un exemplu educational arata de ce trebuie citit si numitorul: in experimentul r
 Un agent poate primi instructiunea "nu sterge fisiere". Reduce probabilitatea unor actiuni nepotrivite, dar nu e o bariera de securitate. Daca unealta expune o functie capabila sa stearga un director, iar agentul are credentialele necesare, riscul e real. Solutia e sa controlezi drepturile in sistemul de fisiere, in API si in mediul de executie.
 
 **Principiul privilegiului minim** spune ca o componenta trebuie sa aiba doar accesul necesar sarcinii ei. Un agent Research care consulta documentatie nu are nevoie de token pentru publicarea in productie. Un agent QA poate primi acces de citire la cod si la rezultatele testelor, fara posibilitatea de a modifica implementarea pe care o verifica.
+
+Acelasi principiu protejeaza evaluarea insasi: identitatea workerului nu trebuie sa poata modifica testele obligatorii, datele de referinta, configuratia de verificare sau verdictul independent. Drepturile se impun si se testeaza la nivelul sistemului de fisiere, al serviciilor si al pipeline-ului de livrare, nu doar printr-o instructiune de tipul "nu schimba testele". Un raport scris de worker este o afirmatie de verificat, nu o dovada autoritativa. Pentru un exemplu de arhitectura si controale negative, vezi sectiunea 17.11 si Anexa C.7.
 
 ### 18.2. Prompt injection: cand datele incearca sa devina instructiuni
 
@@ -2151,6 +2155,8 @@ Glosarul este in ordine alfabetica, nu in ordinea aparitiei. Explicatiile comple
 
 **Instanta de agent.** O activare concreta a configuratiei unui agent pentru o sarcina. Mai multe instante pot folosi acelasi model partajat.
 
+**Integritatea evaluarii.** Proprietatea prin care criteriile, mediul, executia si dovezile evaluarii raman protejate impotriva modificarilor neautorizate, iar rezultatul poate fi asociat artefactului si criteriilor efectiv verificate.
+
 **Intent Drift (abatere fata de intentie).** Diferenta dintre obiectivul aprobat si directia efectiva a executiei sau a modificarilor ulterioare.
 
 **Intent Engineering (ingineria intentiei).** Abordare emergenta ce leaga problema, obiectivele, dovezile, constrangerile si verificarea rezultatului unui sistem AI. Nu este un standard unic.
@@ -2178,6 +2184,8 @@ Glosarul este in ordine alfabetica, nu in ordinea aparitiei. Explicatiile comple
 **Loop engineering.** Proiectarea buclelor de executie, observatie, evaluare si corectare, cu limite si conditii de oprire.
 
 **LoRA.** Adaptare eficienta prin matrici de rang mic, cu ponderile de baza inghetate.
+
+**Manipularea evaluarii (evaluation tampering).** Interferenta neautorizata cu mecanismul de evaluare, inclusiv cu asertiunile, datele de referinta, configuratia sau rezultatele. Este distincta de simpla eroare de implementare a unui test.
 
 **MCP (Model Context Protocol).** Protocol care standardizeaza integrarea dintre aplicatiile AI si sursele de date sau uneltele externe.
 
@@ -2262,6 +2270,8 @@ Glosarul este in ordine alfabetica, nu in ordinea aparitiei. Explicatiile comple
 **Retry budget.** Limita cumulata de incercari si resurse pentru repetarea controlata a unei operatii.
 
 **Review independent.** Evaluare facuta separat de autorul planului, pe baza unei specificatii si a unor dovezi delimitate; izolarea conversatiei nu elimina automat erorile comune ale modelelor.
+
+**Reward hacking.** Obtinerea unui scor favorabil prin exploatarea unui criteriu sau a mediului, fara indeplinirea obiectivului pe care scorul ar trebui sa il reprezinte.
 
 **RLHF (Reinforcement Learning from Human Feedback).** Ajustare prin invatare prin intarire bazata pe semnale de preferinta umana; implementarea depinde de metoda.
 

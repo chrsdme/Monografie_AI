@@ -1501,7 +1501,7 @@
     },
     "BOOK-0241": {
       "source_sha256": "ee1e0866e6fda0e0e8294fa66c9034b41dbb91406de48af6f9273ffdffb75852",
-      "translation_sha256": "88ebe6c4f725deead30b2ae9f5e78dc66f1e5290473b14f6651abbe747b73aa4",
+      "translation_sha256": "614899007826760aadc77cd10345b16300714765876aa6a3b46ad48d869fdec8",
       "status": "draft",
       "path": "fragments/BOOK-0241.md"
     },

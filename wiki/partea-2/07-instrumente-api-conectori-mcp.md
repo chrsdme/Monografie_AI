@@ -41,6 +41,8 @@ Specificatia evolueaza. Versiunea de protocol 2026-07-28 marcheaza, de exemplu, 
 
 MCP nu este nici obligatoriu. O functie Python apelata direct poate fi cea mai simpla unealta pentru un proiect mic. Protocolul isi arata valoarea cand ai nevoie de interoperabilitate intre aplicatii si servicii.
 
+**MCP versus A2A.** MCP conecteaza aplicatia AI la unelte si surse de context. A2A (Agent2Agent) standardizeaza interactiunea dintre agenti implementati independent: descoperire, mesaje, stari ale sarcinilor si artefacte. Protocoalele sunt complementare. Un agent de facturare poate folosi MCP pentru a citi o factura si A2A pentru a cere unui agent contabil sa o verifice. Niciunul nu inlocuieste autorizarea sau verificarea rezultatului. Vezi [sectiunea 14.5](https://chrsdme.github.io/Monografie_AI/partea-3/14-orchestrare/#145-modele-de-coordonare) [S113](../anexe/bibliografie.md#s113).
+
 ## 7.5. Unelte care doar citesc si unelte care schimba lumea
 
 Cautarea documentelor nu e acelasi lucru cu stergerea lor. Citirea unei facturi e altceva decat emiterea unei plati. Intr-un sistem controlat, fiecare unealta are un nume clar, o schema pentru argumente, permisiuni minime si rezultate usor de inspectat. Pentru actiunile cu efecte ireversibile sau financiare ai nevoie de aprobari si verificari in plus.

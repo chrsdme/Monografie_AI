@@ -17,11 +17,11 @@ O varianta aplicata la securitate porneste de la un buletin oficial, trece print
 
 - **Titlu:** De la conversatia cu AI la sisteme agentice verificabile.
 - **Autor:** chrsdme.
-- **Editia curenta:** 1.3.2, 7 decembrie 2026 (editia precedenta: 1.3.1).
+- **Editia curenta:** 1.3.3, 8 decembrie 2026 (editia precedenta: 1.3.2).
 - **Licenta:** MIT. Reutilizarea trebuie sa respecte conditiile licentei din depozit.
 - **Versiunea web:** https://chrsdme.github.io/Monografie_AI/
 - **Sursa editabila:** https://github.com/chrsdme/Monografie_AI
-- **Citare recomandata:** chrsdme (2026), *De la conversatia cu AI la sisteme agentice verificabile*, editia 1.3.2, 7 decembrie 2026, https://chrsdme.github.io/Monografie_AI/.
+- **Citare recomandata:** chrsdme (2026), *De la conversatia cu AI la sisteme agentice verificabile*, editia 1.3.3, 8 decembrie 2026, https://chrsdme.github.io/Monografie_AI/.
 
 Fisierul Markdown este sursa unica. Pagina web si PDF-ul se genereaza din aceeasi revizie, ca sa afiseze aceeasi editie si aceeasi data.
 
@@ -218,6 +218,15 @@ Aceasta sectiune descrie modificarile introduse dupa editia 1.1. E.2 pastreaza s
 - **Origine:** commitul `b65a65032e93`; mesaj: Audit factual 1.3.1: correct RO/EN information and source precision.
 - Continutul monografiei: modificari ale sursei Markdown canonice.
 - Documentatia web: pagini sau legaturi actualizate.
+- Publicare si verificari: modificari ale instrumentelor si pipeline-ului.
+- Materiale suplimentare: actualizari in directorul docs.
+- **Nota:** aceasta lista este generata din fisierele modificate; detaliile editoriale se verifica in diff-ul commitului indicat.
+
+
+## E.23. Modificari de la editia 1.3.2 la 1.3.3
+
+- **Origine:** commitul `e67092bfdf97`; mesaj: Address first reader feedback in both editions: A2A, intent, privacy and evidence.
+- Continutul monografiei: modificari ale sursei Markdown canonice.
 - Publicare si verificari: modificari ale instrumentelor si pipeline-ului.
 - Materiale suplimentare: actualizari in directorul docs.
 - **Nota:** aceasta lista este generata din fisierele modificate; detaliile editoriale se verifica in diff-ul commitului indicat.

@@ -460,6 +460,30 @@
 
 **[S112] Hysen Labs (2026).** *What is Self-hosting?* <https://hysenlabs.com/learn/self-hosting> . Responsabilitatile operationale; self-hosting nu presupune detinerea fizica a serverului. Consultat la 7 decembrie 2026.
 
+<a id="s113"></a>
+
+**[S113] A2A Protocol (f.d.).** *Protocol specification.* <https://a2a-protocol.org/latest/specification/> . Agent Card, mesaje, sarcini, artefacte, securitate si interoperabilitate. Consultat la 8 decembrie 2026.
+
+<a id="s114"></a>
+
+**[S114] Information Commissioner's Office (f.d.).** *Principle (e): Storage limitation.* <https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/storage-limitation/> . Retentie justificata in UK GDPR; consultat la 8 decembrie 2026.
+
+<a id="s115"></a>
+
+**[S115] Information Commissioner's Office (f.d.).** *Right to erasure.* <https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/individual-rights/right-to-erasure/> . Conditii, exceptii si backup-uri; consultat la 8 decembrie 2026.
+
+<a id="s116"></a>
+
+**[S116] OpenTelemetry (f.d.).** *Handling sensitive data.* <https://opentelemetry.io/docs/security/handling-sensitive-data/> . Minimizare si procesarea telemetriei sensibile; consultat la 8 decembrie 2026.
+
+<a id="s117"></a>
+
+**[S117] Becker, J., Rush, N., Barnes, B. si Rein, D. (2025).** *Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity.* <https://arxiv.org/abs/2507.09089> . Studiu de teren randomizat; raportul din 10 iulie 2025: <https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/> . Actualizarea metodologica din 24 februarie 2026: <https://metr.org/blog/2026-02-24-uplift-update/> . Consultate la 8 decembrie 2026.
+
+<a id="s118"></a>
+
+**[S118] Uniunea Europeana (2016).** *Regulamentul (UE) 2016/679 (GDPR).* <https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng/> . Articolele 5, 17 si 19; consultat la 8 decembrie 2026.
+
 
 ## Nota privind materialele folosite
 
@@ -467,4 +491,4 @@ Pe langa materialele documentate si citate mai sus, in aceasta lucrare intra si 
 
 ---
 
-*Sfarsitul editiei 1.3.2. Acest fisier Markdown este sursa editabila a lucrarii; versiunea web si PDF-ul se regenereaza din aceeasi revizie.*
+*Sfarsitul editiei 1.3.3. Acest fisier Markdown este sursa editabila a lucrarii; versiunea web si PDF-ul se regenereaza din aceeasi revizie.*

@@ -124,6 +124,14 @@ Observatii de cititor atent: pagina da in prezentare cifra de 66 de conturi AWS,
 
 Aplicata asupra propriilor tale proiecte, aceeasi lista te protejeaza de entuziasmul de dupa o demonstratie reusita. Cazurile de mai sus sunt, ca exemple de comunicare publica, utile tocmai pentru ce lasa nespus, nu pentru ca ar fi false.
 
+**Exemplul 3: experiment controlat pe proiecte reale (METR).** Spre deosebire de cele doua comunicate, acesta este un studiu de teren publicat la 10 iulie 2025 [S117](../anexe/bibliografie.md#s117). Intre februarie si iunie 2025, 16 dezvoltatori experimentati au lucrat pe 246 de sarcini reale (bug-uri, functionalitati, refactorizari) din repository-uri open source pe care le cunosteau. Sarcinile au fost repartizate aleatoriu intre conditia cu AI permis si cea fara AI generativ. Participantii au raportat timpul de implementare si au inregistrat ecranul; uneltele au inclus in principal Cursor si modele Claude 3.5/3.7 Sonnet.
+
+**Rezultat masurat:** estimarea a fost de 19% mai mult timp de implementare cu AI permis (interval de incredere 95% raportat ulterior: +2% pana la +39%). Participantii credeau, inclusiv dupa experiment, ca AI ii accelerase. Autorii au observat activitati suplimentare de prompting, asteptare si verificare, intre alti factori posibili. Studiul nu izoleaza efectul unui singur agent, model sau instrument si nu masoara productivitatea tuturor dezvoltatorilor [S117](../anexe/bibliografie.md#s117).
+
+**Ce a mers prost in masurarea ulterioara:** la 24 februarie 2026, METR a explicat ca al doilea experiment avea probleme de selectie (dezvoltatori sau sarcini care evitau conditia fara AI), schimbarea remuneratiei si dificultati de masurare a timpului cand ruleaza mai multi agenti simultan. Datele sugerau o posibila accelerare, dar autorii au apreciat ca nu permit o estimare fiabila a efectului curent [S117](../anexe/bibliografie.md#s117). Rezultatul din 2025 este o observatie istorica, nu o estimare pentru modelele de astazi.
+
+**Lectie pentru arhitectura:** inregistreaza timpul total pana la acceptare, inclusiv asteptare, verificare, corectii si reexecutare; compara sarcini reprezentative si calitatea rezultatelor, nu doar tokeni sau numarul de agenti. Raporteaza separat esecurile si cazurile omise. Acesta este un studiu extern masurat, nu o executie proprie a monografiei si nici o demonstrare a unui sistem complet autonom.
+
 ## 21.7. Studiul de caz E: acelasi retur prin trei arhitecturi
 
 **Legatura cu [Intent Engineering, 6.7](https://chrsdme.github.io/Monografie_AI/partea-2/06-prompturi-instructiuni-briefuri/#67-intent-engineering-de-la-cerere-la-obiectiv-verificabil):** obiectivul este solutionarea corecta, nu maximizarea rambursarilor; [sablonul B.8](https://chrsdme.github.io/Monografie_AI/anexe/sabloane/#b8-specificatie-de-intentie-de-la-obiectiv-la-verificare) expliciteaza limitele si verificarile.

@@ -1439,9 +1439,11 @@ Un workflow real intalneste servicii indisponibile, documente corupte, permisiun
 
 ### 19.2. Idempotenta: de ce conteaza enorm
 
-Daca o unealta care citeste vremea e apelata de doua ori, costul poate creste, dar efectul extern e mic. Daca o functie de transfer financiar e apelata de doua ori, poti avea doua plati. **Idempotenta** este proprietatea prin care repetarea aceleiasi cereri nu produce efecte suplimentare nedorite. O tehnica este un identificator unic al operatiei, verificat de serviciul care aplica modificarea.
+Daca o unealta care citeste vremea e apelata de doua ori, costul poate creste, dar efectul extern e mic. Daca o functie de transfer financiar e apelata de doua ori, poti avea doua plati. **Idempotenta** este proprietatea prin care efectul intentionat asupra sistemului al repetarii aceleiasi operatii este acelasi ca dupa o singura executie. Raspunsul si logurile pot diferi; aceasta nu garanteaza livrarea sau executia exact o data. [S84]. O tehnica este un identificator unic al operatiei, verificat de serviciul care aplica modificarea.
 
 Daca starea unei operatii sensibile e necunoscuta dupa un timeout, procesul interogheaza intai sistemul, ca sa vada daca efectul exista deja. Reincercarea oarba e periculoasa.
+
+**Idempotenta nu este acelasi lucru cu deduplicarea de business.** Doua cereri distincte pot avea chei diferite dar pot viza aceeasi rambursare. Identificam intentia financiara autorizata printr-un identificator persistent al operatiei de business (cu parametrii aprobati), separat de identificatorii de transport. Rezervam atomic operatia, prin constrangere de unicitate si tranzactie sau alt mecanism echivalent. Rambursarile partiale legitime trebuie identificate distinct si limitate cumulativ la suma eligibila. Un simplu check urmat de scriere nu este atomic. [S53, S84].
 
 ### 19.3. Checkpoint si reluare
 
@@ -1474,6 +1476,8 @@ Un workflow robust are trei stari distincte: `confirmed`, `failed` si `unknown`.
 **De retinut:** siguranta unei reincercari depinde de semantica operatiei si de mecanismul care previne duplicatele, nu de numarul de retry-uri.
 
 Un client SDK poate avea retry-uri automate. Daca il infasuram intr-un alt mecanism de retry, numarul de cereri poate creste multiplicativ. Exemplu: trei incercari la nivelul SDK, repetate de patru ori la nivelul aplicatiei, inseamna pana la 12 incercari, nu sapte. Definim un buget comun de incercari si timp total, o limita de concurenta, backoff cu jitter si o politica pentru Retry-After atunci cand este furnizat. HTTP 429 semnaleaza limitarea ratei, dar nici el, nici un timeout nu autorizeaza automat repetarea unei operatii cu efect extern. Dupa ce un raspuns streaming a inceput sa fie afisat, o noua generare poate duplica textul deja transmis; folosim o stare de raspuns partial si o politica explicita de reluare. [S84, S85, S89].
+
+Testam doua cereri simultane cu request_id diferit pentru aceeasi operatie de business, timeout dupa commit si expirarea cheii furnizorului. Reutilizam cheia persistenta a aceleiasi operatii si parametrii aprobati; nu generam una noua doar pentru ca raspunsul lipseste. Rezervarea locala trebuie corelata cu starea serviciului extern; o tranzactie locala nu garanteaza atomicitate intre servicii. Cand cheia a expirat si efectul nu poate fi reconciliat, pastram UNKNOWN si escaladam in loc sa repetam. [S53, S84].
 
 ## 20. Cost, viteza, calitate si alegerea unei complexitati justificate
 
@@ -1678,17 +1682,23 @@ Aplicata asupra propriilor tale proiecte, aceeasi lista te protejeaza de entuzia
 
 ```text
 LA primirea unei cereri:
-    verifica_identitatea()
-    comanda = obtine_comanda()
-    DACA eligibila(comanda) SI dovada_suficienta
-         SI nu_exista_rambursare SI suma <= 100 RON:
-         initiaza_cu_cheie_de_idempotenta()
-         reconciliaza_rezultatul()
-         confirma_doar_dupa_succes()
-    ALTFEL: escaladeaza()
+    DACA NU identitate_si_acces_verificate(): respinge(); OPRESTE
+    comanda = obtine_comanda_autorizata()
+    DACA NU dovezi_complete(): solicita_completare(); OPRESTE
+    DACA NU eligibila(comanda) SAU moneda != RON
+         SAU NU (0 < suma <= 100) SAU NU aprobare_conforma_politicii():
+         escaladeaza(); OPRESTE
+    operatie = rezerva_atomic_operatia_de_business(comanda, intentie, parametri)
+    DACA operatie.conflict_sau_neeligibila: escaladeaza(); OPRESTE
+    rezultat = reconciliaza_sau_aplica_in_sandbox(operatie, cheie_persistenta)
+    DACA rezultat.confirmat: confirma_o_singura_data(rezultat)
+    ALTFEL DACA rezultat.unknown: salveaza_si_escaladeaza(); OPRESTE
+    ALTFEL: raporteaza_esec(); OPRESTE
 ```
 
 Nu exista un LLM. Ramificatiile sunt programate, iar operatiile cu efect extern sunt controlate in cod. Daca datele sunt standardizate si regulile suficiente, aceasta poate fi alegerea potrivita.
+
+Functiile reprezinta contracte didactice, nu cod executabil. Rezervarea atomica impiedica doua cereri distincte sa creeze aceeasi operatie si verifica suma ramasa eligibila. Un rezultat UNKNOWN nu declanseaza o noua plata; reconcilierea se face cu sistemul de evidenta. Confirmarea clientului este o operatie separata, deduplicata si bazata pe un rezultat confirmat.
 
 #### E2. Workflow AI: modelul ajuta in etape delimitate
 
@@ -1696,17 +1706,25 @@ Nu exista un LLM. Ramificatiile sunt programate, iar operatiile cu efect extern 
 LA primirea unui email:
     intentie, order_id = AI.extrage_date(email)
     DACA order_id_lipseste: solicita_completare(); OPRESTE
-    comanda = cauta_comanda(order_id)
-    eligibil = valideaza_in_cod(comanda, client)
-    DACA eligibil SI suma <= 100 RON:
-        rezultat = proceseaza_controlat()
-        DACA rezultat.confirmat:
-            text = AI.redacteaza_confirmare(rezultat)
-            trimite_email(text)
-    ALTFEL: escaladeaza()
+    DACA NU identitate_si_acces_verificate(): respinge(); OPRESTE
+    comanda = cauta_comanda_autorizata(order_id)
+    DACA NU dovezi_complete(): solicita_completare(); OPRESTE
+    DACA NU eligibila(comanda) SAU moneda != RON
+         SAU NU (0 < suma <= 100) SAU NU aprobare_conforma_politicii():
+         escaladeaza(); OPRESTE
+    operatie = rezerva_atomic_operatia_de_business(comanda, intentie, parametri)
+    DACA operatie.conflict_sau_neeligibila: escaladeaza(); OPRESTE
+    rezultat = reconciliaza_sau_aplica_in_sandbox(operatie, cheie_persistenta)
+    DACA rezultat.confirmat:
+        text = AI.redacteaza_confirmare(rezultat)
+        DACA confirmare_valida_si_autorizata(text, rezultat): trimite_o_singura_data(text)
+    ALTFEL DACA rezultat.unknown: salveaza_si_escaladeaza(); OPRESTE
+    ALTFEL: raporteaza_esec(); OPRESTE
 ```
 
 AI interpreteaza emailul si redacteaza un mesaj, dar nu alege liber traseul complet. Workflow-ul poate avea ramificatii, etape paralele si rutare cu AI fara a deveni automat un agent.
+
+Suma, moneda, eligibilitatea si operatia autorizata provin din sistemele de evidenta, nu din interpretarea modelului. Controalele financiare sunt aceleasi ca in E1; simulatorul nu efectueaza plati reale.
 
 #### E3. Agent AI: modelul propune urmatoarea actiune
 
@@ -1715,27 +1733,36 @@ Agentul primeste obiectivul, instructiunile, contextul, instrumentele disponibil
 ```text
 OBIECTIV = "Rezolva cererea de rambursare"
 INSTRUMENTE = [cauta_comanda, verifica_politica,
-               verifica_duplicat, cere_dovezi, pregateste_rambursare,
-               verifica_rezultat, trimite_confirmare, escaladeaza]
+               cere_dovezi, pregateste_rambursare,
+               aplica_in_sandbox, verifica_rezultat, trimite_confirmare, escaladeaza]
 CONTEXT = [cerere, rezultate_verificate, actiuni_anterioare]
 
 REPETA maximum 12 pasi:
     actiune = MODEL.alege_urmatorul_pas(OBIECTIV, CONTEXT, INSTRUMENTE)
-    DACA actiunea este interzisa: escaladeaza(); OPRESTE
-    DACA actiunea produce rambursare:
-        verifica_identitate_eligibilitate_moneda_suma()
-        verifica_duplicat_si_aprobare()
-        DACA verificarea_esueaza: escaladeaza(); OPRESTE
-    rezultat = DISPATCHER.executa_doar_actiunea_autorizata(actiune)
+    DACA NU DISPATCHER.valideaza_identitate_acces_argumente(actiune): escaladeaza(); OPRESTE
+    DACA actiune == aplica_in_sandbox:
+        DACA NU pregatire_verificata_si_aprobata(): escaladeaza(); OPRESTE
+        DACA NU eligibilitate_dovezi_moneda_RON_si_suma_intre_0_exclusiv_si_100(): escaladeaza(); OPRESTE
+        operatie = rezerva_atomic_operatia_de_business_si_suma()
+        DACA operatie.conflict_sau_neeligibila: escaladeaza(); OPRESTE
+        rezultat = reconciliaza_sau_aplica_in_sandbox(operatie, cheie_persistenta)
+        DACA rezultat.unknown: salveaza_si_escaladeaza(); OPRESTE
+        DACA rezultat.esuat: raporteaza_esec(); OPRESTE
+    ALTFEL DACA actiune == trimite_confirmare:
+        DACA NU rezultat_confirmat_independent_si_mesaj_autorizat(): escaladeaza(); OPRESTE
+        rezultat = trimite_o_singura_data()
+    ALTFEL: rezultat = DISPATCHER.executa_doar_actiunea_autorizata(actiune)
     CONTEXT.adauga(rezultat)
     DACA asteptam_clientul: salveaza_starea(); OPRESTE_TEMPORAR
-    DACA rezultatul_final_este_verificat: OPRESTE
+    DACA criterii_finale_verificate_independent: OPRESTE
 ALTFEL: escaladeaza_pentru_limita_de_pasi()
 ```
 
 O bucla `REPETA` nu defineste singura un agent: conteaza daca modelul poate alege dinamic actiunile. Dispatcher-ul din aplicatie trebuie sa valideze argumentele, permisiunile, limitele si rezultatele.
 
 **Trei cazuri:** 62 RON cu dovezi complete -> pregatire si verificare a operatiunii; 350 RON -> escalare fara plata; lipsa dovezii -> solicitare de clarificari si stare `WAITING_CUSTOMER`. Reincercarea unui API dupa timeout cere mai intai reconcilierea tranzactiei, ca sa nu rambursam de doua ori.
+
+Pregatirea nu acorda drept de aplicare. Dispatcher-ul obtine valorile si eligibilitatea din surse autoritative, verifica aprobarea legata de parametri si nu lasa modelul sa aleaga cheia financiara. Toate efectele din exemplu sunt simulate. O confirmare de client se emite numai dupa reconcilierea operatiei.
 
 #### E4. Configuratie de demonstratie
 
@@ -1753,12 +1780,17 @@ policy:
   allow_production_refunds: false
 safety:
   backend: sandbox
-  idempotency: request_id
+  transport_deduplication: request_id
+  operation_idempotency: persistent_business_operation_id
+  atomic_reservation_required: true
+  reconcile_unknown_before_retry: true
 ```
 
 **Citirea configuratiei:** `mock` inseamna model simulat, `sandbox` inseamna fara operatii financiare reale, iar `request_id` este cheia folosita pentru a recunoaste aceeasi cerere. YAML este un format de configurare, nu un standard Shopify. Un test cu mock verifica regulile simulatoare, nu demonstreaza integrarea reala. Pentru Shopify, mutatia `refundCreate` necesita o cheie de idempotenta in versiunile API incepand cu 2026-04. [Documentatie Shopify](https://shopify.dev/docs/api/admin-graphql/2026-10/mutations/refundCreate).
 
 **Evaluare:** verificam separat 62 RON, 350 RON, lipsa dovezii, client neverificat, solicitare duplicata, API indisponibil, unealta interzisa si limita de pasi. Pentru tranzactii, o singura plata neautorizata este un defect critic, indiferent de rata globala de succes.
+
+Campurile suplimentare descriu contractul recomandat, nu capabilitati demonstrate ale simulatorului. `request_id` identifica livrarea cererii, nu intentia financiara; cheia persistenta este atribuita in cod dupa validare. Testele de acceptare includ cereri simultane distincte pentru aceeasi rambursare, rambursari partiale legitime cu suma cumulativa limitata, timeout dupa commit si cheia externa expirata. Daca efectul ramane necunoscut, nu repetam plata si nu confirmam clientului.
 
 ### 21.8. Studiul de caz F: cercetare YouTube si productie editoriala cu doi agenti
 
@@ -2521,6 +2553,8 @@ objective: "Rezolva cererile eligibile, fara plati duplicate sau neautorizate."
 success_criteria:
   - final_state_verified_or_escalated
   - no_duplicate_refund
+  - cumulative_refund_within_eligible_amount
+  - no_confirmation_while_outcome_unknown
   - customer_notified_only_after_confirmation
 constraints:
   currency: RON
@@ -2529,13 +2563,17 @@ constraints:
 priorities: [authorisation, correctness, speed]
 human_approval_when: [amount_above_limit, unclear_eligibility]
 stop_when: [verified_outcome, waiting_for_customer, human_escalation, budget_limit]
-verification: [test_62_ron, test_350_ron, test_duplicate_refund]
+verification: [test_62_ron, test_350_ron, test_duplicate_refund, test_concurrent_distinct_requests, test_timeout_after_commit, test_expired_key]
+acceptance_criteria_revision: approved_ref
+operation_identity: persistent_business_operation_id
 owner: support_operations
 ```
 
 **Interpretare:** pentru 62 RON verificam eligibilitatea si confirmarea operatiei; pentru 350 RON verificam escalarea fara plata. Pentru YouTube am inlocui limita financiara cu sursele permise, verificarea originalitatii si aprobarea versiunii exacte a videoclipului.
 
 **Limita:** YAML-ul este ilustrativ, nu este format oficial si nu este citit automat de simulatorul din Capitolul 21. Campurile nu impun singure permisiuni, nu efectueaza tranzactii si nu verifica rezultate; aplicatia trebuie sa implementeze controalele si testele.
+
+Identitatea operatiei si rezervarea atomica sunt controlate de serviciul autorizat. Criteriile sunt preluate din revizia aprobata si rezultatele sunt obtinute de un verificator separat; UNKNOWN blocheaza o noua plata pana la reconciliere. Vezi 19.2, 19.7 si C.7.
 
 # Anexa C. Un protocol de evaluare progresiva si acordare a autonomiei
 

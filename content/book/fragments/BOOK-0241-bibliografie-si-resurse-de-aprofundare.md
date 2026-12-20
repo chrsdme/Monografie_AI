@@ -242,4 +242,89 @@
 
 **[S120] METR (2026).** *AI R&D-relevant model capabilities are improving rapidly and are getting harder to measure.* 20 noiembrie. https://evals.alignment.org/blog/2026-11-20-q4-2026-capability-update/ . In special Anexa G, Data Integrity and Reward Hacking: metodologia de izolare, control al calitatii si revizuire a rularilor. Consultat la 8 decembrie 2026.
 
+**[S121] OpenAI.** *Codex CLI.* <https://developers.openai.com/codex/cli> Instalare, autentificare si comenzi interactive.
+
+**[S122] Anthropic.** *Claude Code Quickstart.* <https://code.claude.com/docs/en/quickstart> Instalare pe platforme si prima sesiune.
+
+**[S123] OpenAI.** *Custom instructions with AGENTS.md.* <https://developers.openai.com/codex/guides/agents-md> Descoperirea regulilor de proiect si ordinea de incarcare.
+
+**[S124] Anthropic.** *How Claude remembers your project.* <https://code.claude.com/docs/en/memory> Conditiile de incarcare CLAUDE.md si AGENTS.md.
+
+**[S125] OpenAI.** *Build skills, plugins, configuration and subagents.* <https://developers.openai.com/codex/skills> <https://developers.openai.com/codex/plugins> <https://developers.openai.com/codex/config-basic> <https://developers.openai.com/codex/multi-agent> Componente si configurari Codex, la versiunea documentata.
+
+**[S126] Anthropic.** *Claude Code settings, skills, plugins and subagents.* <https://code.claude.com/docs/en/settings> <https://code.claude.com/docs/en/skills> <https://code.claude.com/docs/en/plugins> <https://code.claude.com/docs/en/sub-agents> Configurare pe proiect, extensii si roluri.
+
+**[S127] WalkingLabs.** *Learn Harness Engineering.* <https://walkinglabs.github.io/learn-harness-engineering/en/> Curs comunitar, cu lectii, proiecte si studii comparative.
+
+**[S128] Anthropic.** *Effective harnesses for long-running agents.* <https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents> Relatare de inginerie despre initializare, progres si verificare intre sesiuni.
+
+**[S129] OpenAI.** *Harness engineering: leveraging Codex in an agent-first world.* <https://openai.com/index/harness-engineering/> Experienta unei echipe OpenAI cu reguli si feedback in repository.
+
+**[S130] Mendral.** *The Agent Harness Belongs Outside the Sandbox.* <https://mendral.com/blog/agent-harness-belongs-outside-sandbox> Analiza de arhitectura si compromisurile durabilitatii.
+
+**[S131] OpenAI Cookbook, contributie partener.** *Building Governed AI Agents.* <https://developers.openai.com/cookbook/examples/partners/agentic_governance_guide/agentic_governance_cookbook> Exemplu de guvernanta, politica si feedback.
+
+**[S132] Autorii lucrarii.** *Auditable Authorization for LLM Agents.* <https://arxiv.org/abs/2611.19237v1> Preprint, frontiere de autorizare si efect observat.
+
+**[S133] Autorii lucrarii.** *AgentLens: Revealing The Lucky Pass Problem in SWE-Agent Evaluation.* <https://arxiv.org/abs/2605.12925> Fisa arXiv si abstract despre traiectorii care trec testul.
+
+**[S134] Autorii lucrarii.** *From Code Review to Code Critique.* <https://arxiv.org/abs/2607.29516v2> Preprint despre intentie, abatere si inspectia diff-ului.
+
+**[S135] LangChain.** *How My Agents Self-Heal in Production.* <https://www.langchain.com/blog/how-my-agents-self-heal-in-production> Relatare proprie despre triere si recuperare in productie.
+
+**[S136] OpenAI.** *Building a safe, effective sandbox to enable Codex on Windows.* <https://openai.com/index/building-codex-windows-sandbox/> Descriere a proiectarii sandbox-ului Windows.
+
+**[S137] Autorii lucrarii.** *System Optimizations for Cost-Efficient Agent Harnesses.* <https://arxiv.org/abs/2611.12122v1> Preprint despre optimizari de cost la nivel de harness.
+
+**[S138] Autorii lucrarii.** *Skill++: Towards Lifelong Agents via Routing-Aware Skill Refinement.* <https://arxiv.org/abs/2611.00544v1> Preprint despre interferenta rutarii skillurilor.
+
+**[S139] Autorii lucrarii.** *Exo: An Architecture for Self-Improving Systems at Runtime.* <https://arxiv.org/abs/2611.00463v1> Preprint despre activarea controlata a unor politici revizuite.
+
+**[S140] Autorii lucrarii.** *JevAgentHarness: Benchmarking, Deploying and Training Decision Models That Share Control with LLMs.* <https://arxiv.org/abs/2610.21412> Abstract si fisa arXiv pentru rutarea deciziilor.
+
+**[S141] Autorii lucrarii.** *Context Language Models.* <https://arxiv.org/abs/2609.37725v1> Preprint despre gestionarea contextului prin fisiere.
+
+**[S142] Google Research.** *WikiSkill: Compiling Agent Experience into Persistent Knowledge for Skill Evolution.* <https://arxiv.org/abs/2608.27454v1> Preprint despre experienta, baza de cunostinte si skilluri.
+
+**[S143] NVIDIA.** *Building NVIDIA Nemotron 3 Agents for Reasoning, Multimodal RAG, Voice, and Safety.* <https://developer.nvidia.com/blog/building-nvidia-nemotron-3-agents-for-reasoning-multimodal-rag-voice-and-safety/> Exemplu de integrare raportat de furnizor.
+
+**[S144] Weco AI.** *Recursive self-improvement of AI research agents.* <https://arxiv.org/abs/2609.26457v1> Preprint despre AIDE2 si evaluari ascunse.
+
+**[S145] Autorii lucrarii.** *Harness-Zero: Harness Distillation via Agent-as-Harness.* <https://arxiv.org/abs/2609.24974> Abstract si fisa arXiv despre distilarea comportamentului.
+
+**[S146] Autorii lucrarii.** *Agent Lightning v1.0: Towards Harnessed Agentic RL.* <https://arxiv.org/abs/2608.17528v1> Abstract si fisa arXiv despre cuplarea harness-ului cu antrenarea.
+
+**[S147] Autorii lucrarii.** *How Much Do Coding Agents Over-Edit, and Why?.* <https://arxiv.org/abs/2611.34875v1> Preprint despre necesitatea schimbarilor din patch.
+
+**[S148] Anthropic.** *Demystifying evals for AI agents.* <https://www.anthropic.com/research/demystifying-evals-for-ai-agents> Ghid pentru sarcini, incercari si verificare.
+
+**[S149] Anthropic.** *Infrastructure noise in agentic coding evals.* <https://www.anthropic.com/research/infrastructure-noise> Influenta mediului de executie asupra masuratorilor.
+
+**[S150] Anthropic.** *Building strong safety evaluations.* <https://www.anthropic.com/research/building-strong-safety-evaluations> Intrebarea evaluata, conditiile de rulare si masura aleasa.
+
+**[S151] Anthropic.** *How we contain Claude across products.* <https://www.anthropic.com/research/how-we-contain-claude> Frontiere de executie si izolare in produse diferite.
+
+**[S152] OpenAI.** *Sandbox Agents.* <https://developers.openai.com/api/docs/guides/agents/sandboxes> Documentatie API despre spatiu de lucru, fisiere si credinte de acces.
+
+**[S153] Anthropic.** *Self-hosted sandboxes.* <https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes> Responsabilitati pentru sandbox-uri gazduite de echipa.
+
+**[S154] Google.** *Build zero-trust AI agents with Google's Agent Development Kit.* <https://developers.googleblog.com/build-zero-trust-ai-agents-with-googles-agent-development-kit/> Model defensiv de autorizare, izolare si audit pentru un serviciu demonstrativ.
+
+**[S155] Autorii lucrarii.** *Characterizing Faults in Agentic AI.* <https://arxiv.org/abs/2603.06847v2> Preprint despre simptome, defecte si cauze.
+
+**[S156] Autorii lucrarii.** *Where LLM Agents Fail and How They can Learn From Failures.* <https://arxiv.org/abs/2509.25370v1> Abstract v1 despre propagarea erorilor si depanare.
+
+**[S157] Autorii lucrarii.** *AgentCgroup: Understanding and Controlling OS Resources of AI Agents.* <https://arxiv.org/abs/2602.09345> Fisa arXiv despre dinamica resurselor la nivelul sistemului de operare.
+
+**[S158] Dify.** *1.13.0: Human-in-the-Loop and Workflow Execution Upgrades.* <https://github.com/langgenius/dify/discussions/32245> Nota de versiune pentru etape umane si executarea workflow-urilor.
+
+**[S159] Shopify Engineering.** *Building an agentic harness that outlasts the model.* <https://shopify.engineering/building-an-agentic-harness-that-outlasts-the-model> Relatare de inginerie despre verificari deterministe si schimbarea modelului.
+
+**[S160] Google Cloud.** *A dev's guide to production-ready AI agents.* <https://cloud.google.com/blog/products/ai-machine-learning/a-devs-guide-to-production-ready-ai-agents> Ghid de furnizor pentru evaluare, lansare si operare.
+
+**[S161] OpenAI.** *From experiments to deployments.* <https://cdn.openai.com/business-guides-and-resources/from-experiments-to-deployments_whitepaper_11-25.pdf> Sectiuni consultate despre trecerea la productie.
+
+**[S162] OpenAI.** *ChatGPT app slash commands and Codex developer commands.* <https://learn.chatgpt.com/docs/reference/slash-commands> <https://developers.openai.com/codex/cli/slash-commands> Referinte separate pentru interfete diferite.
+
+**[S163] Anthropic.** *Claude Code Commands.* <https://code.claude.com/docs/en/commands> Referinta comenzilor disponibile in sesiune.
 

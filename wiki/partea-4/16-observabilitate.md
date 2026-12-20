@@ -46,3 +46,7 @@ O urma distribuita are un identificator comun (trace_id), iar fiecare operatie o
 ## 16.5. Efectiv versus declarat
 
 Una dintre cele mai folositoare reguli este sa separi **actiunile observate** de **actiunile declarate**. Daca agentul spune ca a rulat un test, cauti dovada in jurnalul executiei. Daca spune ca a verificat o sursa, cauti referinta sau rezultatul apelului. Daca spune ca a livrat un fisier, verifici ca fisierul exista si ce contine. Disciplina asta elimina o categorie surprinzator de mare de neintelegeri.
+
+## 16.6. Jurnalul deciziei si dovada rezultatului
+
+Pentru laborator, un run ID leaga cererea, revizia de baza, diff-ul propus, verdictul de review si rezultatul din repo. Marcheaza separat "aprobat", "executat" si "confirmat". O aprobare arata ce s-a autorizat. O actiune reusita la unelte arata ce a raportat executorul. Citirea README din repo si testul confirma efectul asteptat. Inregistreaza ce a lipsit cand unul dintre aceste semnale nu poate fi obtinut [S132](../anexe/bibliografie.md#s132).

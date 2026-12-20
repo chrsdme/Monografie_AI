@@ -47,3 +47,10 @@ La generarea autoregresiva, KV cache retine tensorii cheie si valoare pentru tok
 Pentru o arhitectura standard, o estimare simplificata a memoriei cache pentru o secventa este: 2 x numar_straturi x numar_tokeni x numar_capete_KV x dimensiune_cap x octeti_per_element. De exemplu, 32 de straturi, 4096 de tokeni, 8 capete KV, dimensiune 128 si 2 octeti per element inseamna 536.870.912 octeti (512 MiB). Concurenta, alocarea, ferestrele de attention si formatele cache pot modifica necesarul efectiv.
 
 FlashAttention reduce traficul intre nivelurile de memorie GPU pentru calculul exact al attention-ului (sub rezerva diferentelor de rotunjire numerica). PagedAttention organizeaza memoria KV cache in blocuri pentru a limita fragmentarea si risipa la servire. Sunt optimizari distincte. Speculative decoding foloseste propuneri de tokeni si verificare prin modelul tinta; algoritmul exact poate conserva distributia tinta. Castigul depinde de rata de acceptare si de costul verificarii. [S70](../anexe/bibliografie.md#s70), [S71](../anexe/bibliografie.md#s71), [S72](../anexe/bibliografie.md#s72).
+
+
+## 4.8. Incarca detaliile cand devin necesare
+
+La pornire, agentul din laborator are nevoie de obiectiv, zona editabila si comanda de test. Procedura de investigare poate sta intr-un document separat. Incarcarea progresiva reduce textul prezent in fiecare cerere si lasa la vedere regulile aplicabile tuturor sarcinilor. Un rezumat de sesiune ajuta la orientare. Pentru decizii foloseste fisierele efective, starea Git si ultimul rezultat al verificarii [S123](../anexe/bibliografie.md#s123), [S127](../anexe/bibliografie.md#s127).
+
+Unele cercetari ii dau modelului control asupra unui fisier de context editabil. Rezultatele depind de sarcina si de model, iar fisierul de lucru are nevoie de provenienta si drepturi proprii. Cand agentul comprima o conversatie, regula care autorizeaza operatia ramane in configurarea de executie. [S141](../anexe/bibliografie.md#s141).

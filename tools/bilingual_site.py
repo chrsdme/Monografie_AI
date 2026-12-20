@@ -141,6 +141,11 @@ def build_english_sources(repo, en_dir, records, publish=False):
             eh = bilingual.heading(en)[2]
             indent = "  " if re.match(r"^\d+\. ", rh) else ""
             toc_lines.append(f"{indent}- [{eh}](#{anchor(rh)})")
+        elif item["heading_level"] == 3:
+            rh = bilingual.heading(ro)[2]
+            if build.is_lab_toc_section(rh):
+                eh = bilingual.heading(en)[2]
+                toc_lines.append(f"    - [{eh}](#{anchor(rh)})")
     pdf = "".join(
         x if x is not None else "## Table of contents\n\n<!-- TOC:START -->\n" +
         "\n".join(toc_lines) + "\n<!-- TOC:END -->\n\n" for x in pdf_chunks

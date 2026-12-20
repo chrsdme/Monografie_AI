@@ -122,3 +122,10 @@ Exemplu ilustrativ: daca evaluatorul si omul sunt de acord la 90 din 100 de cazu
 Un exemplu educational arata de ce trebuie citit si numitorul: in experimentul raportat de Hysen Labs, evaluatorul a fost de acord cu etichetele autorului in 36 din 36 de cazuri, dar numai doua raspunsuri erau gresite. Rezultatul descrie acest set si aceste etichete, nu demonstreaza o capacitate generala de 100% de a identifica erori. Pregatim separat exemple gresite intentionat, exemple partial corecte si variante corecte care nu coincid textual cu raspunsul de referinta. Masuram erorile de acceptare si de respingere pe categorii. [S81](../anexe/bibliografie.md#s81).
 
 Pe langa erorile de calibrare, evaluam robustetea la instructiuni incluse in raspunsul candidatului. Materialul evaluat nu poate schimba rubrica sau autoritatea evaluatorului. Un LLM nu decide singur promovarea: verdictul se bazeaza pe dovezi independente si, pentru criterii sensibile sau neclare, revizuire umana. Vezi 17.11 si C.7.
+
+
+## 17.13. Evalueaza rezultatul si traseul
+
+Un patch poate trece testul dupa mai multe actiuni inutile sau poate contine schimbari in afara cererii. Verifica ce trebuia sa ramana intact si leaga fiecare parte a diff-ului de brief. AgentLens studiaza rulari care trec testele dupa un traseu fragil. ARCTIC analizeaza intentia si abaterile din diff. Studiul despre supraeditare testeaza necesitatea unor modificari prin rerulare dupa eliminarea lor. Concluziile depind de sarcina si de ceea ce acopera testele [S133](../anexe/bibliografie.md#s133), [S134](../anexe/bibliografie.md#s134), [S147](../anexe/bibliografie.md#s147).
+
+Pentru un test comparativ, fixeaza revizia, datele, runtime-ul, resursele, timeout-ul si versiunea clientului. Noteaza daca un esec vine din infrastructura. Daca evaluezi de mai multe ori, raporteaza distributia si numarul de incercari. Anthropic descrie cum variaza evaluarile de coding cand variaza mediul. O evaluare buna spune si ce nu a masurat [S148](../anexe/bibliografie.md#s148), [S149](../anexe/bibliografie.md#s149), [S150](../anexe/bibliografie.md#s150).

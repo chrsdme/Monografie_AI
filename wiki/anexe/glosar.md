@@ -74,6 +74,8 @@ Glosarul este in ordine alfabetica, nu in ordinea aparitiei. Explicatiile comple
 
 **Chunking.** Impartirea materialului in fragmente indexabile, cu pastrarea structurii si provenientei cand este posibil.
 
+**Citire dupa executie (read-back).** Verificarea starii la sursa care detine rezultatul, dupa o operatie cu efect.
+
 **Clasa de agenti.** Categorie logica de responsabilitati, precum Research, Development sau QA. Este un termen de proiectare folosit aici, nu neaparat o clasa din limbajul Python.
 
 **Codebase (baza de cod).** Ansamblul codului sursa, configuratiilor si componentelor unui proiect software.
@@ -109,6 +111,8 @@ Glosarul este in ordine alfabetica, nu in ordinea aparitiei. Explicatiile comple
 **Design draft.** Prima versiune structurata a proiectarii tehnice, supusa completarii, revizuirii si aprobarii inainte de implementare.
 
 **Distilarea cunostintelor (knowledge distillation).** Antrenarea unui model elev folosind semnale produse de un model profesor sau ansamblu.
+
+**Dovada din starea tinta (target-state evidence).** Observatie din aplicatia, serviciul sau fisierul care trebuia sa se schimbe.
 
 **DPO (Direct Preference Optimization).** Adaptare pe perechi preferat/respins, fara model de recompensa antrenat separat in formularea standard.
 
@@ -180,6 +184,8 @@ Glosarul este in ordine alfabetica, nu in ordinea aparitiei. Explicatiile comple
 
 **Hit rate@k.** Proportia intrebarilor pentru care cel putin un rezultat relevant apare in primele k pozitii.
 
+**Hook.** Actiune declansata de un eveniment configurat in runtime; efectul depinde de comanda si permisiunile sale.
+
 **Human-in-the-loop.** Etapa in care o persoana verifica, decide sau aproba anumite actiuni. Nu inseamna ca omul supravegheaza fiecare token.
 
 **Idempotenta.** Proprietate prin care efectul intentionat al repetarii aceleiasi operatii este acelasi ca dupa o singura executie. Logurile si raspunsurile pot diferi; nu garanteaza executie exact o data.
@@ -187,6 +193,8 @@ Glosarul este in ordine alfabetica, nu in ordinea aparitiei. Explicatiile comple
 **IDP (Intelligent Document Processing).** Combinatie de extragere, clasificare si verificare a datelor din documente. Poate folosi OCR, reguli, modele de limbaj si operatori umani.
 
 **Implementation Readiness Check.** Verificare daca specificatia contine suficiente detalii pentru implementare si testare, inclusiv interfete, structuri de date, comportamente la eroare si criterii de acceptare.
+
+**Incarcare progresiva (progressive disclosure).** Furnizarea initiala a instructiunilor comune si incarcarea detaliilor relevante la nevoie.
 
 **Inferenta.** Folosirea unui model deja antrenat pentru a genera un raspuns sau o predictie. Nu trebuie confundata cu antrenarea.
 
@@ -274,6 +282,8 @@ Glosarul este in ordine alfabetica, nu in ordinea aparitiei. Explicatiile comple
 
 **Perplexity.** Exponentiala pierderii medii logaritmice pe token; dependenta de tokenizare si date.
 
+**Plugin.** Pachet care distribuie extensii pentru un anumit client, dupa conventiile acelui client.
+
 **Polling.** Interogarea repetata a unui serviciu pentru a afla daca au aparut date ori evenimente noi. Este diferita de notificarea initiata de serviciu printr-un webhook.
 
 **Principiul privilegiului minim.** Regula potrivit careia fiecare componenta primeste doar accesul necesar sarcinii sale.
@@ -344,6 +354,8 @@ Glosarul este in ordine alfabetica, nu in ordinea aparitiei. Explicatiile comple
 
 **Sistem multi-agent.** Sistem in care mai multe instante de agenti contribuie la o sarcina prin coordonare, comunicare sau partajare controlata a starii.
 
+**Skill.** Procedura reutilizabila, cu descriere de utilizare si continut incarcat de client cand este folosita.
+
 **Source-available.** Cod sursa accesibil public sau unei categorii de utilizatori, sub termeni care nu implica automat drepturile unei licente open source.
 
 **Span.** Operatie individuala dintr-un trace, cu identificator, durata si relatie optionala cu operatia parinte.
@@ -385,6 +397,8 @@ Glosarul este in ordine alfabetica, nu in ordinea aparitiei. Explicatiile comple
 **Trade-off (compromis intre obiective).** Alegerea unei prioritati cand cerintele intra in conflict, de exemplu intre corectitudine, cost, viteza si siguranta.
 
 **Transformer.** Arhitectura neuronala bazata pe mecanisme de attention si transformari ale reprezentarilor, utilizata in numeroase modele de limbaj si alte modalitati.
+
+**Trecere fragila (lucky pass).** Rezultat care trece verificarile disponibile, desi traseul arata erori sau pasi importanti lipsa.
 
 **Trust Score (scor de incredere).** Indicator propus pentru evaluarea unui agent intr-un domeniu concret. Nu este o proprietate universala a modelului si nu inlocuieste analiza riscului.
 

@@ -41,7 +41,7 @@
 <div class="tech-home tech-home-follow">
 
   <section class="tech-section" aria-labelledby="tech-explore-title">
-    <div class="tech-section-heading"><div><p class="tech-eyebrow">EXPLOREAZA BAZA DE CUNOSTINTE</p><h2 id="tech-explore-title">Construieste baza. Apoi sistemul.</h2><p>De la primul model pana la agenti, orchestrare si evaluare.</p></div><a class="tech-inline-link" href="introducere/">Vezi traseul recomandat <span aria-hidden="true">↗</span></a></div>
+    <div class="tech-section-heading"><div><p class="tech-eyebrow">EXPLOREAZA BAZA DE CUNOSTINTE</p><h2 id="tech-explore-title">Construieste baza. Apoi sistemul.</h2><p>De la primul model pana la agenti, orchestrare si evaluare.</p></div><a class="tech-inline-link" href="partea-1/03-browser-cli-api-local/#38-prima-sesiune-intr-un-repository">Primul laborator la terminal <span aria-hidden="true">↗</span></a></div>
     <div class="tech-feature-grid">
       <a class="tech-feature" href="partea-2/">
         <span class="tech-feature-icon" aria-hidden="true">{ }</span><span class="tech-feature-number">PARTEA II</span>

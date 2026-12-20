@@ -67,3 +67,9 @@ Important: **schimbarea modelului nu trebuie sa schimbe automat permisiunile age
 ## 10.7. Ce nu rezolva harness-ul singur
 
 Un harness poate rula corect o comanda gresita. Poate arhiva impecabil un raspuns fals. Poate relua cu disciplina un plan prost. De aceea ai nevoie de criterii de acceptare, evaluatori si mecanisme externe de control. Harness-ul da cadrul de executie, iar corectitudinea sarcinii se demonstreaza prin verificari.
+
+## 10.8. Un harness pe care il poti relua maine
+
+Reia repository-ul de la 3.8. Adauga instructiunile din 6.9 si o fisa cu ID-ul sarcinii, starea curenta, comanda de verificare si ultimul rezultat observat. Git arata ce s-a schimbat. Fisa spune ce ramane de facut, ca sa poti porni cu o conversatie proaspata. La inceputul fiecarei sesiuni, citeste starea Git, fisa si testul. La inchidere, consemneaza diff-ul, verdictul si pasul urmator. Practica apare in cursul WalkingLabs si in relatarile despre agenti care lucreaza pe sesiuni succesive [S127](../anexe/bibliografie.md#s127), [S128](../anexe/bibliografie.md#s128), [S129](../anexe/bibliografie.md#s129).
+
+Pentru comparatie, ruleaza aceeasi sarcina din acelasi commit initial, o data cu cererea singura si o data cu instructiuni si verificare. Foloseste acelasi model, aceeasi versiune a clientului si aceeasi politica de acces. Repeta ambele configuratii daca vrei sa observi variatia. O comparatie de o pereche ramane demonstratie. In Anexa C gasesti formatul care separa trecerea testului de calitatea traseului.

@@ -52,3 +52,7 @@ Planificarea si revizuirea au si costuri, si efecte secundare. O revizuire poate
 ## 12.6. Cand nu avem nevoie de un agent
 
 Daca ai de convertit un CSV in JSON dupa o schema fixa, o biblioteca existenta e de obicei mai previzibila. Daca trebuie programat un raport zilnic fara interpretarea unor date nestructurate, un scheduler si un script pot fi suficiente. Modelul se adauga acolo unde judecata flexibila aduce valoare, nu in fiecare pas, ca sa poti spune ca sistemul e "agentic".
+
+## 12.7. Contractul unui agent care citeste un diff
+
+Agentul de review primeste brief-ul, revizia de baza, un diff si rezultatele testelor. Iese cu o lista de constatari, fiecare legata de un fisier sau de o dovada. Poate citi acele artefacte si rula verificarea convenita, cu permisiunile aplicate de client sau host. Daca i se cere sa schimbe README ori sa publice, se opreste si trimite cererea la operator. Un prompt de rol descrie responsabilitatea, iar setarile si sandbox-ul trebuie sa aplice limitele. Anexa B arata unde se tin definitiile locale [S125](../anexe/bibliografie.md#s125), [S126](../anexe/bibliografie.md#s126).

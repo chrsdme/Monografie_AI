@@ -2,7 +2,7 @@
   "schema_version": 1,
   "source": "Monografie_AI_De_la_Chat_la_Sisteme_Agentice.md",
   "original_sha256": "1e12008817bd34dcf161b4aa4f59cae94689fba04dd68c632ba2b5ae253b70ed",
-  "last_generated_sha256": "74a6b106160f085130f59f55fbea667c5f8ea54c006eb9469eaa335641a0e0ed",
+  "last_generated_sha256": "4bcc24bf656a6dc06dfd5edc3c7e2d4d80d6ef9890b93c0fcd4dad4a0a877786",
   "fragments": [
     {
       "id": "BOOK-0001",
@@ -31,6 +31,13 @@
       "heading_level": 2,
       "title_at_migration": "Cum se citeste aceasta carte",
       "baseline_sha256": "9b1e0dedd99dde159bc26aa0a5461f19bc164353aac22001fed72f1bb0787f0e"
+    },
+    {
+      "id": "BOOK-0283",
+      "path": "fragments/BOOK-0283-porneste-de-la-nivelul-potrivit.md",
+      "heading_level": 3,
+      "title_at_migration": "Porneste de la nivelul potrivit",
+      "baseline_sha256": "58917843093739a71aa93f2702e40bdb20a6a6f384bc537529966877754348f0"
     },
     {
       "id": "BOOK-0005",
@@ -208,6 +215,13 @@
       "baseline_sha256": "2f9b50f6eee709a9b93c3e332013ac896545473d3e6d378ec09567d60b448557"
     },
     {
+      "id": "BOOK-0284",
+      "path": "fragments/BOOK-0284-3-8-prima-sesiune-intr-un-repository.md",
+      "heading_level": 3,
+      "title_at_migration": "3.8. Prima sesiune intr-un repository",
+      "baseline_sha256": "e2b32ce8eae321aff2b6cde8fd1e9d749518574fecaf90225bc40cce9a35864d"
+    },
+    {
       "id": "BOOK-0024",
       "path": "fragments/BOOK-0024-4-contextul-ce-vede-modelul-in-momentul-.md",
       "heading_level": 2,
@@ -262,6 +276,13 @@
       "heading_level": 3,
       "title_at_migration": "4.7. KV cache si costul contextului",
       "baseline_sha256": "55a43a1bc3b65a3dea0283750abba4b09a1ec54620abfe625490c02c35f0e708"
+    },
+    {
+      "id": "BOOK-0285",
+      "path": "fragments/BOOK-0285-4-8-incarca-detaliile-cand-devin-necesar.md",
+      "heading_level": 3,
+      "title_at_migration": "4.8. Incarca detaliile cand devin necesare",
+      "baseline_sha256": "38cb6042d36213804076ba03061db4be5fae3b9fb9aa96209fd8f0f81e7786ea"
     },
     {
       "id": "BOOK-0031",
@@ -397,6 +418,13 @@
       "baseline_sha256": "cef4f9138b82642df200ad836fe5c8dd24c388cff4f298835780c228fa46bbd0"
     },
     {
+      "id": "BOOK-0286",
+      "path": "fragments/BOOK-0286-6-9-instructiuni-de-proiect-pe-care-le-p.md",
+      "heading_level": 3,
+      "title_at_migration": "6.9. Instructiuni de proiect pe care le poti verifica",
+      "baseline_sha256": "43d2e837ec8915bf6f15f52543293464b21dd11bffb8add13193cc1a8fd99285"
+    },
+    {
       "id": "BOOK-0049",
       "path": "fragments/BOOK-0049-7-cum-ajunge-ai-ul-sa-foloseasca-instrum.md",
       "heading_level": 2,
@@ -451,6 +479,13 @@
       "heading_level": 3,
       "title_at_migration": "7.7. Ce schimba o versiune de protocol si ce nu schimba",
       "baseline_sha256": "22af7e89677e166a10f5c33c02a26cb178dc113cef4fc30c8840681f0cefb2c7"
+    },
+    {
+      "id": "BOOK-0287",
+      "path": "fragments/BOOK-0287-7-8-skill-plugin-hook-si-mcp-in-acelasi-.md",
+      "heading_level": 3,
+      "title_at_migration": "7.8. Skill, plugin, hook si MCP in acelasi exemplu",
+      "baseline_sha256": "0589c27f201c696cb5b06aad27c3c9bc2a8ade4a904d2b4c8ee5dc655ff1f1f9"
     },
     {
       "id": "BOOK-0056",
@@ -556,6 +591,13 @@
       "heading_level": 3,
       "title_at_migration": "8.14. Segmentarea documentelor si verificarea citarilor",
       "baseline_sha256": "9c0be08b7cb4d9c85c9e4a9e662f0efb4796058df98d0f9e094223517dbc760d"
+    },
+    {
+      "id": "BOOK-0288",
+      "path": "fragments/BOOK-0288-8-15-dintr-un-incident-intr-o-procedura-.md",
+      "heading_level": 3,
+      "title_at_migration": "8.15. Dintr-un incident intr-o procedura reutilizabila",
+      "baseline_sha256": "1fdf56e4467298a262a1e9c168f91be5fb57ec77066d00ef121c8c1b2be51bc3"
     },
     {
       "id": "BOOK-0067",
@@ -705,6 +747,13 @@
       "baseline_sha256": "3b8453f93c971a380f0ce9140a22a29bbd0151a3abbab9dc37b5ea5d88ecc25f"
     },
     {
+      "id": "BOOK-0289",
+      "path": "fragments/BOOK-0289-10-8-un-harness-pe-care-il-poti-relua-ma.md",
+      "heading_level": 3,
+      "title_at_migration": "10.8. Un harness pe care il poti relua maine",
+      "baseline_sha256": "58ee9a62f5d73297ef482979be03eae529af7425f95c83f95c8de39f8737dfb2"
+    },
+    {
       "id": "BOOK-0087",
       "path": "fragments/BOOK-0087-11-arhitectura-de-referinta-straturile-u.md",
       "heading_level": 2,
@@ -782,6 +831,13 @@
       "baseline_sha256": "f60f86bb073f48890d6d5163e9d2c5d01c629fe2bad56c03472ec67387a335d6"
     },
     {
+      "id": "BOOK-0290",
+      "path": "fragments/BOOK-0290-11-11-unde-sta-controlul-si-unde-ruleaza.md",
+      "heading_level": 3,
+      "title_at_migration": "11.11. Unde sta controlul si unde ruleaza unealta",
+      "baseline_sha256": "15a6487c58e85222c09cf1722456e82d10634763789a2c5a7c04452117a2113b"
+    },
+    {
       "id": "BOOK-0098",
       "path": "fragments/BOOK-0098-12-anatomia-unui-agent-rol-model-instrum.md",
       "heading_level": 2,
@@ -829,6 +885,13 @@
       "heading_level": 3,
       "title_at_migration": "12.6. Cand nu avem nevoie de un agent",
       "baseline_sha256": "c935957f83bc4e1236610c46e7b60ba1009cde465c3fe48a2f04b9f6dcdc38dd"
+    },
+    {
+      "id": "BOOK-0291",
+      "path": "fragments/BOOK-0291-12-7-contractul-unui-agent-care-citeste-.md",
+      "heading_level": 3,
+      "title_at_migration": "12.7. Contractul unui agent care citeste un diff",
+      "baseline_sha256": "8f4d0ad55900e15222f84743dbf290dea8b17f858db9730d6b476acd341a5510"
     },
     {
       "id": "BOOK-0105",
@@ -978,6 +1041,13 @@
       "baseline_sha256": "9515215a40b7ac01caf2c57a9c6c7a22184deed5a282c1b0b0cd8044ad4f5147"
     },
     {
+      "id": "BOOK-0292",
+      "path": "fragments/BOOK-0292-14-13-un-graf-mic-cu-iesiri-explicite.md",
+      "heading_level": 3,
+      "title_at_migration": "14.13. Un graf mic, cu iesiri explicite",
+      "baseline_sha256": "19371d93822ab086da41d5871ade8c197277da540dffbac421d918e5ba47bc87"
+    },
+    {
       "id": "BOOK-0126",
       "path": "fragments/BOOK-0126-15-cele-patru-discipline-de-inginerie-pr.md",
       "heading_level": 2,
@@ -1034,6 +1104,13 @@
       "baseline_sha256": "cb9e254a1d39158111ac0336da12607de1c538f6068ee0fe77c87090475b22e9"
     },
     {
+      "id": "BOOK-0293",
+      "path": "fragments/BOOK-0293-15-8-bucla-de-lucru-si-bucla-de-imbunata.md",
+      "heading_level": 3,
+      "title_at_migration": "15.8. Bucla de lucru si bucla de imbunatatire",
+      "baseline_sha256": "68cef031f4f088499b8ff19d08c4218c8069c280493ee922b5e955c51aa186b5"
+    },
+    {
       "id": "BOOK-0134",
       "path": "fragments/BOOK-0134-partea-iv-cum-construim-incredere-fara-s.md",
       "heading_level": 1,
@@ -1081,6 +1158,13 @@
       "heading_level": 3,
       "title_at_migration": "16.5. Efectiv versus declarat",
       "baseline_sha256": "21a01ce5489549d186c811e23db5cced9ec23ec84d74cc3c4c21177d40864371"
+    },
+    {
+      "id": "BOOK-0294",
+      "path": "fragments/BOOK-0294-16-6-jurnalul-deciziei-si-dovada-rezulta.md",
+      "heading_level": 3,
+      "title_at_migration": "16.6. Jurnalul deciziei si dovada rezultatului",
+      "baseline_sha256": "68070c3ba6852c143bbd16cd136b073fde757ca348d0556460a8f0c368c8ff63"
     },
     {
       "id": "BOOK-0141",
@@ -1174,6 +1258,13 @@
       "baseline_sha256": "aa431b3356e49b24c649ebd2c235ebd8e2adf3f100e48180a0cbc5115047e66d"
     },
     {
+      "id": "BOOK-0295",
+      "path": "fragments/BOOK-0295-17-13-evalueaza-rezultatul-si-traseul.md",
+      "heading_level": 3,
+      "title_at_migration": "17.13. Evalueaza rezultatul si traseul",
+      "baseline_sha256": "3a2d6259625a0f5c3e3b80b7639db24e01d1d1d11b37528bf1517f682b700209"
+    },
+    {
       "id": "BOOK-0152",
       "path": "fragments/BOOK-0152-18-securitate-de-ce-permisiunile-trebuie.md",
       "heading_level": 2,
@@ -1244,6 +1335,13 @@
       "baseline_sha256": "c0f75578969e184879c0f50feb377ff45e3092af71827cd2d796e2be02358211"
     },
     {
+      "id": "BOOK-0296",
+      "path": "fragments/BOOK-0296-18-10-aprobare-verificata-la-limita-de-e.md",
+      "heading_level": 3,
+      "title_at_migration": "18.10. Aprobare verificata la limita de executie",
+      "baseline_sha256": "16f8945e8f39ef2397ff9fa237deb0c8b0969054d82262072fb4dbb791724f23"
+    },
+    {
       "id": "BOOK-0160",
       "path": "fragments/BOOK-0160-19-fiabilitate-si-recuperare-un-sistem-b.md",
       "heading_level": 2,
@@ -1300,6 +1398,13 @@
       "baseline_sha256": "ee2633e43a89f5e8741e81f1a4e5485f81e55055150aa90e27e60dffe31ee7de"
     },
     {
+      "id": "BOOK-0297",
+      "path": "fragments/BOOK-0297-19-8-recuperare-dupa-un-pas-intrerupt.md",
+      "heading_level": 3,
+      "title_at_migration": "19.8. Recuperare dupa un pas intrerupt",
+      "baseline_sha256": "46244ffe372007ce308ec8c84b8b40400375bc485e5be7bf61e44dea14f349e3"
+    },
+    {
       "id": "BOOK-0167",
       "path": "fragments/BOOK-0167-20-cost-viteza-calitate-si-alegerea-unei.md",
       "heading_level": 2,
@@ -1354,6 +1459,13 @@
       "heading_level": 3,
       "title_at_migration": "20.7. Masurarea unui serviciu de inferenta",
       "baseline_sha256": "0cfacf1c0dce772849a7f3d063661a0e85fcf914e435d33d027ba547dab250dc"
+    },
+    {
+      "id": "BOOK-0298",
+      "path": "fragments/BOOK-0298-20-8-costul-per-rezultat-acceptat.md",
+      "heading_level": 3,
+      "title_at_migration": "20.8. Costul per rezultat acceptat",
+      "baseline_sha256": "a9849fdbc5f23ee325d06df9c599e07d03a19248c0d71437f49a2eb185841247"
     },
     {
       "id": "BOOK-0173",
@@ -1545,6 +1657,13 @@
       "baseline_sha256": "cf0f2f6cfa4e22f812cedf5cab23e66e99a0372c77dd36ab2ad78393e60c6902"
     },
     {
+      "id": "BOOK-0299",
+      "path": "fragments/BOOK-0299-21-12-laborator-complet-un-link-doua-ses.md",
+      "heading_level": 3,
+      "title_at_migration": "21.12. Laborator complet: un link, doua sesiuni si o dovada",
+      "baseline_sha256": "09dbc8c9045895f1539103f0dfb9b4f3426a9252facf1a6ff8ba70f2f4ac0841"
+    },
+    {
       "id": "BOOK-0198",
       "path": "fragments/BOOK-0198-22-cum-incepi-propriul-sistem-fara-sa-sa.md",
       "heading_level": 2,
@@ -1629,6 +1748,13 @@
       "baseline_sha256": "7d0178ca15f895b6aa5695b4b911fa73af00ccfc4fb03971fd49d840483ec6fb"
     },
     {
+      "id": "BOOK-0300",
+      "path": "fragments/BOOK-0300-22-12-trecerea-de-la-exercitiu-la-pilot.md",
+      "heading_level": 3,
+      "title_at_migration": "22.12. Trecerea de la exercitiu la pilot",
+      "baseline_sha256": "28f3d0a42796393b2d8ee2221fd7dd0f968fea8ab1c8d46c02eb8d159c3ea770"
+    },
+    {
       "id": "BOOK-0209",
       "path": "fragments/BOOK-0209-anexa-a-dictionar-de-termeni-de-la-vocab.md",
       "heading_level": 1,
@@ -1697,6 +1823,13 @@
       "heading_level": 2,
       "title_at_migration": "B.8. Specificatie de intentie: de la obiectiv la verificare",
       "baseline_sha256": "31e7dcfcdcd18aab61312ec66e1126147a3e267fec588cbcc16fe89def706699"
+    },
+    {
+      "id": "BOOK-0301",
+      "path": "fragments/BOOK-0301-b-9-fisa-de-configurare-pentru-primul-re.md",
+      "heading_level": 2,
+      "title_at_migration": "B.9. Fisa de configurare pentru primul repo",
+      "baseline_sha256": "3134fb2511b403cbe02913945751e6bcbffef60e151ee3e4351690b903cbaea3"
     },
     {
       "id": "BOOK-0219",
@@ -1774,6 +1907,13 @@
       "heading_level": 3,
       "title_at_migration": "Exemplu de raport, complet fictiv",
       "baseline_sha256": "e80b69e4adfde3789bafa4bf9e1cad5777f133c5f748ea1538c18c777410d4e0"
+    },
+    {
+      "id": "BOOK-0302",
+      "path": "fragments/BOOK-0302-c-10-fisa-de-comparatie-pentru-doua-conf.md",
+      "heading_level": 2,
+      "title_at_migration": "C.10. Fisa de comparatie pentru doua configuratii ale harness-ului",
+      "baseline_sha256": "ca833ab2e6c49a144740fc6af5816f1151e3a0f450c1e40e9f2f570aa20ec7d2"
     },
     {
       "id": "BOOK-0230",

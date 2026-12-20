@@ -504,47 +504,34 @@ def internalize_wiki_links_for_pdf(html_text, site_url):
 
 
 # ----------------------------------------------------------------------- PDF
-PDF_CSS = """
-@page { size: A4; margin: 22mm 18mm 22mm 18mm; }
-html { font-size: 10.5pt; }
-body { font-family: 'Bitstream Charter', 'Charter', 'DejaVu Serif', serif; line-height: 1.5; color: #1b1f27; margin: 0; hyphens: auto; }
-h1, h2, h3, h4 { font-family: 'Inter', 'DejaVu Sans', sans-serif; color: #15253e; line-height: 1.25; }
-h1 { font-size: 21pt; margin: 0 0 14pt 0; padding-bottom: 6pt; border-bottom: 2pt solid #15253e; break-before: page; break-after: avoid; }
-h2 { font-size: 15pt; margin: 22pt 0 8pt 0; break-after: avoid; }
-h3 { font-size: 12pt; margin: 16pt 0 6pt 0; break-after: avoid; }
-h4 { font-size: 10.5pt; margin: 12pt 0 4pt 0; break-after: avoid; }
-p { margin: 0 0 7pt 0; orphans: 3; widows: 3; text-align: left; }
-a { color: #1d4f91; text-decoration: none; }
-blockquote { margin: 10pt 0; padding: 4pt 12pt; border-left: 3pt solid #6f96cd; background: #f2f5f9; }
-code { font-family: 'DejaVu Sans Mono', monospace; font-size: 8.8pt; background: #eef1f5; padding: 0 2pt; border-radius: 2pt; }
-pre { font-family: 'DejaVu Sans Mono', monospace; font-size: 8.2pt; background: #f2f5f9; border: 0.6pt solid #cfd8e3; border-radius: 3pt; padding: 7pt 9pt; white-space: pre-wrap; break-inside: avoid; }
-pre code { background: none; padding: 0; font-size: inherit; }
-table { border-collapse: collapse; width: 100%; margin: 8pt 0 12pt 0; font-size: 9.2pt; break-inside: avoid; }
-th, td { border: 0.6pt solid #b7c6d8; padding: 3pt 6pt; vertical-align: top; text-align: left; }
-th { background: #e6f0ff; font-family: 'Inter', sans-serif; }
-img { display: block; width: 100%; max-width: 100%; margin: 8pt auto 2pt auto; break-inside: avoid; }
-p > img + em, p:has(img) + p em { font-size: 9pt; color: #42536d; }
-ul, ol { margin: 0 0 8pt 0; padding-left: 18pt; }
-li { margin-bottom: 2pt; }
-hr { border: 0; border-top: 0.6pt solid #cfd8e3; margin: 14pt 0; }
-.cover { height: 235mm; display: flex; flex-direction: column; justify-content: center; break-after: page; }
-.cover .band { height: 6pt; background: #15253e; margin-bottom: 28pt; }
-.cover h1 { border: 0; break-before: avoid; font-size: 30pt; margin: 0 0 12pt 0; padding: 0; }
-.cover .sub { font-family: 'Inter', sans-serif; font-size: 13pt; color: #42536d; margin-bottom: 36pt; }
-.cover .meta { font-family: 'Inter', sans-serif; font-size: 10.5pt; line-height: 1.7; color: #1b1f27; }
-.cover .meta b { color: #15253e; }
-nav#TOC { break-after: page; }
-nav#TOC::before { content: 'Cuprins'; display: block; font-family: 'Inter', sans-serif; font-size: 21pt; font-weight: 700; color: #15253e; border-bottom: 2pt solid #15253e; padding-bottom: 6pt; margin-bottom: 12pt; }
-nav#TOC ul { list-style: none; padding-left: 0; margin: 0; }
-nav#TOC ul ul { padding-left: 14pt; }
-nav#TOC li { margin: 0; font-size: 9.8pt; line-height: 1.55; }
-nav#TOC > ul > li { margin-top: 5pt; font-weight: 700; font-family: 'Inter', sans-serif; font-size: 10pt; }
-nav#TOC > ul > li > ul > li { font-weight: 400; font-family: 'Bitstream Charter', serif; }
-nav#TOC a { display: flex; gap: 5pt; color: #1b1f27; }
-nav#TOC a .t { flex: 0 1 auto; }
-nav#TOC a .lead { flex: 1 1 auto; border-bottom: 0.7pt dotted #8a97a8; margin-bottom: 4pt; min-width: 12pt; }
-nav#TOC a .pg { flex: none; font-variant-numeric: tabular-nums; }
-"""
+PDF_PRINT_STYLE = pathlib.Path(__file__).with_name("pdf-print.css")
+PDF_BODY_SIZE_PT = 11
+PDF_PAGE_MARGIN = {"top": "22mm", "right": "22mm", "bottom": "24mm", "left": "22mm"}
+
+
+def verify_pdf_body_size(pdf_path):
+    """Check the printed size, including Chromium's implicit page scale."""
+    from collections import Counter
+    from math import hypot
+
+    from pypdf import PdfReader
+
+    sizes = Counter()
+
+    def measure(text, page_matrix, text_matrix, font, size):
+        if not text.strip() or not font or "DejaVuSerif" not in str(font.get("/BaseFont")):
+            return
+        a, b, c, d, _, _ = page_matrix
+        x, y = text_matrix[:2]
+        printed_size = size * hypot(a * x + c * y, b * x + d * y)
+        sizes[round(printed_size, 2)] += len(text.strip())
+
+    for page in PdfReader(pdf_path).pages:
+        page.extract_text(visitor_text=measure)
+    body_size = sizes.most_common(1)[0][0] if sizes else None
+    if body_size is None or abs(body_size - PDF_BODY_SIZE_PT) > 0.05:
+        raise ValueError(f"PDF body type: expected {PDF_BODY_SIZE_PT} pt; measured {body_size} pt")
+    return body_size
 
 
 def outline_key(text):
@@ -589,11 +576,6 @@ def build_pdf(repo, md_path, out_pdf):
     tmp = pathlib.Path(tempfile.mkdtemp(prefix="monografie_pdf_"))
     md_tmp = tmp / "corp.md"
     md_tmp.write_text(body, encoding="utf-8")
-    css = PDF_CSS
-    if english:
-        css = css.replace("content: 'Cuprins'", "content: 'Table of contents'")
-        css += "\nh1, h2, h3, h4, nav#TOC { hyphens: none; }\n"
-    (tmp / "print.css").write_text(css, encoding="utf-8")
     draft_notice = '<p><b>Unpublished translation preview</b></p>' if fm.get("preview") == "true" else ""
     cover = f"""<div class="cover"><div class="band"></div>
 {draft_notice}
@@ -609,7 +591,7 @@ def build_pdf(repo, md_path, out_pdf):
     cmd = [
         "pandoc", str(md_tmp), "-f", "markdown-implicit_figures-smart+pipe_tables+raw_html+fenced_code_blocks",
         "-t", "html5", "-s", "--toc", "--toc-depth=2", "--embed-resources",
-        f"--resource-path={repo}", "--css", str(tmp / "print.css"), "-B", str(tmp / "cover.html"),
+        f"--resource-path={repo}", "--css", str(PDF_PRINT_STYLE), "-B", str(tmp / "cover.html"),
         "--metadata", f"pagetitle={fm.get('title', '')}", "--metadata", f"lang={lang}",
         "--metadata", f"author-meta={fm.get('author', '')}", "-o", str(html_out),
     ]
@@ -646,11 +628,11 @@ def build_pdf(repo, md_path, out_pdf):
             pg.wait_for_timeout(500)
             footer = ('<div style="font-size:8pt;width:100%;text-align:center;color:#42536d;font-family:Inter,sans-serif">'
                       '<span class="pageNumber"></span> / <span class="totalPages"></span></div>')
-            header = ('<div style="font-size:7.5pt;width:100%;padding:0 18mm;color:#8a97a8;font-family:Inter,sans-serif">'
+            header = ('<div style="font-size:7.5pt;width:100%;padding:0 22mm;color:#8a97a8;font-family:Inter,sans-serif">'
                       f'{html.escape(fm.get("title", ""))} | {"edition" if english else "editia"} {html.escape(fm.get("edition", ""))}</div>')
             kw = dict(path=str(target), format="A4", print_background=True, display_header_footer=True,
                       header_template=header, footer_template=footer, prefer_css_page_size=True,
-                      margin={"top": "22mm", "bottom": "22mm", "left": "18mm", "right": "18mm"})
+                      margin=PDF_PAGE_MARGIN)
             try:
                 pg.pdf(outline=True, tagged=True, **kw)
             except TypeError:
@@ -708,6 +690,7 @@ def build_pdf(repo, md_path, out_pdf):
     pages, total = find_pages(first)
     missing = [l for h, l in entries if h not in pages]
     render(decorate(pages), out_pdf)
+    print(f"PDF: corp de text verificat la {verify_pdf_body_size(out_pdf):g} pt")
     fix_outline(out_pdf, page, fm.get("title", ""), fm.get("author", ""))
     # verificare: aceleasi pagini dupa a doua trecere
     pages2, total2 = find_pages(out_pdf)

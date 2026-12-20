@@ -4,6 +4,7 @@
     margin: 22mm 22mm 24mm;
 
     @top-left {
+        content: var(--running-title, none);
         font: 8pt "DejaVu Sans", sans-serif;
         color: #415365;
     }

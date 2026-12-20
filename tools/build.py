@@ -627,8 +627,8 @@ def build_pdf(repo, md_path, out_pdf):
             pg.wait_for_timeout(500)
             edition_label = "edition" if english else "editia"
             running_title = f'{fm.get("title", "")} | {edition_label} {fm.get("edition", "")}'
-            pg.add_style_tag(content="@page { @top-left { content: "
-                             + json.dumps(running_title, ensure_ascii=False) + "; } }")
+            pg.add_style_tag(content=":root { --running-title: "
+                             + json.dumps(running_title, ensure_ascii=False) + "; }")
             kw = dict(path=str(target), print_background=True, prefer_css_page_size=True)
             try:
                 pg.pdf(outline=True, tagged=True, **kw)

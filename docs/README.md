@@ -10,10 +10,11 @@ Acest director pastreaza si documentele suplimentare, si copiile PDF ale editiil
 <!-- ARCHIVE:START -->
 ## Arhiva editiilor PDF
 
-[Descarca PDF-ul curent](Monografie_AI_De_la_Chat_la_Sisteme_Agentice.pdf) (editia 1.3.5).
+[Descarca PDF-ul curent](Monografie_AI_De_la_Chat_la_Sisteme_Agentice.pdf) (editia 1.3.6).
 
 Fisierele cu numar de editie sunt arhive stabile: nu sunt suprascrise.
 
+- [Editia 1.3.6](Monografie_AI_De_la_Chat_la_Sisteme_Agentice_1.3.6.pdf)
 - [Editia 1.3.5](Monografie_AI_De_la_Chat_la_Sisteme_Agentice_1.3.5.pdf)
 - [Editia 1.3.4](Monografie_AI_De_la_Chat_la_Sisteme_Agentice_1.3.4.pdf)
 - [Editia 1.3.3](Monografie_AI_De_la_Chat_la_Sisteme_Agentice_1.3.3.pdf)
@@ -40,8 +41,9 @@ Fisierele cu numar de editie sunt arhive stabile: nu sunt suprascrise.
 <!-- ARCHIVE-EN:START -->
 ## English PDF editions
 
-[Current English PDF](Monograph_AI_From_Chat_to_Agentic_Systems_EN.pdf), edition 1.3.5.
+[Current English PDF](Monograph_AI_From_Chat_to_Agentic_Systems_EN.pdf), edition 1.3.6.
 
+- [Edition 1.3.6](Monograph_AI_From_Chat_to_Agentic_Systems_EN_1.3.6.pdf)
 - [Edition 1.3.5](Monograph_AI_From_Chat_to_Agentic_Systems_EN_1.3.5.pdf)
 - [Edition 1.3.4](Monograph_AI_From_Chat_to_Agentic_Systems_EN_1.3.4.pdf)
 - [Edition 1.3.3](Monograph_AI_From_Chat_to_Agentic_Systems_EN_1.3.3.pdf)

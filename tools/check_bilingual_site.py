@@ -158,6 +158,14 @@ def audit_browser(site, screenshots):
                 for lang in ("en", "ro"):
                     page.goto(root+("ro/" if lang=="ro" else ""), wait_until="domcontentloaded")
                     assert page.locator(".tech-hero").count() == 1
+                    assert page.locator(".tech-hero .tech-button-primary").get_attribute("href") == "introducere/"
+                    pdf = ("Monograph_AI_From_Chat_to_Agentic_Systems_EN.pdf" if lang == "en"
+                           else "Monografie_AI_De_la_Chat_la_Sisteme_Agentice.pdf")
+                    assert page.locator(".tech-hero .tech-button-outline").get_attribute("href") == "downloads/" + pdf
+                    assert page.locator(".tech-path a").count() == 5
+                    assert page.evaluate("document.documentElement.scrollWidth") <= width + 1, (
+                        f"Homepage overflows at {width}px in {lang}"
+                    )
                     for scheme in ("slate", "default"):
                         page.evaluate("(s) => document.body.setAttribute('data-md-color-scheme', s)", scheme)
                         assert page.locator(".locale-switch").is_visible()

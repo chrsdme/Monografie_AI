@@ -62,7 +62,7 @@ class TechThemeTests(unittest.TestCase):
 
     def test_home_uses_all_major_sections(self):
         classes = set(self.parser.classes)
-        for name in ("tech-hero", "tech-system", "tech-metrics", "tech-feature-grid",
+        for name in ("tech-hero", "tech-book", "tech-feature-grid",
                      "tech-path", "tech-practice-grid", "tech-community"):
             self.assertIn(name, classes)
         self.assertEqual(self.home.count("<!-- MONOGRAFIE:START -->"), 1)
@@ -103,8 +103,8 @@ class TechThemeTests(unittest.TestCase):
         for rule in (
             '[data-md-color-scheme="slate"] .md-sidebar--primary',
             '[data-md-color-scheme="default"] .md-sidebar--primary',
-            '[data-md-color-scheme="default"] .md-typeset .tech-section-heading h2',
-            '[data-md-color-scheme="default"] .tech-overline',
+            "--reading-title: #142842;",
+            "--reading-title: #f1f4f7;",
             '--md-default-bg-color: #0b1020;',
             '--md-default-bg-color: #eaf1fa;',
         ):
@@ -136,8 +136,8 @@ class TechThemeTests(unittest.TestCase):
         self.assertIn("@media (max-width: 430px)", self.css)
         self.assertIn("prefers-reduced-motion: reduce", self.css)
         self.assertIn(":focus-visible", self.css)
-        self.assertIn('role="img"', self.home)
-        self.assertIn("aria-label=", self.home)
+        self.assertIn('class="tech-book" aria-hidden="true"', self.home)
+        self.assertIn('aria-labelledby="tech-main-title"', self.home)
 
 
 if __name__ == "__main__":

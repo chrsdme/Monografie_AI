@@ -1,85 +1,72 @@
 <div class="tech-home">
 
-  <div class="tech-overline"><span class="tech-signal" aria-hidden="true"></span> OPEN DOCUMENTATION / AI MONOGRAPH</div>
-
-  <section class="tech-hero" aria-labelledby="tech-main-title">
-    <div class="tech-hero-copy">
-      <p class="tech-eyebrow">FROM CONVERSATION TO SYSTEM</p>
-      <h1 id="tech-main-title">From <span class="tech-gradient">AI chat</span> to <span class="tech-gradient">verifiable</span> systems.</h1>
-      <p class="tech-lead">Understand how models, context, tools and AI agents work, and how to verify results instead of relying on promises.</p>
-      <div class="tech-actions">
-        <a class="tech-button tech-button-primary" href="introducere/">Start reading <span aria-hidden="true">↗</span></a>
-        <a class="tech-button tech-button-outline" href="downloads/Monograph_AI_From_Chat_to_Agentic_Systems_EN.pdf">Download PDF <span aria-hidden="true">↓</span></a>
-      </div>
-      <div class="tech-hero-notes"><span>Vendor-independent</span><span>Explanations and practical studies</span><span>Free access</span></div>
+<section class="tech-hero" aria-labelledby="tech-main-title">
+  <div class="tech-hero-copy">
+    <span id="from-ai-chat-to-verifiable-systems" class="section-anchor-alias" aria-hidden="true"></span><h1 id="tech-main-title">From AI conversation to verifiable agentic systems</h1>
+    <p class="tech-lead">How to use models, tools and agents to build systems you can test, monitor and recover when things go wrong.</p>
+    <div class="tech-actions">
+      <a class="tech-button tech-button-primary" href="introducere/">Start reading <span aria-hidden="true">→</span></a>
+      <a class="tech-button tech-button-outline" href="downloads/Monograph_AI_From_Chat_to_Agentic_Systems_EN.pdf">Download the PDF <span aria-hidden="true">↓</span></a>
     </div>
-
-    <div class="tech-system" role="img" aria-label="Conceptual diagram: an AI model connected to context, tools, an agent loop and result validation">
-      <span class="tech-orbit tech-orbit-outer" aria-hidden="true"></span>
-      <span class="tech-orbit tech-orbit-inner" aria-hidden="true"></span>
-      <div class="tech-core" aria-hidden="true"><span class="tech-core-small">MODEL</span><strong>AI</strong><span class="tech-core-pulse"></span></div>
-      <span class="tech-node tech-node-context">01 <strong>Context</strong></span>
-      <span class="tech-node tech-node-tools">02 <strong>Tools &amp; APIs</strong></span>
-      <span class="tech-node tech-node-loop">03 <strong>Agent loop</strong></span>
-      <span class="tech-node tech-node-verify">04 <strong>Validation</strong></span>
-      <span class="tech-system-foot" aria-hidden="true">INPUT → EXECUTION → EVIDENCE</span>
-    </div>
-  </section>
-
-  <div class="tech-metrics" aria-label="Monograph structure">
-    <div class="tech-metric"><strong>22</strong><span>Chapters</span></div>
-    <div class="tech-metric"><strong>05</strong><span>Thematic parts</span></div>
-    <div class="tech-metric"><strong>02</strong><span>Detailed agentic studies</span></div>
-    <div class="tech-metric tech-metric-link"><a href="anexe/glosar/">Glossary <span aria-hidden="true">↗</span></a><span>Terminology explained</span></div>
   </div>
-</div>
+  <div class="tech-book" aria-hidden="true">
+    <span class="tech-book-rule"></span>
+    <span class="tech-book-title">AI<br>Monograph</span>
+    <span class="tech-book-detail">chrsdme</span>
+  </div>
+</section>
 
 <!-- MONOGRAFIE:START -->
 <!-- MONOGRAFIE:END -->
 
-<div class="tech-home tech-home-follow">
+<section class="tech-section" aria-labelledby="tech-explore-title">
+  <div class="tech-section-heading"><span id="build-the-foundations-then-the-system" class="section-anchor-alias" aria-hidden="true"></span><h2 id="tech-explore-title">Where to start</h2></div>
+  <div class="tech-feature-grid">
+    <a class="tech-feature" href="partea-1/"><strong>Learn the basics</strong><span>Models, conversation, tokens and context. Start in your browser.</span><span class="tech-card-link">Chapters 1–5 <span aria-hidden="true">→</span></span></a>
+    <a class="tech-feature" href="partea-1/03-browser-cli-api-local/#38-prima-sesiune-intr-un-repository"><strong>Try it in a terminal</strong><span>Install a client, open a repository and verify your first change.</span><span class="tech-card-link">First lab <span aria-hidden="true">→</span></span></a>
+    <a class="tech-feature" href="partea-4/"><strong>Evaluate an existing system</strong><span>Check outcomes, control access and prepare for failures.</span><span class="tech-card-link">Chapters 16–20 <span aria-hidden="true">→</span></span></a>
+  </div>
+</section>
 
-  <section class="tech-section" aria-labelledby="tech-explore-title">
-    <div class="tech-section-heading"><div><p class="tech-eyebrow">EXPLORE THE KNOWLEDGE BASE</p><h2 id="tech-explore-title">Build the foundations. Then the system.</h2><p>From your first model to agents, orchestration and evaluation.</p></div><a class="tech-inline-link" href="partea-1/03-browser-cli-api-local/#38-prima-sesiune-intr-un-repository">First terminal lab <span aria-hidden="true">↗</span></a></div>
-    <div class="tech-feature-grid">
-      <a class="tech-feature" href="partea-2/">
-        <span class="tech-feature-icon" aria-hidden="true">{ }</span><span class="tech-feature-number">PART II</span>
-        <h3>Prompt + Context</h3><p>Instructions, tools, data sources, memory and RAG.</p><span class="tech-card-link">Explore the chapters <span aria-hidden="true">→</span></span>
-      </a>
-      <a class="tech-feature" href="partea-3/">
-        <span class="tech-feature-icon" aria-hidden="true">◇</span><span class="tech-feature-number">PART III</span>
-        <h3>Agent Systems</h3><p>Harnesses, workflows, agents, specialisation and orchestration.</p><span class="tech-card-link">Explore the chapters <span aria-hidden="true">→</span></span>
-      </a>
-      <a class="tech-feature" href="partea-4/">
-        <span class="tech-feature-icon" aria-hidden="true">✓</span><span class="tech-feature-number">PART IV</span>
-        <h3>Observe + Verify</h3><p>Evaluation, security, observability, reliability and cost.</p><span class="tech-card-link">Explore the chapters <span aria-hidden="true">→</span></span>
-      </a>
-    </div>
-  </section>
+<section class="tech-section" aria-labelledby="tech-roadmap-title">
+  <div class="tech-section-heading"><span id="five-parts-one-logical-progression" class="section-anchor-alias" aria-hidden="true"></span><h2 id="tech-roadmap-title">Book contents</h2></div>
+  <ol class="tech-path">
+    <li><a href="partea-1/"><span class="tech-path-id">I</span><span><strong>Models, conversation and context</strong><small>The foundations of an AI response</small></span><span class="tech-path-range">1–5</span></a></li>
+    <li><a href="partea-2/"><span class="tech-path-id">II</span><span><strong>From a question to an action</strong><small>Instructions, tools, RAG and workflows</small></span><span class="tech-path-range">6–9</span></a></li>
+    <li><a href="partea-3/"><span class="tech-path-id">III</span><span><strong>Agentic systems</strong><small>Harnesses, roles, state and orchestration</small></span><span class="tech-path-range">10–15</span></a></li>
+    <li><a href="partea-4/"><span class="tech-path-id">IV</span><span><strong>Verification and operation</strong><small>Observability, evaluation, security and cost</small></span><span class="tech-path-range">16–20</span></a></li>
+    <li><a href="partea-5/"><span class="tech-path-id">V</span><span><strong>Case studies and applications</strong><small>Practical scenarios and choosing a first project</small></span><span class="tech-path-range">21–22</span></a></li>
+  </ol>
+  <div class="tech-reference">
+    <a href="anexe/glosar/">Glossary</a>
+    <a href="anexe/sabloane/">Templates</a>
+    <a href="anexe/evaluare/">Evaluation protocol</a>
+    <a href="anexe/bibliografie/">Bibliography</a>
+  </div>
+</section>
 
-  <section class="tech-section" aria-labelledby="tech-roadmap-title">
-    <div class="tech-section-heading"><div><p class="tech-eyebrow">LEARNING PATH</p><h2 id="tech-roadmap-title">Five parts. One logical progression.</h2></div></div>
-    <div class="tech-path">
-      <a href="partea-1/"><span class="tech-path-id">01</span><span><strong>Foundations</strong><small>Models, LLMs and context</small></span><span class="tech-path-arrow" aria-hidden="true">↗</span></a>
-      <a href="partea-2/"><span class="tech-path-id">02</span><span><strong>From question to action</strong><small>Prompts, APIs, RAG and workflows</small></span><span class="tech-path-arrow" aria-hidden="true">↗</span></a>
-      <a href="partea-3/"><span class="tech-path-id">03</span><span><strong>Agentic systems</strong><small>Harnesses, agents and orchestration</small></span><span class="tech-path-arrow" aria-hidden="true">↗</span></a>
-      <a href="partea-4/"><span class="tech-path-id">04</span><span><strong>Trust through evidence</strong><small>Observability, evaluation and security</small></span><span class="tech-path-arrow" aria-hidden="true">↗</span></a>
-      <a href="partea-5/"><span class="tech-path-id">05</span><span><strong>Case studies and practical applications</strong><small>Refunds, YouTube and complete projects</small></span><span class="tech-path-arrow" aria-hidden="true">↗</span></a>
-    </div>
-  </section>
+<section class="tech-section" aria-labelledby="tech-practice-title">
+  <div class="tech-section-heading"><span id="learn-through-concrete-scenarios" class="section-anchor-alias" aria-hidden="true"></span><h2 id="tech-practice-title">Practical examples</h2></div>
+  <div class="tech-practice-grid">
+    <a class="tech-practice" href="partea-5/21-studii-de-caz/#2112-laborator-complet-un-link-doua-sesiuni-si-o-dovada">
+      <strong>Git lab</strong><span>Fix a link, run the test and verify the change.</span>
+    </a>
+    <a class="tech-practice" href="partea-5/21-studii-de-caz/#217-studiul-de-caz-e-acelasi-retur-prin-trei-arhitecturi">
+      <strong>One refund in three architectures</strong><span>Compare rules, workflows and agents in the same simulated scenario.</span>
+    </a>
+    <a class="tech-practice" href="partea-5/21-studii-de-caz/#218-studiul-de-caz-f-cercetare-youtube-si-productie-editoriala-cu-doi-agenti">
+      <strong>Two agents on an editorial project</strong><span>Follow the research, hand-off and approval steps.</span>
+    </a>
+  </div>
+</section>
 
-  <section class="tech-section" aria-labelledby="tech-practice-title">
-    <div class="tech-section-heading"><div><p class="tech-eyebrow">FROM THEORY TO PRACTICE</p><h2 id="tech-practice-title">Learn through concrete scenarios.</h2></div></div>
-    <div class="tech-practice-grid">
-      <a class="tech-practice" href="partea-5/21-studii-de-caz/#217-studiul-de-caz-e-acelasi-retur-prin-trei-arhitecturi"><span class="tech-mini-tag">CASE STUDY 21.7</span><strong>Refunds: rules, workflow and agent</strong><span>Who decides? Who authorises? How do we verify the result?</span><span class="tech-card-link">Read the example ↗</span></a>
-      <a class="tech-practice" href="partea-5/21-studii-de-caz/#218-studiul-de-caz-f-cercetare-youtube-si-productie-editoriala-cu-doi-agenti"><span class="tech-mini-tag">CASE STUDY 21.8</span><strong>Two agents: YouTube research and production</strong><span>Sources, handoff contract and approval before publication.</span><span class="tech-card-link">Read the example ↗</span></a>
-      <a class="tech-practice" href="partea-2/06-prompturi-instructiuni-briefuri/#67-intent-engineering-de-la-cerere-la-obiectiv-verificabil"><span class="tech-mini-tag">CONCEPT 6.7</span><strong>Intent Engineering</strong><span>From a request to a justified and verifiable objective.</span><span class="tech-card-link">Read the section ↗</span></a>
-    </div>
-  </section>
-
-  <section class="tech-community" aria-labelledby="tech-community-title">
-    <div><p class="tech-eyebrow">OPEN KNOWLEDGE / COMMUNITY</p><h2 id="tech-community-title">A monograph that can improve.</h2><p>Find sources, explore experiments and suggest corrections. No GitHub account is needed for feedback.</p></div>
-    <div class="tech-community-actions"><a class="tech-button tech-button-primary" href="contribuie/">Send a suggestion <span aria-hidden="true">↗</span></a><a class="tech-button tech-button-outline" href="colectii/">View the collections</a></div>
-  </section>
+<section class="tech-section tech-community" aria-labelledby="tech-community-title">
+  <div class="tech-section-heading"><span id="a-monograph-that-can-improve" class="section-anchor-alias" aria-hidden="true"></span><h2 id="tech-community-title">Resources and contributions</h2></div>
+  <div class="tech-reference">
+    <a href="colectii/">Collections and experiments</a>
+    <a href="contribuie/">Suggest a correction or improvement</a>
+    <a href="https://github.com/chrsdme/Monografie_AI">GitHub repository</a>
+  </div>
+</section>
 
 </div>

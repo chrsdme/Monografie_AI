@@ -119,3 +119,16 @@ Task Packet -> Worker (context nou)
 **Concluzia capitolului:** orchestrarea nu inseamna doar delegare. Inseamna control asupra dependentelor, identitatilor, resurselor, verificarilor si recuperarii.
 
 **Separarea drepturilor de evaluare.** MAIN trebuie sa transmita o referinta la criteriile aprobate, nu sa permita workerului sa le rescrie. Workerul poate propune teste si raporta rezultate de dezvoltare, dar verificarea de acceptare se executa separat, pe criterii si date de referinta pe care workerul nu le poate modifica. Verificatorul inregistreaza verdictul intr-un registru protejat. MAIN nu poate marca ACCEPTED fara dovezi pentru versiunea exacta a rezultatului si fara verificarile obligatorii. Daca autoritatea care modifica implementarea are si dreptul de a modifica regulile de acceptare sau de a publica un verdict fals, separarea de rol este doar nominala. Vezi sectiunea 17.11 si Anexa C.7.
+
+## 14.13. Un graf mic, cu iesiri explicite
+
+Pentru aceeasi corectie poti incepe secvential: propunere, verificare, acceptare. Cand un test esueaza, traseul se intoarce la propunere o singura data. Daca lipseste accesul sau se pierde starea, rularea se opreste pentru citire si reconciliere. La refuz, urmatorul pas este inchiderea cu motivul refuzului. Adauga un al doilea agent cand exista ceva de verificat independent si masoara diferenta fata de un singur flux [S127](../anexe/bibliografie.md#s127).
+
+| Stare | Dovada pentru tranzitie | Destinatie |
+|---|---|---|
+| Propus | Diff limitat si test rulat | In review |
+| In review | Dovada valida si acceptare | Acceptat |
+| In review | Test esuat si o incercare ramasa | Propus |
+| In review | Refuz, expirare sau lipsa dovezii | Oprit |
+
+Persisti ID-ul sarcinii si versiunea propunerii impreuna cu starea. Dupa reluare, citesti versiunea de pe disc inainte sa aplici o decizie memorata.

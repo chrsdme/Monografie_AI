@@ -814,5 +814,33 @@
   {
     "ro": "YAML",
     "en": "YAML"
+  },
+  {
+    "ro": "Citire dupa executie (read-back)",
+    "en": "Read-back"
+  },
+  {
+    "ro": "Dovada din starea tinta (target-state evidence)",
+    "en": "Target-state evidence"
+  },
+  {
+    "ro": "Hook",
+    "en": "Hook"
+  },
+  {
+    "ro": "Incarcare progresiva (progressive disclosure)",
+    "en": "Progressive disclosure"
+  },
+  {
+    "ro": "Plugin",
+    "en": "Plugin"
+  },
+  {
+    "ro": "Skill",
+    "en": "Skill"
+  },
+  {
+    "ro": "Trecere fragila (lucky pass)",
+    "en": "Lucky pass"
   }
 ]

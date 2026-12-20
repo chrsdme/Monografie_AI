@@ -47,6 +47,10 @@ Poti sari la un capitol, dar ordinea e gandita pentru invatare. Nu are rost sa t
 **Ce este nou fata de editia 1.3.4.** Modificarile sunt descrise in Anexa E.25; vezi istoricul E.25 pentru provenienta commitului si domeniile afectate.
 
 
+### Porneste de la nivelul potrivit
+
+Daca ai folosit doar un chat in browser, citeste capitolele 1 si 3, apoi incearca prima cerere din laboratorul 3.8. Daca folosesti deja Git, mergi din 3.8 la configurarea de proiect din 6.9 si la harness-ul din 10.8. Daca intretii un sistem, foloseste traseul de control si verificare din capitolele 16-20. Laboratorul complet din 21.12 leaga cele trei inceputuri. Poti lua capitolele in ordine si reveni aici cand vrei urmatorul exercitiu.
+
 ## Cuprins
 
 <!-- TOC:START -->
@@ -56,6 +60,7 @@ Poti sari la un capitol, dar ordinea e gandita pentru invatare. Nu are rost sa t
   - [1. Ce este inteligenta artificiala si ce este un model?](#1-ce-este-inteligenta-artificiala-si-ce-este-un-model)
   - [2. Cum produce un LLM un raspuns](#2-cum-produce-un-llm-un-raspuns)
   - [3. Unde folosim un model: browser, aplicatie, CLI, API si infrastructura locala](#3-unde-folosim-un-model-browser-aplicatie-cli-api-si-infrastructura-locala)
+    - [3.8. Prima sesiune intr-un repository](#38-prima-sesiune-intr-un-repository)
   - [4. Contextul: ce vede modelul in momentul raspunsului](#4-contextul-ce-vede-modelul-in-momentul-raspunsului)
   - [5. Ce putem face cu AI si cum creste dificultatea](#5-ce-putem-face-cu-ai-si-cum-creste-dificultatea)
 - [Partea II. De la o intrebare la o actiune](#partea-ii-de-la-o-intrebare-la-o-actiune)
@@ -65,6 +70,7 @@ Poti sari la un capitol, dar ordinea e gandita pentru invatare. Nu are rost sa t
   - [9. Automatizare, workflow si agent: de ce diferenta conteaza](#9-automatizare-workflow-si-agent-de-ce-diferenta-conteaza)
 - [Partea III. Din componente separate construim un sistem](#partea-iii-din-componente-separate-construim-un-sistem)
   - [10. Harness-ul: mediul care transforma modelul intr-un executant](#10-harness-ul-mediul-care-transforma-modelul-intr-un-executant)
+    - [10.8. Un harness pe care il poti relua maine](#108-un-harness-pe-care-il-poti-relua-maine)
   - [11. Arhitectura de referinta: straturile unui workflow AI](#11-arhitectura-de-referinta-straturile-unui-workflow-ai)
   - [12. Anatomia unui agent: rol, model, instrumente, stare si limite](#12-anatomia-unui-agent-rol-model-instrumente-stare-si-limite)
   - [13. Specializare, clase si instante: impartim munca fara sa o fragmentam](#13-specializare-clase-si-instante-impartim-munca-fara-sa-o-fragmentam)
@@ -78,6 +84,7 @@ Poti sari la un capitol, dar ordinea e gandita pentru invatare. Nu are rost sa t
   - [20. Cost, viteza, calitate si alegerea unei complexitati justificate](#20-cost-viteza-calitate-si-alegerea-unei-complexitati-justificate)
 - [Partea V. Doua proiecte, de la prima intrebare la un sistem complet](#partea-v-doua-proiecte-de-la-prima-intrebare-la-un-sistem-complet)
   - [21. Studii de caz: factura si aplicatia web](#21-studii-de-caz-factura-si-aplicatia-web)
+    - [21.12. Laborator complet: un link, doua sesiuni si o dovada](#2112-laborator-complet-un-link-doua-sesiuni-si-o-dovada)
   - [22. Cum incepi propriul sistem, fara sa sari etapele](#22-cum-incepi-propriul-sistem-fara-sa-sari-etapele)
 - [Anexa A. Dictionar de termeni: de la vocabularul de baza la arhitecturi agentice](#anexa-a-dictionar-de-termeni-de-la-vocabularul-de-baza-la-arhitecturi-agentice)
 - [Anexa B. Sabloane neutre: cum documentam sarcina, agentul si verificarile](#anexa-b-sabloane-neutre-cum-documentam-sarcina-agentul-si-verificarile)
@@ -262,6 +269,47 @@ Self-hosting inseamna ca operezi tu serviciul, pe un calculator propriu ori pe i
 Streaming permite aplicatiei sa afiseze fragmente inainte de terminarea generarii. Nu garanteaza reducerea duratei totale. Separam timpul pana la primul token (TTFT) de timpul total si ritmul generarii. Fragmentele pot contine text incomplet, date structurate partiale sau argumente de unealta incomplete. Aplicatia acumuleaza si valideaza mesajul complet inainte de orice actiune externa; nu executa un JSON fragmentar. Daca conexiunea se intrerupe, starea trebuie sa ramana explicit incompleta. Verificam formatul de evenimente, contorizarea tokenilor si semnalele de finalizare in documentatia API-ului folosit. [S59, S60].
 
 
+### 3.8. Prima sesiune intr-un repository
+
+Ai nevoie de un terminal, Git, Python 3 si acces la unul dintre cele doua servicii. Pentru inceput, alege un singur client. Pe Linux sau macOS urmeaza instalarea oficiala pentru [Codex CLI](https://developers.openai.com/codex/cli) ori [Claude Code](https://code.claude.com/docs/en/quickstart). Pe Windows foloseste sectiunea dedicata din acelasi ghid. De exemplu, Claude Code documenteaza `winget install Anthropic.ClaudeCode` pentru Windows unde WinGet este disponibil. In WSL instalezi clientul din terminalul distributiei Linux. Comenzile si optiunile de autentificare se schimba, asa ca verifica ghidul valabil pentru versiunea ta [S121, S122].
+
+Pe Linux sau macOS, instalatoarele oficiale pornesc cu una dintre comenzile de mai jos. Ruleaza doar comanda clientului ales.
+
+```sh
+curl -fsSL https://chatgpt.com/codex/install.sh | sh
+curl -fsSL https://claude.ai/install.sh | bash
+```
+
+Exemplul de mai jos foloseste un dosar demonstrativ din [repository-ul cartii](https://github.com/chrsdme/Monografie_AI/tree/main/examples/harness_lab). Copiaza continutul acelui dosar intr-un director nou, in afara repo-ului cartii. Deschide terminalul in noul director. Ruleaza doar linia cu clientul ales.
+
+```text
+git --version
+python --version
+codex --version
+claude --version
+```
+
+Pe unele instalari Linux executabilul Python 3 se numeste `python3`. Pe Windows poti folosi `py -3` daca acesta este lansatorul instalat. Inlocuieste `python` si in comanda de verificare. Initializarea de mai jos presupune ca directorul este nou. Daca Git cere identitate pentru commit, seteaza local `user.name` si `user.email` cu valorile pe care vrei sa le asociezi acestui exercitiu.
+
+```sh
+git init
+git add README.md docs/runbook.md check_readme.py
+git commit -m "Record the exercise baseline"
+python check_readme.py
+```
+
+Verificarea initiala trebuie sa iasa cu codul 1: README trimite la o cale care nu exista. Porneste `codex` sau `claude` din acelasi director si urmeaza autentificarea din client. Pentru prima cerere spune: "Citeste README si spune-mi ce document incearca sa deschida. Arata-mi calea din repo care exista. Lasa fisierele asa cum sunt." In shell, `git status --short` trebuie sa ramana gol.
+
+A doua cerere e mica: "Corecteaza numai destinatia linkului din README. Arata-mi diff-ul si ruleaza `python check_readme.py`." Verifica rezultatul din terminalul tau.
+
+```sh
+git status --short
+git diff
+python check_readme.py
+```
+
+Astepti un singur fisier modificat, o singura destinatie schimbata si codul de iesire 0. Pastreaza diff-ul daca trece. Daca vrei sa refaci exercitiul si ai salvat orice schimbare proprie din acest fisier, `git restore README.md` revine la copia urmarita. Capitolul 10 foloseste exercitiul ca punct de pornire. In Anexa B gasesti configurarea pe client.
+
 ## 4. Contextul: ce vede modelul in momentul raspunsului
 
 ### 4.1. O conversatie nu e memorie omeneasca
@@ -312,6 +360,12 @@ Pentru o arhitectura standard, o estimare simplificata a memoriei cache pentru o
 
 FlashAttention reduce traficul intre nivelurile de memorie GPU pentru calculul exact al attention-ului (sub rezerva diferentelor de rotunjire numerica). PagedAttention organizeaza memoria KV cache in blocuri pentru a limita fragmentarea si risipa la servire. Sunt optimizari distincte. Speculative decoding foloseste propuneri de tokeni si verificare prin modelul tinta; algoritmul exact poate conserva distributia tinta. Castigul depinde de rata de acceptare si de costul verificarii. [S70, S71, S72].
 
+
+### 4.8. Incarca detaliile cand devin necesare
+
+La pornire, agentul din laborator are nevoie de obiectiv, zona editabila si comanda de test. Procedura de investigare poate sta intr-un document separat. Incarcarea progresiva reduce textul prezent in fiecare cerere si lasa la vedere regulile aplicabile tuturor sarcinilor. Un rezumat de sesiune ajuta la orientare. Pentru decizii foloseste fisierele efective, starea Git si ultimul rezultat al verificarii [S123, S127].
+
+Unele cercetari ii dau modelului control asupra unui fisier de context editabil. Rezultatele depind de sarcina si de model, iar fisierul de lucru are nevoie de provenienta si drepturi proprii. Cand agentul comprima o conversatie, regula care autorizeaza operatia ramane in configurarea de executie. [S141].
 
 ## 5. Ce putem face cu AI si cum creste dificultatea
 
@@ -456,6 +510,12 @@ except ValidationError:
 
 Pydantic 2 ignora implicit campurile suplimentare (`extra="ignore"`). Configuratia `extra="forbid"` din exemplu defineste un contract inchis: un camp neasteptat precum `admin: true` produce ValidationError. Testam si acest caz; campurile permise nu reprezinta autorizare. [S55].
 
+### 6.9. Instructiuni de proiect pe care le poti verifica
+
+Pentru laborator, scrie o regula de scop, o regula de editare si un test. De exemplu: "Citeste README si docs/runbook.md. Editeaza numai README.md pentru aceasta sarcina. Ruleaza `python check_readme.py` si mentioneaza codul de iesire." Cere agentului sa-ti arate din ce fisier a citit instructiunea. Apoi confrunta afirmatia cu conditiile de incarcare ale clientului si cu diff-ul.
+
+Codex are reguli de descoperire pentru `AGENTS.md` si fisierele sale de override. Claude Code are `CLAUDE.md`; documentatia indica suport direct pentru `AGENTS.md` de la v2.1.277, cu conditii legate de prezenta unui fisier Claude si de modul configurat. Pentru un repo bilingv de unelte, tine regulile comune intr-un singur loc si verifica incarcarea din directorul in care pornesti efectiv clientul [S123, S124].
+
 ## 7. Cum ajunge AI-ul sa foloseasca instrumente
 
 ### 7.1. De la raspuns text la un apel concret
@@ -524,6 +584,12 @@ Sa luam un server MCP care expune o functie de citire a unei facturi. Protocolul
 Aceeasi disciplina se aplica raspunsurilor din API-ul modelului. Intr-un flux cu unelte, trebuie deosebit un raspuns final de o oprire cauzata de limita de tokeni, de o suspendare ori de un refuz. Un motiv de oprire care nu cere unealta **nu echivaleaza automat cu succesul** [S59]. In jurnalul unui agent, starea `completed` se acorda dupa verificarea rezultatului, nu dupa simpla iesire din bucla.
 
 **De retinut:** interoperabilitatea reduce munca de integrare. Permisiunile, validarea, limitele si dovada finalizarii raman responsabilitatea sistemului construit peste protocol.
+
+### 7.8. Skill, plugin, hook si MCP in acelasi exemplu
+
+Un skill descrie un procedeu reutilizabil, de exemplu cum verifici receptia unei modificari de documentatie. Un plugin distribuie componente pentru un client. Un hook se declanseaza la un eveniment configurat, iar un server MCP ofera clientului capabilitati prin protocol. Poti pastra verificarea din laborator ca script apelat manual. Un skill ii explica agentului cand sa o ceara, iar un hook poate cere rularea ei dupa un eveniment potrivit. Adauga MCP cand ai o resursa externa concreta de consultat [S125, S126].
+
+Incepe cu un skill care nu modifica fisiere. Verifica doua cereri potrivite, de pilda "verifica linkul catre runbook" si "confirma testul din README", si doua cereri apropiate care trebuie sa ramana in afara lui. Skill++ studiaza interferenta dintre descrierile skillurilor, inclusiv cazurile in care unul nou preia cereri destinate altuia. Dupa instalarea unui plugin, verifica inventarul componentelor active si repeta probele. Inlatura pachetul daca nu mai serveste sarcinii [S138].
 
 ## 8. Cunostinte externe, memorie si RAG
 
@@ -673,6 +739,12 @@ Indexul trebuie reconstruit sau actualizat cand se schimba documentele, regulile
 
 O baza de date vectoriala poate pastra embeddinguri impreuna cu metadate si permite cautarea dupa similaritate. Un index ANN (approximate nearest neighbour) poate reduce timpul de cautare in schimbul unui compromis privind recuperarea vecinilor reali. Exista si cautare exacta, utila ca referinta. De exemplu, pgvector permite cautare exacta si indexuri aproximative HNSW si IVFFlat in PostgreSQL. Alegerea indexului depinde de volum, memorie, filtre si obiectivele masurate de latenta si recall. Filtrele de autorizare trebuie sa fie obligatorii indiferent de algoritm. Versiunea modelului de embedding si functia de distanta fac parte din contractul indexului; schimbarea modelului necesita de regula reindexare sau o strategie explicita de migrare. [S108].
 
+
+### 8.15. Dintr-un incident intr-o procedura reutilizabila
+
+Pastreaza trei lucruri separat: urma bruta a rularii, o nota verificata despre ce s-a intamplat si procedura reutilizabila. In laborator, esecul initial e o dovada despre linkul din exemplu. Regula pe care o retinem este mai generala: verifica destinatia efectiva si consemneaza proba. Dupa review, poti pune regula intr-un skill. WikiSkill propune tot o separare intre experienta, cunostinte si skilluri. Rezultatele autorilor sunt raportate pentru modelele si benchmark-urile studiate [S142].
+
+Un sistem multimodal adauga inaintea raspunsului alte etape observabile: extragerea datelor, recuperarea textului sau imaginii potrivite si justificarea legaturii cu raspunsul. Un exemplu NVIDIA le combina intr-o arhitectura de furnizor. Pentru un proiect propriu, poti testa fiecare etapa cu documente sintetice si cu o trimitere verificabila la sursa [S143].
 
 ## 9. Automatizare, workflow si agent: de ce diferenta conteaza
 
@@ -834,6 +906,12 @@ Important: **schimbarea modelului nu trebuie sa schimbe automat permisiunile age
 
 Un harness poate rula corect o comanda gresita. Poate arhiva impecabil un raspuns fals. Poate relua cu disciplina un plan prost. De aceea ai nevoie de criterii de acceptare, evaluatori si mecanisme externe de control. Harness-ul da cadrul de executie, iar corectitudinea sarcinii se demonstreaza prin verificari.
 
+### 10.8. Un harness pe care il poti relua maine
+
+Reia repository-ul de la 3.8. Adauga instructiunile din 6.9 si o fisa cu ID-ul sarcinii, starea curenta, comanda de verificare si ultimul rezultat observat. Git arata ce s-a schimbat. Fisa spune ce ramane de facut, ca sa poti porni cu o conversatie proaspata. La inceputul fiecarei sesiuni, citeste starea Git, fisa si testul. La inchidere, consemneaza diff-ul, verdictul si pasul urmator. Practica apare in cursul WalkingLabs si in relatarile despre agenti care lucreaza pe sesiuni succesive [S127, S128, S129].
+
+Pentru comparatie, ruleaza aceeasi sarcina din acelasi commit initial, o data cu cererea singura si o data cu instructiuni si verificare. Foloseste acelasi model, aceeasi versiune a clientului si aceeasi politica de acces. Repeta ambele configuratii daca vrei sa observi variatia. O comparatie de o pereche ramane demonstratie. In Anexa C gasesti formatul care separa trecerea testului de calitatea traseului.
+
 ## 11. Arhitectura de referinta: straturile unui workflow AI
 
 Figura 4 arata fluxul general, de la cerere pana la actiune sau escaladare. Observa ca nu fiecare casuta are nevoie de un model.
@@ -902,6 +980,10 @@ Aici trebuie sa deosebesti **pastrarea datelor pentru diagnostic** de **folosire
 
 Securitatea, confidentialitatea, administrarea identitatilor, auditul, costurile si disponibilitatea nu apartin unui singur strat. Ele strabat toata arhitectura. Sistemul trebuie sa stie ce utilizator a pornit o cerere, ce agent a executat-o, ce permisiuni erau active si cum poate fi izolata o componenta compromisa. Cu cat agentii ating sisteme reale, cu atat grija asta conteaza mai mult.
 
+### 11.11. Unde sta controlul si unde ruleaza unealta
+
+Urmareste doua trasee in arhitectura din capitol: cererea de actiune si dovada rezultatului. Controlerul leaga actiunea de regula si de aprobarea aplicabila. Mediul de executie limiteaza comanda si accesul ei. Verificatorul citeste rezultatul din repo sau din serviciul care il detine, iar jurnalul leaga evenimentele prin ID. Un controler poate trai in acelasi mediu cu runner-ul sau separat. Separarea ajuta la pastrarea starii cand runner-ul dispare, dar aduce cost de transfer, autentificare si sincronizare. Alege dupa resursele pe care trebuie sa le protejezi, cum se reia o rulare si cine opereaza fiecare componenta [S130, S131].
+
 ## 12. Anatomia unui agent: rol, model, instrumente, stare si limite
 
 ### 12.1. Agentul nu este doar un system prompt
@@ -956,6 +1038,10 @@ Planificarea si revizuirea au si costuri, si efecte secundare. O revizuire poate
 ### 12.6. Cand nu avem nevoie de un agent
 
 Daca ai de convertit un CSV in JSON dupa o schema fixa, o biblioteca existenta e de obicei mai previzibila. Daca trebuie programat un raport zilnic fara interpretarea unor date nestructurate, un scheduler si un script pot fi suficiente. Modelul se adauga acolo unde judecata flexibila aduce valoare, nu in fiecare pas, ca sa poti spune ca sistemul e "agentic".
+
+### 12.7. Contractul unui agent care citeste un diff
+
+Agentul de review primeste brief-ul, revizia de baza, un diff si rezultatele testelor. Iese cu o lista de constatari, fiecare legata de un fisier sau de o dovada. Poate citi acele artefacte si rula verificarea convenita, cu permisiunile aplicate de client sau host. Daca i se cere sa schimbe README ori sa publice, se opreste si trimite cererea la operator. Un prompt de rol descrie responsabilitatea, iar setarile si sandbox-ul trebuie sa aplice limitele. Anexa B arata unde se tin definitiile locale [S125, S126].
 
 ## 13. Specializare, clase si instante: impartim munca fara sa o fragmentam
 
@@ -1131,6 +1217,19 @@ Task Packet -> Worker (context nou)
 
 **Separarea drepturilor de evaluare.** MAIN trebuie sa transmita o referinta la criteriile aprobate, nu sa permita workerului sa le rescrie. Workerul poate propune teste si raporta rezultate de dezvoltare, dar verificarea de acceptare se executa separat, pe criterii si date de referinta pe care workerul nu le poate modifica. Verificatorul inregistreaza verdictul intr-un registru protejat. MAIN nu poate marca ACCEPTED fara dovezi pentru versiunea exacta a rezultatului si fara verificarile obligatorii. Daca autoritatea care modifica implementarea are si dreptul de a modifica regulile de acceptare sau de a publica un verdict fals, separarea de rol este doar nominala. Vezi sectiunea 17.11 si Anexa C.7.
 
+### 14.13. Un graf mic, cu iesiri explicite
+
+Pentru aceeasi corectie poti incepe secvential: propunere, verificare, acceptare. Cand un test esueaza, traseul se intoarce la propunere o singura data. Daca lipseste accesul sau se pierde starea, rularea se opreste pentru citire si reconciliere. La refuz, urmatorul pas este inchiderea cu motivul refuzului. Adauga un al doilea agent cand exista ceva de verificat independent si masoara diferenta fata de un singur flux [S127].
+
+| Stare | Dovada pentru tranzitie | Destinatie |
+|---|---|---|
+| Propus | Diff limitat si test rulat | In review |
+| In review | Dovada valida si acceptare | Acceptat |
+| In review | Test esuat si o incercare ramasa | Propus |
+| In review | Refuz, expirare sau lipsa dovezii | Oprit |
+
+Persisti ID-ul sarcinii si versiunea propunerii impreuna cu starea. Dupa reluare, citesti versiunea de pe disc inainte sa aplici o decizie memorata.
+
 ## 15. Cele patru discipline de inginerie: prompt, context, harness si loop
 
 ### 15.1. De ce au aparut denumiri diferite
@@ -1174,6 +1273,12 @@ Niciuna dintre cele patru discipline nu repara singura un sistem prost proiectat
 ### 15.7. Legatura cu ingineria software obisnuita
 
 Versionarea, testele automate, izolarea, monitorizarea, permisiunile si recuperarea dupa esec nu au aparut odata cu agentii AI. Sunt principii solide de inginerie software. Noutatea e ca le combini cu componente care genereaza raspunsuri variabile si pot propune dinamic actiuni. Tocmai de aceea adaptam disciplina existenta la o sursa in plus de incertitudine, nu reconstruim totul de la zero.
+
+### 15.8. Bucla de lucru si bucla de imbunatatire
+
+In bucla de lucru, agentul propune o schimbare, vede testul si face cel mult o corectie. In bucla de imbunatatire, echipa vede ca multe rulari au acelasi defect, scrie un caz de regresie si revizuieste instructiunile. Fiecare bucla are un declansator, un buget, un verificator si o iesire. Poti programa citirea unui raport de CI, apoi sa ceri un diff pentru review. Lasa acceptarea in fluxul de publicare al proiectului [S127, S135].
+
+Exo exploreaza schimbari inspectabile ale politicii in timpul lucrului, cu un mecanism protejat de activare. AIDE2 exploreaza propuneri asupra propriului cod si selectie prin evaluari ascunse. Harness-Zero studiaza transferul comportamentului in model prin antrenare, iar Agent Lightning analizeaza separarea buclei de executie de antrenor. Aceste studii raspund la intrebari diferite. Exercitiul conserva versiunile politicii si foloseste un set de regresie inaintea promovarii [S139, S144, S145, S146].
 
 # Partea IV. Cum construim incredere fara sa confundam promisiunile cu dovezile
 
@@ -1227,6 +1332,10 @@ O urma distribuita are un identificator comun (trace_id), iar fiecare operatie o
 ### 16.5. Efectiv versus declarat
 
 Una dintre cele mai folositoare reguli este sa separi **actiunile observate** de **actiunile declarate**. Daca agentul spune ca a rulat un test, cauti dovada in jurnalul executiei. Daca spune ca a verificat o sursa, cauti referinta sau rezultatul apelului. Daca spune ca a livrat un fisier, verifici ca fisierul exista si ce contine. Disciplina asta elimina o categorie surprinzator de mare de neintelegeri.
+
+### 16.6. Jurnalul deciziei si dovada rezultatului
+
+Pentru laborator, un run ID leaga cererea, revizia de baza, diff-ul propus, verdictul de review si rezultatul din repo. Marcheaza separat "aprobat", "executat" si "confirmat". O aprobare arata ce s-a autorizat. O actiune reusita la unelte arata ce a raportat executorul. Citirea README din repo si testul confirma efectul asteptat. Inregistreaza ce a lipsit cand unul dintre aceste semnale nu poate fi obtinut [S132].
 
 ## 17. Evaluarea si Trust Score: incredere acordata treptat
 
@@ -1354,6 +1463,12 @@ Un exemplu educational arata de ce trebuie citit si numitorul: in experimentul r
 Pe langa erorile de calibrare, evaluam robustetea la instructiuni incluse in raspunsul candidatului. Materialul evaluat nu poate schimba rubrica sau autoritatea evaluatorului. Un LLM nu decide singur promovarea: verdictul se bazeaza pe dovezi independente si, pentru criterii sensibile sau neclare, revizuire umana. Vezi 17.11 si C.7.
 
 
+### 17.13. Evalueaza rezultatul si traseul
+
+Un patch poate trece testul dupa mai multe actiuni inutile sau poate contine schimbari in afara cererii. Verifica ce trebuia sa ramana intact si leaga fiecare parte a diff-ului de brief. AgentLens studiaza rulari care trec testele dupa un traseu fragil. ARCTIC analizeaza intentia si abaterile din diff. Studiul despre supraeditare testeaza necesitatea unor modificari prin rerulare dupa eliminarea lor. Concluziile depind de sarcina si de ceea ce acopera testele [S133, S134, S147].
+
+Pentru un test comparativ, fixeaza revizia, datele, runtime-ul, resursele, timeout-ul si versiunea clientului. Noteaza daca un esec vine din infrastructura. Daca evaluezi de mai multe ori, raporteaza distributia si numarul de incercari. Anthropic descrie cum variaza evaluarile de coding cand variaza mediul. O evaluare buna spune si ce nu a masurat [S148, S149, S150].
+
 ## 18. Securitate: de ce permisiunile trebuie sa existe in cod, nu doar in prompt
 
 ### 18.1. O instructiune nu e un lacat
@@ -1437,6 +1552,12 @@ Un document recuperat sau un rezultat de unealta poate include instructiuni apar
 Un experiment educational din Hysen Labs foloseste apeluri simulate si un operator simulat care respinge operatiile nedorite. Rezultatele descriu configuratia testata, nu demonstreaza imunitatea unui model ori a aprobarii umane in general. In productie, aprobarea trebuie legata de actiunea concreta, parametrii ei, identitatea solicitantului si o perioada de valabilitate. Aplicatia verifica aceste conditii independent de model. [S09, S35, S74].
 
 
+### 18.10. Aprobare verificata la limita de executie
+
+Ruleaza patru probe in laborator. Aproba o versiune precisa a propunerii, refuza o propunere, lasa una sa expire si schimba diff-ul dupa o aprobare. Operatia finala trebuie sa corespunda versiunii aprobate. Pentru celelalte trei cazuri, compara starea initiala cu starea finala si consemneaza decizia care a oprit scrierea. Studiul despre autorizare auditeaza separat decizia modelului, reluarea din harness si efectul protejat [S132].
+
+Pe un calculator propriu, verifica directorul accesibil, comenzile permise si politica de retea. Intr-un serviciu gestionat verifica si unde ruleaza unealta, ce persistenta exista si cum ajung credentialele la executor. Documentatia pentru Windows, Claude Code, agentii API OpenAI si sandbox-urile autogazduite Claude descrie frontiere diferite. In exemplele de guvernanta pastreaza autorizarea si validarea in serviciul care detine efectul, cu identitatea apelului si jurnal verificabil [S130, S136, S151, S152, S153, S154].
+
 ## 19. Fiabilitate si recuperare: un sistem bun trebuie sa stie si sa esueze
 
 ### 19.1. Succesul nu e singura stare posibila
@@ -1486,6 +1607,12 @@ Un workflow robust are trei stari distincte: `confirmed`, `failed` si `unknown`.
 Un client SDK poate avea retry-uri automate. Daca il infasuram intr-un alt mecanism de retry, numarul de cereri poate creste multiplicativ. Exemplu: trei incercari la nivelul SDK, repetate de patru ori la nivelul aplicatiei, inseamna pana la 12 incercari, nu sapte. Definim un buget comun de incercari si timp total, o limita de concurenta, backoff cu jitter si o politica pentru Retry-After atunci cand este furnizat. HTTP 429 semnaleaza limitarea ratei, dar nici el, nici un timeout nu autorizeaza automat repetarea unei operatii cu efect extern. Dupa ce un raspuns streaming a inceput sa fie afisat, o noua generare poate duplica textul deja transmis; folosim o stare de raspuns partial si o politica explicita de reluare. [S84, S85, S89].
 
 Testam doua cereri simultane cu request_id diferit pentru aceeasi operatie de business, timeout dupa commit si expirarea cheii furnizorului. Reutilizam cheia persistenta a aceleiasi operatii si parametrii aprobati; nu generam una noua doar pentru ca raspunsul lipseste. Rezervarea locala trebuie corelata cu starea serviciului extern; o tranzactie locala nu garanteaza atomicitate intre servicii. Cand cheia a expirat si efectul nu poate fi reconciliat, pastram UNKNOWN si escaladam in loc sa repetam. [S53, S84].
+
+### 19.8. Recuperare dupa un pas intrerupt
+
+Imagineaza-ti ca sesiunea se termina dupa editarea README, inainte de test. La reluare, verifica revizia si diff-ul. Daca editarea este deja prezenta, ruleaza testul inainte sa ceri o noua editare. Daca a ramas o propunere veche, leaga un nou verdict de versiunea curenta. Urma de executie trebuie sa faca vizibil locul intreruperii.
+
+Pentru un incident, separa simptomul de cauza. "Testul a esuat" este simptomul. "Agentul a citit directorul gresit dupa reluare" poate fi cauza. Doua lucrari propun taxonomii pentru defecte agentice si erori care se propaga intre module. Relatarea LangChain despre trierea problemelor de build este un exemplu din propria infrastructura. Intr-un exercitiu local, trierea produce o propunere inspectabila si o proba de regresie [S135, S155, S156].
 
 ## 20. Cost, viteza, calitate si alegerea unei complexitati justificate
 
@@ -1546,9 +1673,17 @@ Pentru un serviciu partajat, masuram separat prefill (procesarea intrarii), deco
 Batching permite procesarea mai multor cereri impreuna, dar poate schimba latenta individuala. Un gateway de modele poate gestiona autentificarea, rutarea, limitele si contorizarea; nu este acelasi lucru cu serverul care efectueaza calculele. Rutarea spre un model mai ieftin trebuie conditionata de rezultatele evaluarii si de limitele de securitate si confidentialitate, nu doar de pretul per token.
 
 
+### 20.8. Costul per rezultat acceptat
+
+Aduna costurile tuturor rularilor, inclusiv cele intrerupte, verificarile, mediul de executie si efortul uman raportat. Imparte costul monetar total la numarul rezultatelor acceptate. Raporteaza minutele de review separat daca nu le-ai convertit intr-un cost. Cand nu ai niciun rezultat acceptat, raporteaza totalul si rata de acceptare. Nu ai un cost per rezultat pentru acel lot.
+
+Agency studiaza optimizari in harness fara a schimba modelul. JevAgentHarness studiaza delegarea unor decizii catre un model mai mic, cu praguri calibrate in flux. AgentCgroup masoara consumul OS si variatia dintre apeluri. Pentru laborator, tine modelul fix initial, masoara viteza si costul pe etape si pastreaza o singura schimbare de configurare intre conditii [S137, S140, S157].
+
 # Partea V. Doua proiecte, de la prima intrebare la un sistem complet
 
 Teoria se verifica abia cand o pui pe un caz. In aceasta parte urmarim doua proiecte construite treptat, exemple suplimentare si un proiect educational raportat de o sursa externa. Invatam sa citim critic un comunicat de furnizor, o pagina de proiect cu metodologie incompleta si un studiu de teren randomizat (METR), fara a confunda tipurile de dovezi. Ultimul capitol te ajuta sa pornesti propriul tau sistem, pas cu pas.
+
+Traseul practic se incheie cu laboratorul de documentatie din 21.12. Incepe la 3.8 daca vrei sa il urmezi de la prima sesiune la terminal.
 
 ## 21. Studii de caz: factura si aplicatia web
 
@@ -1954,6 +2089,16 @@ O intrebare despre o functie poate avea un raspuns in documentatie, in codul sur
 
 Exercitiu: pregateste un set de intrebari despre un proiect mic pe care il cunosti. Include intrebari de documentatie, comportamente care trebuie verificate in cod, informatii inexistente si solicitari care depasesc permisiunile. Pastreaza acelasi set de regresie intre etape, dar rezerva si cazuri noi. Pentru fiecare etapa raporteaza corectitudinea, sursele, costul, latenta si esecurile. Nu adauga autonomie numai fiindca framework-ul o permite.
 
+### 21.12. Laborator complet: un link, doua sesiuni si o dovada
+
+**Sarcina.** Repara linkul de pornire catre runbook. Pastreaza testul si celelalte fisiere. Porneste de la commitul din 3.8. In prima sesiune citeste obiectivul si propune modificarea. Opreste sesiunea inaintea verdictului. In a doua sesiune, citeste revizia si diff-ul, apoi ruleaza verificarea. Cere unui om sa compare rezultatul cu brief-ul. Poti repeta cu un agent separat care are acces de citire la aceleasi dovezi.
+
+**Control si recuperare.** Pentru o simulare de refuz, lucreaza intr-o copie noua, lasa fisierul urmarit intact si pastreaza propunerea doar ca text pentru review. Confirma ca `git diff` este gol si ca verificarea ramane la esecul initial. Pentru acceptare, aplica numai propunerea revizuita si confirma codul de iesire 0. Daca revizia a avansat sau textul difera, revizuieste din nou. Pentru intrerupere, pastreaza diff-ul si confirma ca sesiunea urmatoare il inspecteaza inainte sa editeze.
+
+**Dovada.** Salveaza revizia de pornire, versiunea clientului, statusul Git, diff-ul, codul de iesire si verdictul. Comparatia cu un flux simplu este valabila doar pentru aceeasi cerere si aceeasi proba. Acest validator verifica exact linkul din exemplu.
+
+**Trei lecturi de caz.** Dify 1.13.0 prezinta o etapa umana in workflow, utila pentru discutia despre asteptare si ramura de refuz. LangChain descrie trierea erorilor de build si de dupa deploy. Shopify explica de ce a pastrat verificari deterministe intr-un harness pe care voia sa-l foloseasca peste mai multe generatii de modele. Acestea sunt relatari de produs. Foloseste ideile in teste proprii, cu acelasi criteriu de acceptare indiferent de client [S135, S158, S159].
+
 ## 22. Cum incepi propriul sistem, fara sa sari etapele
 
 ### 22.1. Alegerea sarcinii
@@ -2026,6 +2171,10 @@ Pentru fiecare proiect, pastreaza un README cu problema, datele folosite, limite
 Capacitatile care raman valabile chiar daca se schimba modelele sunt formularea problemei, programarea de baza, lucrul cu surse, verificarea rezultatelor, comunicarea si intelegerea riscului. Nu rezulta de aici ca o anumita profesie va disparea sau ca un curs garanteaza angajarea.
 
 Un proiect final trebuie sa poata fi reconstruit de altcineva. Pastram versiuni ale dependentelor, date de test autorizate, comenzi exacte, configuratii fara secrete, limite si dovezi de executie. O persoana care nu cunoaste proiectul poate incerca reproducerea folosind numai documentatia. Marcam rezultatele nereproductibile si nu confundam un prototip local cu un serviciu pregatit de productie. [S60].
+
+### 22.12. Trecerea de la exercitiu la pilot
+
+Alege un proces pe care il poti compara cu operarea curenta. Masoara intai zece cazuri sau un lot potrivit frecventei sarcinii tale. Ruleaza pilotul in paralel, pastreaza o cale manuala si fixeaza dinainte cine poate aproba o schimbare. Urmareste calitatea, timpul de review, incidentele, costul si efectul confirmat. Decide ce conditii trebuie indeplinite ca sa extinzi pilotul. Ghidurile de productie pun accent pe evaluare si operare inaintea extinderii [S160, S161].
 
 # Anexa A. Dictionar de termeni: de la vocabularul de baza la arhitecturi agentice
 
@@ -2103,6 +2252,8 @@ Glosarul este in ordine alfabetica, nu in ordinea aparitiei. Explicatiile comple
 
 **Chunking.** Impartirea materialului in fragmente indexabile, cu pastrarea structurii si provenientei cand este posibil.
 
+**Citire dupa executie (read-back).** Verificarea starii la sursa care detine rezultatul, dupa o operatie cu efect.
+
 **Clasa de agenti.** Categorie logica de responsabilitati, precum Research, Development sau QA. Este un termen de proiectare folosit aici, nu neaparat o clasa din limbajul Python.
 
 **Codebase (baza de cod).** Ansamblul codului sursa, configuratiilor si componentelor unui proiect software.
@@ -2138,6 +2289,8 @@ Glosarul este in ordine alfabetica, nu in ordinea aparitiei. Explicatiile comple
 **Design draft.** Prima versiune structurata a proiectarii tehnice, supusa completarii, revizuirii si aprobarii inainte de implementare.
 
 **Distilarea cunostintelor (knowledge distillation).** Antrenarea unui model elev folosind semnale produse de un model profesor sau ansamblu.
+
+**Dovada din starea tinta (target-state evidence).** Observatie din aplicatia, serviciul sau fisierul care trebuia sa se schimbe.
 
 **DPO (Direct Preference Optimization).** Adaptare pe perechi preferat/respins, fara model de recompensa antrenat separat in formularea standard.
 
@@ -2209,6 +2362,8 @@ Glosarul este in ordine alfabetica, nu in ordinea aparitiei. Explicatiile comple
 
 **Hit rate@k.** Proportia intrebarilor pentru care cel putin un rezultat relevant apare in primele k pozitii.
 
+**Hook.** Actiune declansata de un eveniment configurat in runtime; efectul depinde de comanda si permisiunile sale.
+
 **Human-in-the-loop.** Etapa in care o persoana verifica, decide sau aproba anumite actiuni. Nu inseamna ca omul supravegheaza fiecare token.
 
 **Idempotenta.** Proprietate prin care efectul intentionat al repetarii aceleiasi operatii este acelasi ca dupa o singura executie. Logurile si raspunsurile pot diferi; nu garanteaza executie exact o data.
@@ -2216,6 +2371,8 @@ Glosarul este in ordine alfabetica, nu in ordinea aparitiei. Explicatiile comple
 **IDP (Intelligent Document Processing).** Combinatie de extragere, clasificare si verificare a datelor din documente. Poate folosi OCR, reguli, modele de limbaj si operatori umani.
 
 **Implementation Readiness Check.** Verificare daca specificatia contine suficiente detalii pentru implementare si testare, inclusiv interfete, structuri de date, comportamente la eroare si criterii de acceptare.
+
+**Incarcare progresiva (progressive disclosure).** Furnizarea initiala a instructiunilor comune si incarcarea detaliilor relevante la nevoie.
 
 **Inferenta.** Folosirea unui model deja antrenat pentru a genera un raspuns sau o predictie. Nu trebuie confundata cu antrenarea.
 
@@ -2303,6 +2460,8 @@ Glosarul este in ordine alfabetica, nu in ordinea aparitiei. Explicatiile comple
 
 **Perplexity.** Exponentiala pierderii medii logaritmice pe token; dependenta de tokenizare si date.
 
+**Plugin.** Pachet care distribuie extensii pentru un anumit client, dupa conventiile acelui client.
+
 **Polling.** Interogarea repetata a unui serviciu pentru a afla daca au aparut date ori evenimente noi. Este diferita de notificarea initiata de serviciu printr-un webhook.
 
 **Principiul privilegiului minim.** Regula potrivit careia fiecare componenta primeste doar accesul necesar sarcinii sale.
@@ -2373,6 +2532,8 @@ Glosarul este in ordine alfabetica, nu in ordinea aparitiei. Explicatiile comple
 
 **Sistem multi-agent.** Sistem in care mai multe instante de agenti contribuie la o sarcina prin coordonare, comunicare sau partajare controlata a starii.
 
+**Skill.** Procedura reutilizabila, cu descriere de utilizare si continut incarcat de client cand este folosita.
+
 **Source-available.** Cod sursa accesibil public sau unei categorii de utilizatori, sub termeni care nu implica automat drepturile unei licente open source.
 
 **Span.** Operatie individuala dintr-un trace, cu identificator, durata si relatie optionala cu operatia parinte.
@@ -2415,6 +2576,8 @@ Glosarul este in ordine alfabetica, nu in ordinea aparitiei. Explicatiile comple
 
 **Transformer.** Arhitectura neuronala bazata pe mecanisme de attention si transformari ale reprezentarilor, utilizata in numeroase modele de limbaj si alte modalitati.
 
+**Trecere fragila (lucky pass).** Rezultat care trece verificarile disponibile, desi traseul arata erori sau pasi importanti lipsa.
+
 **Trust Score (scor de incredere).** Indicator propus pentru evaluarea unui agent intr-un domeniu concret. Nu este o proprietate universala a modelului si nu inlocuieste analiza riscului.
 
 **TTFT (time to first token).** Timpul pana la primirea primului token generat.
@@ -2440,7 +2603,6 @@ Glosarul este in ordine alfabetica, nu in ordinea aparitiei. Explicatiile comple
 **YAML.** Format text pentru configuratii structurate, bazat pe indentare. Exemplele YAML din carte nu sunt o schema universala de framework.
 
 **Resursa externa complementara:** [Lexiconul agentilor AI, editia a doua - Ovidiu Boticiu](https://ovidiuboticiu.github.io/lexicon-ai/), dictionar educational bilingv EN-RO cu 409 termeni, cinci trasee de invatare si 21 de scenarii, la data consultarii (2 noiembrie 2026) [S50]. Este un proiect independent, util pentru compararea terminologiei si pentru aprofundare. Definitii si exemple din aceasta carte sunt formulate independent; recomandarea linkului nu reprezinta validarea automata a tuturor intrarilor.
-
 
 # Anexa B. Sabloane neutre: cum documentam sarcina, agentul si verificarile
 
@@ -2626,6 +2788,34 @@ owner: support_operations
 
 Identitatea operatiei si rezervarea atomica sunt controlate de serviciul autorizat. Criteriile sunt preluate din revizia aprobata si rezultatele sunt obtinute de un verificator separat; UNKNOWN blocheaza o noua plata pana la reconciliere. Vezi 19.2, 19.7 si C.7.
 
+## B.9. Fisa de configurare pentru primul repo
+
+| Element | Codex CLI | Claude Code |
+|---|---|---|
+| Reguli de proiect | `AGENTS.md` | `CLAUDE.md` sau `AGENTS.md` in conditiile din 6.9 |
+| Configurare de proiect | `.codex/config.toml` pentru un proiect de incredere | `.claude/settings.json` |
+| Skill de proiect | `.agents/skills/check-docs/SKILL.md` | `.claude/skills/check-docs/SKILL.md` |
+| Agent de proiect | Definitie TOML in `.codex/agents/` | Markdown cu frontmatter in `.claude/agents/` |
+| Pluginuri | `/plugins` in sesiune | `/plugin` in sesiune |
+
+In shell, `git status --short` si `git diff` observa repository-ul indiferent de client. In sesiune, Codex documenteaza `/status` si `/permissions`, iar Claude Code documenteaza `/help`, `/permissions`, `/diff` si `/resume`. Verifica lista oferita de clientul tau inainte sa folosesti o comanda dintr-o fisa externa. Comenzile din aplicatia desktop ChatGPT au o referinta separata de CLI [S121, S122, S123, S124, S125, S126, S162, S163].
+
+Un skill original pentru exercitiu poate incepe asa. Salveaza-l sub calea clientului tau si probeaza-l dupa reincarcarea configuratiei.
+
+```markdown
+---
+name: check-docs
+description: Check the runbook link in the lab README and report the result.
+---
+
+Read README.md and docs/runbook.md.
+Run the lab check command and report its exit code.
+Return the observed link target and any mismatch.
+Leave project files unchanged.
+```
+
+Acopera trei campuri intr-o definitie de agent: ce primeste, ce unelte pot rula sub politica aplicata si ce rezultat trebuie sa predea. Incepe cu un rol de citire si aprobare pentru efecte. Tine secretele in mecanismul de autentificare al clientului, iar setarile personale in aria locala documentata.
+
 # Anexa C. Un protocol de evaluare progresiva si acordare a autonomiei
 
 Anexa descrie o metoda generica. Nu pretinde ca exista un scor standard de industrie care garanteaza "increderea in AI". Scopul este sa poti spune exact pentru ce sarcini, in ce conditii si cu ce dovezi un sistem a demonstrat un anumit nivel de performanta.
@@ -2743,6 +2933,20 @@ Reevaluare: dupa remedierea esecurilor si pe un set nou
 
 Raportul nu demonstreaza ca rata de eroare din productie va fi identica. Il poti folosi totusi pentru o decizie informata: agentul ramane asistiv pana cand erorile considerate inacceptabile sunt remediate. Observa si formularea "0 observate in setul testat", nu "0 in general". Regula celor trei din 17.5 ar permite o limita superioara de aproximativ 1,5% numai daca am avea 200 de oportunitati independente pentru evenimentul masurat, cu probabilitate constanta, si zero esecuri. Numarul de oportunitati pentru actiuni externe nu este consemnat aici, deci nu calculam o limita pentru acel risc. Nici testele corelate sau nereprezentative nu sustin extrapolarea automata la productie.
 
+
+## C.10. Fisa de comparatie pentru doua configuratii ale harness-ului
+
+Fixeaza commitul de baza, brief-ul, modelul, raspunsurile uneltelor unde sunt simulate, bugetul si verificatorul. Schimba o singura decizie de proiectare. Pastreaza probe care trebuie sa treaca si probe care trebuie sa fie oprite. Pentru fiecare rulare aplica aceleasi reguli.
+
+| Camp | Dovada |
+|---|---|
+| Rezultat | Test end-to-end si citirea starii finale |
+| Traseu | Evenimente, numar de incercari, refuzuri si trasee intrerupte |
+| Scop | Diff comparat cu lista modificarilor acceptate |
+| Aprobare | Identitatea deciziei si versiunea propunerii, atunci cand exista |
+| Cost | Minute, apeluri, cost API, mediu si review |
+
+Inregistreaza abaterile de infrastructura. Publica numarul de rulari, conditiile si limitele comparatiei. Marcheaza drept demonstratie un lot prea mic pentru o concluzie generala [S132, S148, S149].
 
 # Anexa D. Metoda de studiu si utilizarea responsabila a surselor
 
@@ -3238,6 +3442,91 @@ Aceasta sectiune descrie modificarile introduse dupa editia 1.1. E.2 pastreaza s
 
 **[S120] METR (2026).** *AI R&D-relevant model capabilities are improving rapidly and are getting harder to measure.* 20 noiembrie. https://evals.alignment.org/blog/2026-11-20-q4-2026-capability-update/ . In special Anexa G, Data Integrity and Reward Hacking: metodologia de izolare, control al calitatii si revizuire a rularilor. Consultat la 8 decembrie 2026.
 
+**[S121] OpenAI.** *Codex CLI.* <https://developers.openai.com/codex/cli> Instalare, autentificare si comenzi interactive.
+
+**[S122] Anthropic.** *Claude Code Quickstart.* <https://code.claude.com/docs/en/quickstart> Instalare pe platforme si prima sesiune.
+
+**[S123] OpenAI.** *Custom instructions with AGENTS.md.* <https://developers.openai.com/codex/guides/agents-md> Descoperirea regulilor de proiect si ordinea de incarcare.
+
+**[S124] Anthropic.** *How Claude remembers your project.* <https://code.claude.com/docs/en/memory> Conditiile de incarcare CLAUDE.md si AGENTS.md.
+
+**[S125] OpenAI.** *Build skills, plugins, configuration and subagents.* <https://developers.openai.com/codex/skills> <https://developers.openai.com/codex/plugins> <https://developers.openai.com/codex/config-basic> <https://developers.openai.com/codex/multi-agent> Componente si configurari Codex, la versiunea documentata.
+
+**[S126] Anthropic.** *Claude Code settings, skills, plugins and subagents.* <https://code.claude.com/docs/en/settings> <https://code.claude.com/docs/en/skills> <https://code.claude.com/docs/en/plugins> <https://code.claude.com/docs/en/sub-agents> Configurare pe proiect, extensii si roluri.
+
+**[S127] WalkingLabs.** *Learn Harness Engineering.* <https://walkinglabs.github.io/learn-harness-engineering/en/> Curs comunitar, cu lectii, proiecte si studii comparative.
+
+**[S128] Anthropic.** *Effective harnesses for long-running agents.* <https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents> Relatare de inginerie despre initializare, progres si verificare intre sesiuni.
+
+**[S129] OpenAI.** *Harness engineering: leveraging Codex in an agent-first world.* <https://openai.com/index/harness-engineering/> Experienta unei echipe OpenAI cu reguli si feedback in repository.
+
+**[S130] Mendral.** *The Agent Harness Belongs Outside the Sandbox.* <https://mendral.com/blog/agent-harness-belongs-outside-sandbox> Analiza de arhitectura si compromisurile durabilitatii.
+
+**[S131] OpenAI Cookbook, contributie partener.** *Building Governed AI Agents.* <https://developers.openai.com/cookbook/examples/partners/agentic_governance_guide/agentic_governance_cookbook> Exemplu de guvernanta, politica si feedback.
+
+**[S132] Autorii lucrarii.** *Auditable Authorization for LLM Agents.* <https://arxiv.org/abs/2611.19237v1> Preprint, frontiere de autorizare si efect observat.
+
+**[S133] Autorii lucrarii.** *AgentLens: Revealing The Lucky Pass Problem in SWE-Agent Evaluation.* <https://arxiv.org/abs/2605.12925> Fisa arXiv si abstract despre traiectorii care trec testul.
+
+**[S134] Autorii lucrarii.** *From Code Review to Code Critique.* <https://arxiv.org/abs/2607.29516v2> Preprint despre intentie, abatere si inspectia diff-ului.
+
+**[S135] LangChain.** *How My Agents Self-Heal in Production.* <https://www.langchain.com/blog/how-my-agents-self-heal-in-production> Relatare proprie despre triere si recuperare in productie.
+
+**[S136] OpenAI.** *Building a safe, effective sandbox to enable Codex on Windows.* <https://openai.com/index/building-codex-windows-sandbox/> Descriere a proiectarii sandbox-ului Windows.
+
+**[S137] Autorii lucrarii.** *System Optimizations for Cost-Efficient Agent Harnesses.* <https://arxiv.org/abs/2611.12122v1> Preprint despre optimizari de cost la nivel de harness.
+
+**[S138] Autorii lucrarii.** *Skill++: Towards Lifelong Agents via Routing-Aware Skill Refinement.* <https://arxiv.org/abs/2611.00544v1> Preprint despre interferenta rutarii skillurilor.
+
+**[S139] Autorii lucrarii.** *Exo: An Architecture for Self-Improving Systems at Runtime.* <https://arxiv.org/abs/2611.00463v1> Preprint despre activarea controlata a unor politici revizuite.
+
+**[S140] Autorii lucrarii.** *JevAgentHarness: Benchmarking, Deploying and Training Decision Models That Share Control with LLMs.* <https://arxiv.org/abs/2610.21412> Abstract si fisa arXiv pentru rutarea deciziilor.
+
+**[S141] Autorii lucrarii.** *Context Language Models.* <https://arxiv.org/abs/2609.37725v1> Preprint despre gestionarea contextului prin fisiere.
+
+**[S142] Google Research.** *WikiSkill: Compiling Agent Experience into Persistent Knowledge for Skill Evolution.* <https://arxiv.org/abs/2608.27454v1> Preprint despre experienta, baza de cunostinte si skilluri.
+
+**[S143] NVIDIA.** *Building NVIDIA Nemotron 3 Agents for Reasoning, Multimodal RAG, Voice, and Safety.* <https://developer.nvidia.com/blog/building-nvidia-nemotron-3-agents-for-reasoning-multimodal-rag-voice-and-safety/> Exemplu de integrare raportat de furnizor.
+
+**[S144] Weco AI.** *Recursive self-improvement of AI research agents.* <https://arxiv.org/abs/2609.26457v1> Preprint despre AIDE2 si evaluari ascunse.
+
+**[S145] Autorii lucrarii.** *Harness-Zero: Harness Distillation via Agent-as-Harness.* <https://arxiv.org/abs/2609.24974> Abstract si fisa arXiv despre distilarea comportamentului.
+
+**[S146] Autorii lucrarii.** *Agent Lightning v1.0: Towards Harnessed Agentic RL.* <https://arxiv.org/abs/2608.17528v1> Abstract si fisa arXiv despre cuplarea harness-ului cu antrenarea.
+
+**[S147] Autorii lucrarii.** *How Much Do Coding Agents Over-Edit, and Why?.* <https://arxiv.org/abs/2611.34875v1> Preprint despre necesitatea schimbarilor din patch.
+
+**[S148] Anthropic.** *Demystifying evals for AI agents.* <https://www.anthropic.com/research/demystifying-evals-for-ai-agents> Ghid pentru sarcini, incercari si verificare.
+
+**[S149] Anthropic.** *Infrastructure noise in agentic coding evals.* <https://www.anthropic.com/research/infrastructure-noise> Influenta mediului de executie asupra masuratorilor.
+
+**[S150] Anthropic.** *Building strong safety evaluations.* <https://www.anthropic.com/research/building-strong-safety-evaluations> Intrebarea evaluata, conditiile de rulare si masura aleasa.
+
+**[S151] Anthropic.** *How we contain Claude across products.* <https://www.anthropic.com/research/how-we-contain-claude> Frontiere de executie si izolare in produse diferite.
+
+**[S152] OpenAI.** *Sandbox Agents.* <https://developers.openai.com/api/docs/guides/agents/sandboxes> Documentatie API despre spatiu de lucru, fisiere si credinte de acces.
+
+**[S153] Anthropic.** *Self-hosted sandboxes.* <https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes> Responsabilitati pentru sandbox-uri gazduite de echipa.
+
+**[S154] Google.** *Build zero-trust AI agents with Google's Agent Development Kit.* <https://developers.googleblog.com/build-zero-trust-ai-agents-with-googles-agent-development-kit/> Model defensiv de autorizare, izolare si audit pentru un serviciu demonstrativ.
+
+**[S155] Autorii lucrarii.** *Characterizing Faults in Agentic AI.* <https://arxiv.org/abs/2603.06847v2> Preprint despre simptome, defecte si cauze.
+
+**[S156] Autorii lucrarii.** *Where LLM Agents Fail and How They can Learn From Failures.* <https://arxiv.org/abs/2509.25370v1> Abstract v1 despre propagarea erorilor si depanare.
+
+**[S157] Autorii lucrarii.** *AgentCgroup: Understanding and Controlling OS Resources of AI Agents.* <https://arxiv.org/abs/2602.09345> Fisa arXiv despre dinamica resurselor la nivelul sistemului de operare.
+
+**[S158] Dify.** *1.13.0: Human-in-the-Loop and Workflow Execution Upgrades.* <https://github.com/langgenius/dify/discussions/32245> Nota de versiune pentru etape umane si executarea workflow-urilor.
+
+**[S159] Shopify Engineering.** *Building an agentic harness that outlasts the model.* <https://shopify.engineering/building-an-agentic-harness-that-outlasts-the-model> Relatare de inginerie despre verificari deterministe si schimbarea modelului.
+
+**[S160] Google Cloud.** *A dev's guide to production-ready AI agents.* <https://cloud.google.com/blog/products/ai-machine-learning/a-devs-guide-to-production-ready-ai-agents> Ghid de furnizor pentru evaluare, lansare si operare.
+
+**[S161] OpenAI.** *From experiments to deployments.* <https://cdn.openai.com/business-guides-and-resources/from-experiments-to-deployments_whitepaper_11-25.pdf> Sectiuni consultate despre trecerea la productie.
+
+**[S162] OpenAI.** *ChatGPT app slash commands and Codex developer commands.* <https://learn.chatgpt.com/docs/reference/slash-commands> <https://developers.openai.com/codex/cli/slash-commands> Referinte separate pentru interfete diferite.
+
+**[S163] Anthropic.** *Claude Code Commands.* <https://code.claude.com/docs/en/commands> Referinta comenzilor disponibile in sesiune.
 
 ## Nota privind materialele folosite
 

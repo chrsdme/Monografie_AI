@@ -70,3 +70,7 @@ Pentru fiecare proiect, pastreaza un README cu problema, datele folosite, limite
 Capacitatile care raman valabile chiar daca se schimba modelele sunt formularea problemei, programarea de baza, lucrul cu surse, verificarea rezultatelor, comunicarea si intelegerea riscului. Nu rezulta de aici ca o anumita profesie va disparea sau ca un curs garanteaza angajarea.
 
 Un proiect final trebuie sa poata fi reconstruit de altcineva. Pastram versiuni ale dependentelor, date de test autorizate, comenzi exacte, configuratii fara secrete, limite si dovezi de executie. O persoana care nu cunoaste proiectul poate incerca reproducerea folosind numai documentatia. Marcam rezultatele nereproductibile si nu confundam un prototip local cu un serviciu pregatit de productie. [S60](../anexe/bibliografie.md#s60).
+
+## 22.12. Trecerea de la exercitiu la pilot
+
+Alege un proces pe care il poti compara cu operarea curenta. Masoara intai zece cazuri sau un lot potrivit frecventei sarcinii tale. Ruleaza pilotul in paralel, pastreaza o cale manuala si fixeaza dinainte cine poate aproba o schimbare. Urmareste calitatea, timpul de review, incidentele, costul si efectul confirmat. Decide ce conditii trebuie indeplinite ca sa extinzi pilotul. Ghidurile de productie pun accent pe evaluare si operare inaintea extinderii [S160](../anexe/bibliografie.md#s160), [S161](../anexe/bibliografie.md#s161).

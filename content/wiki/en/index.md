@@ -40,7 +40,7 @@
 <div class="tech-home tech-home-follow">
 
   <section class="tech-section" aria-labelledby="tech-explore-title">
-    <div class="tech-section-heading"><div><p class="tech-eyebrow">EXPLORE THE KNOWLEDGE BASE</p><h2 id="tech-explore-title">Build the foundations. Then the system.</h2><p>From your first model to agents, orchestration and evaluation.</p></div><a class="tech-inline-link" href="introducere/">See the recommended path <span aria-hidden="true">↗</span></a></div>
+    <div class="tech-section-heading"><div><p class="tech-eyebrow">EXPLORE THE KNOWLEDGE BASE</p><h2 id="tech-explore-title">Build the foundations. Then the system.</h2><p>From your first model to agents, orchestration and evaluation.</p></div><a class="tech-inline-link" href="partea-1/03-browser-cli-api-local/#38-prima-sesiune-intr-un-repository">First terminal lab <span aria-hidden="true">↗</span></a></div>
     <div class="tech-feature-grid">
       <a class="tech-feature" href="partea-2/">
         <span class="tech-feature-icon" aria-hidden="true">{ }</span><span class="tech-feature-number">PART II</span>

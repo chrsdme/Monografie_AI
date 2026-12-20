@@ -91,15 +91,15 @@ def gh_anchor(title):
     return t.replace(" ", "-")
 
 
-def split_blocks(body):
-    """Imparte corpul in blocuri dupa antetele H1/H2, ignorand blocurile de cod."""
+def split_blocks(body, max_level=2):
+    """Imparte corpul dupa nivelul cerut, ignorand blocurile de cod."""
     blocks = []  # dict(level, title, lines)
     cur = {"level": 0, "title": "", "lines": []}
     in_code = False
     for ln in body.split("\n"):
         if ln.strip().startswith("```"):
             in_code = not in_code
-        m = re.match(r"^(#{1,2}) (.+)$", ln) if not in_code else None
+        m = re.match(rf"^(#{{1,{max_level}}}) (.+)$", ln) if not in_code else None
         if m:
             blocks.append(cur)
             cur = {"level": len(m.group(1)), "title": m.group(2).strip(), "lines": [ln]}
@@ -176,8 +176,15 @@ def fix_images(text, new_prefix):
 
 
 # ---------------------------------------------------------------- cuprins MD
+LAB_TOC_SECTIONS = ("3.8.", "10.8.", "21.12.")
+
+
+def is_lab_toc_section(title):
+    return title.split(maxsplit=1)[0] in LAB_TOC_SECTIONS
+
+
 def build_toc_md(body):
-    blocks = split_blocks(body)
+    blocks = split_blocks(body, max_level=3)
     lines = []
     for b in blocks:
         if b["level"] == 2 and b["title"] in ("Nota editoriala", "Cum se citeste aceasta carte"):
@@ -189,6 +196,8 @@ def build_toc_md(body):
                 pass
         elif b["level"] == 2 and re.match(r"^\d+\. ", b["title"]):
             lines.append(f"  - [{b['title']}](#{gh_anchor(b['title'])})")
+        elif b["level"] == 3 and is_lab_toc_section(b["title"]):
+            lines.append(f"    - [{b['title']}](#{gh_anchor(b['title'])})")
     return "\n".join(lines)
 
 

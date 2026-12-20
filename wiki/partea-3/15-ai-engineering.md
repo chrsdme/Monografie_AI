@@ -41,3 +41,9 @@ Niciuna dintre cele patru discipline nu repara singura un sistem prost proiectat
 ## 15.7. Legatura cu ingineria software obisnuita
 
 Versionarea, testele automate, izolarea, monitorizarea, permisiunile si recuperarea dupa esec nu au aparut odata cu agentii AI. Sunt principii solide de inginerie software. Noutatea e ca le combini cu componente care genereaza raspunsuri variabile si pot propune dinamic actiuni. Tocmai de aceea adaptam disciplina existenta la o sursa in plus de incertitudine, nu reconstruim totul de la zero.
+
+## 15.8. Bucla de lucru si bucla de imbunatatire
+
+In bucla de lucru, agentul propune o schimbare, vede testul si face cel mult o corectie. In bucla de imbunatatire, echipa vede ca multe rulari au acelasi defect, scrie un caz de regresie si revizuieste instructiunile. Fiecare bucla are un declansator, un buget, un verificator si o iesire. Poti programa citirea unui raport de CI, apoi sa ceri un diff pentru review. Lasa acceptarea in fluxul de publicare al proiectului [S127](../anexe/bibliografie.md#s127), [S135](../anexe/bibliografie.md#s135).
+
+Exo exploreaza schimbari inspectabile ale politicii in timpul lucrului, cu un mecanism protejat de activare. AIDE2 exploreaza propuneri asupra propriului cod si selectie prin evaluari ascunse. Harness-Zero studiaza transferul comportamentului in model prin antrenare, iar Agent Lightning analizeaza separarea buclei de executie de antrenor. Aceste studii raspund la intrebari diferite. Exercitiul conserva versiunile politicii si foloseste un set de regresie inaintea promovarii [S139](../anexe/bibliografie.md#s139), [S144](../anexe/bibliografie.md#s144), [S145](../anexe/bibliografie.md#s145), [S146](../anexe/bibliografie.md#s146).

@@ -506,7 +506,6 @@ def internalize_wiki_links_for_pdf(html_text, site_url):
 # ----------------------------------------------------------------------- PDF
 PDF_PRINT_STYLE = pathlib.Path(__file__).with_name("pdf-print.css")
 PDF_BODY_SIZE_PT = 11
-PDF_PAGE_MARGIN = {"top": "22mm", "right": "22mm", "bottom": "24mm", "left": "22mm"}
 
 
 def verify_pdf_body_size(pdf_path):
@@ -626,13 +625,11 @@ def build_pdf(repo, md_path, out_pdf):
             pg = b.new_page()
             pg.goto(h.as_uri())
             pg.wait_for_timeout(500)
-            footer = ('<div style="font-size:8pt;width:100%;text-align:center;color:#42536d;font-family:Inter,sans-serif">'
-                      '<span class="pageNumber"></span> / <span class="totalPages"></span></div>')
-            header = ('<div style="font-size:7.5pt;width:100%;padding:0 22mm;color:#8a97a8;font-family:Inter,sans-serif">'
-                      f'{html.escape(fm.get("title", ""))} | {"edition" if english else "editia"} {html.escape(fm.get("edition", ""))}</div>')
-            kw = dict(path=str(target), format="A4", print_background=True, display_header_footer=True,
-                      header_template=header, footer_template=footer, prefer_css_page_size=True,
-                      margin=PDF_PAGE_MARGIN)
+            edition_label = "edition" if english else "editia"
+            running_title = f'{fm.get("title", "")} | {edition_label} {fm.get("edition", "")}'
+            pg.add_style_tag(content="@page { @top-left { content: "
+                             + json.dumps(running_title, ensure_ascii=False) + "; } }")
+            kw = dict(path=str(target), print_background=True, prefer_css_page_size=True)
             try:
                 pg.pdf(outline=True, tagged=True, **kw)
             except TypeError:

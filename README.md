@@ -1,3 +1,9 @@
+<div align="center">
+
+![Monografie AI](assets/git-profile/banner.svg)
+
+</div>
+
 # Monografie AI
 
 **De la conversatia cu AI la sisteme agentice verificabile**

@@ -17,11 +17,11 @@ O varianta aplicata la securitate porneste de la un buletin oficial, trece print
 
 - **Titlu:** De la conversatia cu AI la sisteme agentice verificabile.
 - **Autor:** chrsdme.
-- **Editia curenta:** 1.3.6, 20 decembrie 2026 (editia precedenta: 1.3.5).
+- **Editia curenta:** 1.3.7, 25 decembrie 2026 (editia precedenta: 1.3.6).
 - **Licenta:** MIT. Reutilizarea trebuie sa respecte conditiile licentei din depozit.
 - **Versiunea web:** https://chrsdme.github.io/Monografie_AI/
 - **Sursa editabila:** https://github.com/chrsdme/Monografie_AI
-- **Citare recomandata:** chrsdme (2026), *De la conversatia cu AI la sisteme agentice verificabile*, editia 1.3.6, 20 decembrie 2026, https://chrsdme.github.io/Monografie_AI/.
+- **Citare recomandata:** chrsdme (2026), *De la conversatia cu AI la sisteme agentice verificabile*, editia 1.3.7, 25 decembrie 2026, https://chrsdme.github.io/Monografie_AI/.
 
 Fisierul Markdown este sursa unica. Pagina web si PDF-ul se genereaza din aceeasi revizie, ca sa afiseze aceeasi editie si aceeasi data.
 
@@ -252,6 +252,15 @@ Aceasta sectiune descrie modificarile introduse dupa editia 1.1. E.2 pastreaza s
 ## E.26. Modificari de la editia 1.3.5 la 1.3.6
 
 - **Origine:** commitul `9debb4aea644`; mesaj: Monografie AI 1.3.6  ghid practic RO/EN pentru agent harnesses.
+- Continutul monografiei: modificari ale sursei Markdown canonice.
+- Documentatia web: pagini sau legaturi actualizate.
+- Publicare si verificari: modificari ale instrumentelor si pipeline-ului.
+- **Nota:** aceasta lista este generata din fisierele modificate; detaliile editoriale se verifica in diff-ul commitului indicat.
+
+
+## E.27. Modificari de la editia 1.3.6 la 1.3.7
+
+- **Origine:** commitul `e1c7813a84e1`; mesaj: Refresh the bilingual reading interface and restore 11 pt book PDFs.
 - Continutul monografiei: modificari ale sursei Markdown canonice.
 - Documentatia web: pagini sau legaturi actualizate.
 - Publicare si verificari: modificari ale instrumentelor si pipeline-ului.

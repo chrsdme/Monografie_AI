@@ -2,6 +2,8 @@
 
 ![Monografie AI](assets/git-profile/banner.svg)
 
+[![Citeste online](assets/git-profile/nav-1.svg)](https://chrsdme.github.io/Monografie_AI/) [![Contributii](assets/git-profile/nav-2.svg)](#contributii) [![Structura](assets/git-profile/nav-3.svg)](#structura)
+
 </div>
 
 # Monografie AI

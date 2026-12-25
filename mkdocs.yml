@@ -34,7 +34,7 @@ theme:
       accent: cyan
       toggle:
         icon: material/brightness-4
-        name: Revino la tema Tech intunecata
+        name: Activeaza tema intunecata
 
 extra_css:
   - stylesheets/tech.css

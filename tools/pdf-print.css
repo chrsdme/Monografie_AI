@@ -1,0 +1,228 @@
+/* Shared A4 print template for the Romanian and English editions. */
+@page {
+    size: A4;
+    margin: 22mm 22mm 24mm;
+
+    @top-left {
+        content: var(--running-title, none);
+        font: 8pt "DejaVu Sans", sans-serif;
+        color: #415365;
+    }
+
+    @bottom-center {
+        content: counter(page) " / " counter(pages);
+        font: 8pt "DejaVu Sans", sans-serif;
+        color: #415365;
+    }
+}
+
+@page :first {
+    margin-top: 0;
+    margin-bottom: 0;
+    @top-left { content: none; }
+    @bottom-center { content: none; }
+}
+
+html {
+    font-size: 11pt;
+}
+
+body {
+    margin: 0;
+    color: #202124;
+    font-family: "DejaVu Serif", serif;
+    line-height: 1.48;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+}
+
+p {
+    margin: 0 0 7pt;
+    text-align: justify;
+    orphans: 3;
+    widows: 3;
+}
+
+h1, h2, h3, h4 {
+    color: #18304a;
+    line-height: 1.22;
+    text-align: left;
+    hyphens: none;
+    break-after: avoid;
+}
+
+h1 {
+    break-before: page;
+    margin: 0 0 16pt;
+    padding-bottom: 8pt;
+    border-bottom: 1pt solid #a5b1bb;
+    font-size: 24pt;
+}
+
+h2 { margin: 22pt 0 8pt; font-size: 17pt; }
+h3 { margin: 15pt 0 6pt; font-size: 13pt; }
+h4 { margin: 11pt 0 4pt; font-size: 11pt; }
+
+a {
+    color: #1e4972;
+    text-decoration: none;
+    hyphens: none;
+    overflow-wrap: anywhere;
+}
+
+ul, ol {
+    margin: 0 0 8pt;
+    padding-left: 1.45em;
+}
+
+li {
+    margin-bottom: 2pt;
+    orphans: 3;
+    widows: 3;
+}
+
+li p, td p, th p, blockquote p, .caption, figcaption,
+h1[id^="bibliografie"] ~ p {
+    text-align: left;
+}
+
+blockquote {
+    margin: 10pt 0;
+    padding: 6pt 11pt;
+    border-left: 2pt solid #8097a9;
+    background: #f2f5f7;
+}
+
+blockquote > :last-child { margin-bottom: 0; }
+
+code {
+    font: 9pt "DejaVu Sans Mono", monospace;
+    hyphens: none;
+    overflow-wrap: anywhere;
+}
+
+pre {
+    margin: 9pt 0 11pt;
+    padding: 7pt 9pt;
+    border: .5pt solid #bbc6cf;
+    border-radius: 2pt;
+    background: #f3f5f7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font: 9pt/1.48 "DejaVu Sans Mono", monospace;
+    orphans: 3;
+    widows: 3;
+}
+
+pre code, pre code span {
+    font: inherit;
+    white-space: inherit;
+}
+
+table {
+    width: 100%;
+    margin: 9pt 0 12pt;
+    border-collapse: collapse;
+    font-size: 10pt;
+    line-height: 1.38;
+}
+
+thead { display: table-header-group; }
+tr { break-inside: avoid; }
+
+th, td {
+    border: .5pt solid #b9c4ce;
+    padding: 4pt 6pt;
+    vertical-align: top;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+th { background: #eaf0f4; }
+
+figure {
+    margin: 10pt 0 12pt;
+    break-inside: avoid;
+}
+
+img, p > svg, figure > svg {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    margin: 8pt auto 3pt;
+    break-inside: avoid;
+}
+
+p:has(> img), p:has(> svg) { break-after: avoid; }
+
+figcaption, p:has(> img) + p em, p:has(> svg) + p em {
+    color: #415365;
+    font-size: 9.5pt;
+    line-height: 1.4;
+}
+
+hr {
+    border: 0;
+    border-top: .5pt solid #afb8c1;
+    margin: 13pt 0;
+}
+
+.cover {
+    height: 296mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    break-after: page;
+}
+
+.cover .band {
+    width: 35mm;
+    height: 3pt;
+    background: #18304a;
+    margin-bottom: 24pt;
+}
+
+.cover h1 {
+    break-before: avoid;
+    margin: 0 0 13pt;
+    border: 0;
+    padding: 0;
+    font-size: 31pt;
+}
+
+.cover .sub {
+    margin-bottom: 29pt;
+    color: #415365;
+    font-size: 14pt;
+    line-height: 1.4;
+}
+
+.cover .meta { line-height: 1.65; }
+
+nav#TOC {
+    break-after: page;
+    hyphens: none;
+}
+
+nav#TOC::before {
+    content: "Cuprins";
+    display: block;
+    margin: 0 0 12pt;
+    padding-bottom: 7pt;
+    border-bottom: 1pt solid #a5b1bb;
+    color: #18304a;
+    font-size: 24pt;
+    font-weight: bold;
+}
+
+html:lang(en) nav#TOC::before { content: "Table of contents"; }
+nav#TOC ul { list-style: none; padding-left: 0; margin: 0; }
+nav#TOC ul ul { padding-left: 13pt; }
+nav#TOC li { margin: 0; font-size: 10pt; line-height: 1.45; }
+nav#TOC > ul > li { margin-top: 4pt; font-weight: bold; }
+nav#TOC > ul > li > ul > li { font-weight: normal; }
+nav#TOC a { display: flex; gap: 5pt; color: #202124; break-inside: avoid; }
+nav#TOC .t { min-width: 0; }
+nav#TOC .lead { flex: auto; min-width: 12pt; border-bottom: .5pt dotted #8996a4; margin-bottom: 4pt; }
+nav#TOC .pg { flex: none; min-width: 3ch; text-align: right; font-variant-numeric: tabular-nums; }

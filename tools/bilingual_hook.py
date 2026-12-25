@@ -95,11 +95,6 @@ def on_post_page(output, page, config):
           'width:auto;right:max(.5rem,calc((100vw - 88rem)/2 + .5rem));bottom:0;height:2.4rem;padding:0}}'
           '</style>'
     )
-    if publish:
-        banner = ("English translation: structurally validated; independent editorial review pending."
-                  if lang == "en" else "")
-    else:
-        banner = ("Unpublished translation preview" if lang == "en" else "Previzualizare bilingva nepublicata")
     if lang == "en":
         output = localise_english_anchors(output)
     script = ('<script>document.addEventListener("click",function(e){'
@@ -108,8 +103,9 @@ def on_post_page(output, page, config):
               'const target=document.getElementById(id);'
               'a.hash=(target&&a.hreflang==="ro"&&target.dataset.roAnchor)||location.hash;'
               '});</script>')
-    # Prominent label on the preview, without changing production templates.
-    notice = f'<div role="note" style="padding:.2rem;text-align:center;font-size:.65rem;background:#f1c97c;color:#162339">{banner}</div>'
-    if banner:
+    if not publish:
+        banner = ("Unpublished translation preview" if lang == "en"
+                  else "Previzualizare bilingva nepublicata")
+        notice = f'<div role="note" style="padding:.2rem;text-align:center;font-size:.65rem;background:#f1c97c;color:#162339">{banner}</div>'
         output = re.sub(r'(<header\b[^>]*>)', lambda m: m[1] + notice, output, count=1)
     return output.replace("</head>", head + "</head>", 1).replace("</body>", script + "</body>", 1)

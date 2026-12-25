@@ -265,11 +265,6 @@ def main():
     en_md = en_stage / EN_PDF.replace(".pdf", ".md")
     # Explicit Romanian compatibility IDs make the original internal links
     # resolvable within the English PDF, without an external browser.
-    notice = ("**Translation status:** structurally validated English translation; independent editorial review is pending."
-              if report["draft"] else "**Translation status:** reviewed English translation.")
-    en_text = re.sub(r"(?m)^(## Editorial note[^\n]*\n)", lambda m: m[1] + "\n" + notice + "\n", en_text, count=1)
-    en_text = en_text.replace("lang: en\n", 'lang: en\ntranslation_status: "' +
-                              ("provisional" if report["draft"] else "reviewed") + '"\n', 1)
     write(en_md, en_text if args.publish else en_text.replace("lang: en\n", 'lang: en\npreview: "true"\n', 1))
     for stage, md, name in ((ro_stage, ro_md, RO_PDF), (en_stage, en_md, EN_PDF)):
         pdf = stage / name
